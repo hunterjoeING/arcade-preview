@@ -13,6 +13,7 @@ import { buildNimitzCarrier } from './nz-carrier.js';
 import { createNimitzAircraft } from './nz-aircraft.js';
 import { computeExplainerFrame, createFlightSim, SEQUENCE_DURATION } from './nz-physics.js';
 import { createNimitzAudio } from './nz-audio.js';
+import { createNimitzCIWS } from './nz-ciws.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -72,7 +73,7 @@ function initNimitzApp() {
   fillLight.position.set(-220, 110, -240);
   scene.add(fillLight);
 
-  // Post-processing: Selective Bloom (threshold 1.25 -> ONLY HDR afterburners, meatball & steam glow)
+  // Post-processing: Selective Bloom (threshold 1.25 -> ONLY HDR afterburners, meatball, tracers & explosions glow)
   const renderTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
   const composer = new EffectComposer(renderer, renderTarget);
   composer.addPass(new RenderPass(scene, camera));
@@ -81,19 +82,21 @@ function initNimitzApp() {
   composer.addPass(new OutputPass());
 
   // =========================================================================
-  // 2. WORLD MODULES (OCEAN, CARRIER, F-14D GLB, AUDIO, FLIGHT SIM)
+  // 2. WORLD MODULES (OCEAN, CARRIER, F-14D GLB, AUDIO, FLIGHT SIM, PHALANX CIWS)
   // =========================================================================
   const ocean = createNimitzOcean(scene);
   const carrier = buildNimitzCarrier(scene);
   const aircraft = createNimitzAircraft(scene);
   const audio = createNimitzAudio();
   const flightSim = createFlightSim();
+  const ciws = createNimitzCIWS(scene, audio);
 
   // =========================================================================
   // 3. APPLICATION STATE
   // =========================================================================
   const state = {
-    mode: 'explainer',      // 'explainer' | 'play'
+    mode: 'explainer',      // 'explainer' | 'play' | 'ciws'
+    ciwsSubMode: 'auto',    // 'auto' | 'manual'
     sequenceId: 'catapult', // 'catapult' | 'arresting'
     seqTime: 2.2,
     playing: true,
@@ -127,7 +130,7 @@ function initNimitzApp() {
   // =========================================================================
   // 4. INFO CARD, CAMERA PRESETS, WEATHER & X-RAY HELPERS
   // =========================================================================
-  function renderInfoCard(badge, title, text, bullets) {
+  function renderInfoCard(badge, title, text, bullets, ctaMode = null, ctaLabel = '') {
     const card = $('nz-info-card');
     if (!card) return;
     const visible = state.showInfoCard && state.mode === 'explainer';
@@ -144,6 +147,14 @@ function initNimitzApp() {
         const li = document.createElement('li');
         li.textContent = b;
         ul.appendChild(li);
+      }
+    }
+    const ctaBtn = $('nz-info-cta');
+    if (ctaBtn) {
+      ctaBtn.hidden = !ctaMode;
+      if (ctaMode) {
+        ctaBtn.textContent = ctaLabel || '🎯 Jetzt selbst abwehren →';
+        ctaBtn.dataset.ctaMode = ctaMode;
       }
     }
   }
@@ -181,7 +192,7 @@ function initNimitzApp() {
     document.querySelectorAll('[data-camera-preset]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.cameraPreset === p.id);
     });
-    renderInfoCard(p.infoBadge, p.infoTitle, p.infoText, p.infoBullets);
+    renderInfoCard(p.infoBadge, p.infoTitle, p.infoText, p.infoBullets, p.ctaMode, p.ctaLabel);
     updateInfoLegend();
   }
 
@@ -219,10 +230,30 @@ function initNimitzApp() {
     camera.lookAt(ac.x + ch * 32, ac.y + 1.2, ac.z - sh * 32);
   }
 
-  function setMode(newMode) {
+  function syncCiwsSubModeUI(subMode) {
+    state.ciwsSubMode = subMode;
+    document.querySelectorAll('[data-ciws-sub]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.ciwsSub === subMode);
+    });
+    const isManual = state.mode === 'ciws' && subMode === 'manual';
+    viewport.classList.toggle('ciws-manual', isManual);
+    $('nz-ciws-fire-btn')?.classList.toggle('is-visible', isManual);
+    const keysEl = $('nz-ciws-keys');
+    if (keysEl) {
+      keysEl.innerHTML = isManual
+        ? '<b>Maus</b> Zielen · <b>Linksklick / Leertaste</b> Feuer halten · <b>R</b> Neustart · Auf <b>⊕ Vorhaltepunkt</b> zielen'
+        : '🤖 <b>Autonomer Ku-Band-Radar-Modus</b> – Phalanx erfasst &amp; bekämpft Raketen vollautomatisch · <b>R</b> Neustart';
+    }
+  }
+
+  function setMode(newMode, ciwsSubMode = null) {
+    const prevMode = state.mode;
     state.mode = newMode;
+    const isExplainer = newMode === 'explainer';
     const isPlay = newMode === 'play';
-    controls.enabled = !isPlay;
+    const isCiws = newMode === 'ciws';
+
+    controls.enabled = isExplainer;
     flight = null;
 
     document.querySelectorAll('[data-app-mode]').forEach((btn) => {
@@ -230,12 +261,19 @@ function initNimitzApp() {
     });
     $('nz-hud')?.classList.toggle('is-visible', isPlay);
     $('nz-touch-controls')?.classList.toggle('is-visible', isPlay);
-    $('nz-explainer-bottom')?.classList.toggle('hidden', isPlay);
-    $('nz-info-card')?.classList.toggle('hidden', isPlay || !state.showInfoCard);
+    $('nz-ciws-hud')?.classList.toggle('is-visible', isCiws);
+    $('nz-explainer-bottom')?.classList.toggle('hidden', !isExplainer);
+    $('nz-info-card')?.classList.toggle('hidden', !isExplainer || !state.showInfoCard);
     const lbl = $('nz-label-layer');
     if (lbl) {
-      lbl.classList.toggle('is-visible', !isPlay && state.showHotspots);
-      lbl.style.display = isPlay ? 'none' : '';
+      lbl.classList.toggle('is-visible', isExplainer && state.showHotspots);
+      lbl.style.display = isExplainer ? '' : 'none';
+    }
+
+    if (prevMode === 'ciws' && !isCiws) {
+      ciws.setActive(false);
+      viewport.classList.remove('ciws-manual');
+      $('nz-ciws-fire-btn')?.classList.remove('is-visible', 'is-firing');
     }
 
     if (isPlay) {
@@ -247,6 +285,12 @@ function initNimitzApp() {
       const tSlider = $('nz-touch-throttle');
       if (tSlider) tSlider.value = '72';
       snapChaseCamera();
+    } else if (isCiws) {
+      setXray(0);
+      const targetSub = ciwsSubMode || state.ciwsSubMode || 'auto';
+      syncCiwsSubModeUI(targetSub);
+      ciws.setActive(true, targetSub);
+      ciws.updateCamera(camera, 0.016, true);
     } else {
       selectCameraPreset(state.activeCameraId, true);
     }
@@ -266,7 +310,7 @@ function initNimitzApp() {
       btn.addEventListener('click', () => {
         state.showInfoCard = true;
         selectCameraPreset(hs.cameraPreset, true);
-        renderInfoCard(hs.badge, hs.title, hs.text, hs.bullets);
+        renderInfoCard(hs.badge, hs.title, hs.text, hs.bullets, hs.ctaMode, hs.ctaLabel);
       });
       labelLayer.appendChild(btn);
       hotspotNodes.push({ el: btn, worldPos: new THREE.Vector3(...hs.pos) });
@@ -355,9 +399,16 @@ function initNimitzApp() {
     $('nz-btn-info')?.classList.remove('active');
   });
 
+  $('nz-info-cta')?.addEventListener('click', () => {
+    const targetMode = $('nz-info-cta')?.dataset.ctaMode || 'ciws';
+    setMode(targetMode, 'manual');
+  });
+
   $('nz-btn-reset')?.addEventListener('click', () => {
     if (state.mode === 'play') {
       flightSim.resetApproach();
+    } else if (state.mode === 'ciws') {
+      ciws.resetCombat(state.ciwsSubMode);
     } else {
       selectCameraPreset('overview', true);
     }
@@ -457,7 +508,105 @@ function initNimitzApp() {
     touchInput.throttleSet = parseFloat(e.target.value) / 100;
   });
 
-  // Keyboard Controls (Explainer shortcuts + Play Mode flight controls)
+  // CIWS Mode Controls (Sub-mode toggle, Restart, Desktop Mouse Aim/Fire, Mobile Multi-Touch Drag + FIRE)
+  document.querySelectorAll('[data-ciws-sub]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sub = btn.dataset.ciwsSub === 'manual' ? 'manual' : 'auto';
+      syncCiwsSubModeUI(sub);
+      ciws.setSubMode(sub);
+    });
+  });
+
+  $('nz-ciws-restart')?.addEventListener('click', () => {
+    ciws.resetCombat(state.ciwsSubMode);
+  });
+
+  let ciwsTouchAimId = null;
+  let ciwsTouchLastX = 0;
+  let ciwsTouchLastY = 0;
+  let ciwsMouseFire = false;
+  let ciwsBtnFire = false;
+  let ciwsSpaceFire = false;
+
+  function syncCiwsFire() {
+    const held = state.mode === 'ciws' && state.ciwsSubMode === 'manual' && (ciwsMouseFire || ciwsBtnFire || ciwsSpaceFire);
+    ciws.setManualFire(held);
+    $('nz-ciws-fire-btn')?.classList.toggle('is-firing', held);
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (state.mode !== 'ciws' || state.ciwsSubMode !== 'manual') return;
+    if (e.pointerType === 'mouse') {
+      if (e.button === 0) {
+        ciwsMouseFire = true;
+        syncCiwsFire();
+      }
+    } else if (ciwsTouchAimId === null) {
+      ciwsTouchAimId = e.pointerId;
+      ciwsTouchLastX = e.clientX;
+      ciwsTouchLastY = e.clientY;
+    }
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (state.mode !== 'ciws' || state.ciwsSubMode !== 'manual') return;
+    if (e.pointerType === 'mouse') {
+      const r = canvas.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+        ciws.setManualAimFromNormalized(nx, ny);
+      }
+    } else if (e.pointerId === ciwsTouchAimId) {
+      const dx = e.clientX - ciwsTouchLastX;
+      const dy = e.clientY - ciwsTouchLastY;
+      ciwsTouchLastX = e.clientX;
+      ciwsTouchLastY = e.clientY;
+      ciws.addManualAimDelta(-dx * 0.0042, -dy * 0.0036);
+    }
+  });
+
+  const endCanvasPointer = (e) => {
+    if (e.pointerType === 'mouse') {
+      if (ciwsMouseFire) {
+        ciwsMouseFire = false;
+        syncCiwsFire();
+      }
+    } else if (e.pointerId === ciwsTouchAimId) {
+      ciwsTouchAimId = null;
+    }
+  };
+  window.addEventListener('pointerup', endCanvasPointer);
+  window.addEventListener('pointercancel', endCanvasPointer);
+  window.addEventListener('blur', () => {
+    ciwsMouseFire = false;
+    ciwsBtnFire = false;
+    ciwsSpaceFire = false;
+    ciwsTouchAimId = null;
+    syncCiwsFire();
+  });
+
+  const ciwsFireBtn = $('nz-ciws-fire-btn');
+  if (ciwsFireBtn) {
+    let firePtrId = null;
+    ciwsFireBtn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      firePtrId = e.pointerId;
+      ciwsFireBtn.setPointerCapture(e.pointerId);
+      ciwsBtnFire = true;
+      syncCiwsFire();
+    });
+    const endFireBtn = (e) => {
+      if (e.pointerId !== firePtrId) return;
+      firePtrId = null;
+      ciwsBtnFire = false;
+      syncCiwsFire();
+    };
+    ciwsFireBtn.addEventListener('pointerup', endFireBtn);
+    ciwsFireBtn.addEventListener('pointercancel', endFireBtn);
+  }
+
+  // Keyboard Controls (Explainer shortcuts + Play Mode flight + CIWS fire/restart)
   window.addEventListener('keydown', (e) => {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
     keys[e.code] = true;
@@ -469,7 +618,7 @@ function initNimitzApp() {
         updatePlayPauseBtn();
       } else if (e.code === 'KeyR') {
         selectCameraPreset('overview', true);
-      } else if (e.key >= '1' && e.key <= '7') {
+      } else if (e.key >= '1' && e.key <= '8') {
         const idx = parseInt(e.key, 10) - 1;
         if (CAMERA_PRESETS[idx]) selectCameraPreset(CAMERA_PRESETS[idx].id, true);
       }
@@ -482,11 +631,23 @@ function initNimitzApp() {
       } else if (e.code === 'KeyC') {
         flightSim.prepareCatapult();
       }
+    } else if (state.mode === 'ciws') {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        ciwsSpaceFire = true;
+        syncCiwsFire();
+      } else if (e.code === 'KeyR') {
+        ciws.resetCombat(state.ciwsSubMode);
+      }
     }
   });
 
   window.addEventListener('keyup', (e) => {
     keys[e.code] = false;
+    if (e.code === 'Space' && ciwsSpaceFire) {
+      ciwsSpaceFire = false;
+      syncCiwsFire();
+    }
   });
 
   // =========================================================================
@@ -550,6 +711,141 @@ function initNimitzApp() {
     }
   }
 
+  const ciwsProjA = new THREE.Vector3();
+  const ciwsProjB = new THREE.Vector3();
+
+  function updateCiwsHUD() {
+    const hud = ciws.getHudState();
+
+    if ($('nz-ciws-wave')) $('nz-ciws-wave').textContent = String(hud.wave);
+    if ($('nz-ciws-kills')) $('nz-ciws-kills').textContent = String(hud.kills);
+
+    const ammoEl = $('nz-ciws-ammo');
+    if (ammoEl) {
+      ammoEl.textContent = hud.reloading ? 'RELOAD' : String(hud.ammo);
+      ammoEl.classList.toggle('is-warn', !hud.reloading && hud.ammo < 350 && hud.ammo > 0);
+      ammoEl.classList.toggle('is-danger', hud.reloading || hud.ammo === 0);
+    }
+
+    const heatEl = $('nz-ciws-heat');
+    if (heatEl) {
+      heatEl.style.width = `${Math.round(hud.heat * 100)}%`;
+    }
+
+    const hullEl = $('nz-ciws-hull');
+    if (hullEl) {
+      const bars = hullEl.children;
+      for (let i = 0; i < bars.length; i++) {
+        bars[i].classList.toggle('is-lost', i >= hud.hullIntegrity);
+      }
+    }
+
+    const dmgEl = $('nz-ciws-dmg-flash');
+    if (dmgEl) dmgEl.classList.toggle('is-active', hud.damageFlash);
+
+    const bannerEl = $('nz-ciws-banner');
+    if (bannerEl) {
+      const showBanner = Boolean(hud.bannerText);
+      bannerEl.classList.toggle('is-visible', showBanner);
+      if (showBanner) {
+        if ($('nz-ciws-banner-title')) $('nz-ciws-banner-title').textContent = hud.bannerText;
+        if ($('nz-ciws-banner-sub')) $('nz-ciws-banner-sub').textContent = hud.bannerSub;
+        const restartBtn = $('nz-ciws-restart');
+        if (restartBtn) restartBtn.hidden = hud.waveState !== 'gameover';
+      }
+    }
+
+    // Crisp Military FLIR/Radar SVG Reticle, Lead Indicators & Off-Screen Edge Arrows
+    const svg = $('nz-ciws-svg');
+    if (!svg) return;
+    const w = viewport.clientWidth || 1;
+    const h = viewport.clientHeight || 1;
+    const parts = [];
+
+    // 1. Gun Aim Reticle (projected along active turret barrels)
+    ciwsProjA.set(hud.aimPointWorld.x, hud.aimPointWorld.y, hud.aimPointWorld.z).project(camera);
+    const rx = (ciwsProjA.x * 0.5 + 0.5) * w;
+    const ry = (-ciwsProjA.y * 0.5 + 0.5) * h;
+    const retCol = hud.overheated ? '#f87171' : (hud.firing ? '#fbbf24' : '#4ade80');
+    const rRadius = hud.firing ? 23 : 19;
+
+    parts.push(
+      `<g transform="translate(${rx.toFixed(1)},${ry.toFixed(1)})" stroke="${retCol}" fill="none" stroke-width="1.6">`,
+      `<circle r="${rRadius}" stroke-dasharray="10 6" opacity="0.92"/>`,
+      `<line x1="-30" y1="0" x2="-11" y2="0"/><line x1="11" y1="0" x2="30" y2="0"/>`,
+      `<line x1="0" y1="-30" x2="0" y2="-11"/><line x1="0" y1="11" x2="0" y2="30"/>`,
+      `<circle r="2.2" fill="${retCol}" stroke="none"/>`,
+      hud.hitMarker
+        ? `<g stroke="#fef08a" stroke-width="2.4"><line x1="-11" y1="-11" x2="-4" y2="-4"/><line x1="11" y1="-11" x2="4" y2="-4"/><line x1="-11" y1="11" x2="-4" y2="4"/><line x1="11" y1="11" x2="4" y2="4"/></g>`
+        : '',
+      `</g>`
+    );
+
+    // 2. Tracked Missiles, Automatic Lead Indicator Circles & Off-Screen Edge Arrows
+    const pad = 34;
+    for (const m of hud.missiles) {
+      ciwsProjA.copy(m.pos).project(camera);
+      const inFront = ciwsProjA.z > -1 && ciwsProjA.z < 1;
+      const mx = (ciwsProjA.x * 0.5 + 0.5) * w;
+      const my = (-ciwsProjA.y * 0.5 + 0.5) * h;
+      const isClose = m.distM < 580;
+      const distStr = m.distM >= 1000 ? `${(m.distM / 1000).toFixed(1)}km` : `${Math.round(m.distM)}m`;
+      const col = isClose ? '#f87171' : '#4ade80';
+
+      if (inFront && mx > 16 && mx < w - 16 && my > 16 && my < h - 16) {
+        // Missile target bracket + distance
+        const tag = m.type === 'high_diver' ? 'DIVER' : 'SKIM';
+        parts.push(
+          `<g transform="translate(${mx.toFixed(1)},${my.toFixed(1)})">`,
+          `<polygon points="0,-13 13,0 0,13 -13,0" fill="none" stroke="${col}" stroke-width="${m.isLocked ? 2.1 : 1.4}"/>`,
+          `<text x="16" y="-2" fill="${col}" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">${tag} ${distStr}</text>`,
+          `</g>`
+        );
+
+        // Automatic Lead Indicator Circle (Vorhaltepunkt)
+        ciwsProjB.copy(m.leadPos).project(camera);
+        if (ciwsProjB.z > -1 && ciwsProjB.z < 1) {
+          const lx = (ciwsProjB.x * 0.5 + 0.5) * w;
+          const ly = (-ciwsProjB.y * 0.5 + 0.5) * h;
+          parts.push(
+            `<line x1="${mx.toFixed(1)}" y1="${my.toFixed(1)}" x2="${lx.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.82"/>`,
+            `<g transform="translate(${lx.toFixed(1)},${ly.toFixed(1)})" stroke="#fbbf24" fill="none" stroke-width="1.8">`,
+            `<circle r="11" opacity="0.95"/>`,
+            `<line x1="-5" y1="0" x2="5" y2="0"/><line x1="0" y1="-5" x2="0" y2="5"/>`,
+            `</g>`
+          );
+        }
+      } else {
+        // Off-screen directional arrow clamped to viewport edge
+        let dx = mx - w * 0.5;
+        let dy = my - h * 0.5;
+        if (!inFront) {
+          dx = -dx;
+          dy = -dy;
+        }
+        const ang = Math.atan2(dy, dx);
+        const cosA = Math.cos(ang);
+        const sinA = Math.sin(ang);
+        const halfW = w * 0.5 - pad;
+        const halfH = h * 0.5 - pad;
+        const scale = Math.min(
+          Math.abs(cosA) > 1e-4 ? halfW / Math.abs(cosA) : 1e6,
+          Math.abs(sinA) > 1e-4 ? halfH / Math.abs(sinA) : 1e6
+        );
+        const ex = w * 0.5 + cosA * scale;
+        const ey = h * 0.5 + sinA * scale;
+        const deg = (ang * 180) / Math.PI;
+        parts.push(
+          `<g transform="translate(${ex.toFixed(1)},${ey.toFixed(1)}) rotate(${deg.toFixed(1)})">`,
+          `<polygon points="12,0 -8,-7 -4,0 -8,7" fill="${isClose ? '#ef4444' : '#fbbf24'}" stroke="#04130f" stroke-width="1"/>`,
+          `</g>`
+        );
+      }
+    }
+
+    svg.innerHTML = parts.join('');
+  }
+
   // =========================================================================
   // 8. RESIZE & MAIN 60 FPS ANIMATION LOOP
   // =========================================================================
@@ -590,6 +886,7 @@ function initNimitzApp() {
     elapsed += rawDt;
 
     ocean.update(elapsed, camera.position);
+    ciws.update(rawDt, elapsed);
 
     if (state.mode === 'explainer') {
       if (state.playing) {
@@ -612,6 +909,13 @@ function initNimitzApp() {
       }
       controls.update();
       updateHotspotPositions();
+    } else if (state.mode === 'ciws') {
+      // Mk 15 Phalanx CIWS Air-Defense Mode (Autonomous Radar Demo or Manual)
+      const idleFrame = computeExplainerFrame('catapult', 0.4);
+      carrier.update(idleFrame.machinery, elapsed, 0);
+      aircraft.update(idleFrame.aircraft, idleFrame.machinery, 0, elapsed);
+      ciws.updateCamera(camera, rawDt, false);
+      updateCiwsHUD();
     } else {
       // Playable Flight & Carrier Deck Mode!
       let pitch = touchInput.pitch;

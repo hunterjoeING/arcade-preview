@@ -264,24 +264,6 @@ function createDeckGeometry() {
 }
 
 /**
- * Helper: builds a reusable Phalanx CIWS mount (iconic white R2-D2 dome + gun barrel).
- */
-function buildPhalanxCIWS(matWhite, matDark, matHull) {
-  const g = new THREE.Group();
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.35, 1.2, 10), matHull);
-  base.position.y = 0.6;
-  const dome = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 2.2, 12), matWhite);
-  dome.position.y = 2.2;
-  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.72, 12, 8), matWhite);
-  cap.position.y = 3.3;
-  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 2.3, 8), matDark);
-  barrel.rotation.z = Math.PI / 2 - 0.35;
-  barrel.position.set(1.0, 2.2, 0);
-  g.add(base, dome, cap, barrel);
-  return g;
-}
-
-/**
  * Helper: builds the iconic yellow carrier crash crane ("Tilly") parked beside the Island.
  */
 function buildTillyCrane(matYellow, matDark, matGlass) {
@@ -532,21 +514,7 @@ export function buildNimitzCarrier(scene) {
     hullDetails.add(frameTop);
   }
 
-  // 3 Phalanx CIWS Sponsons (bow starboard, stern port, stern starboard)
-  const ciwsPositions = [
-    [116, 15.6, 23.5, 0],
-    [-156, 15.2, -23.5, Math.PI],
-    [-156, 15.2, 25.5, Math.PI]
-  ];
-  for (const [cx, cy, cz, rotY] of ciwsPositions) {
-    const spon = new THREE.Mesh(new THREE.BoxGeometry(6.5, 2.4, 5.2), matHazeMid);
-    spon.position.set(cx, cy - 1.2, cz);
-    hullDetails.add(spon);
-    const ciws = buildPhalanxCIWS(matWhite, matDarkSteel, matHazeGray);
-    ciws.position.set(cx, cy, cz);
-    ciws.rotation.y = rotY;
-    hullDetails.add(ciws);
-  }
+  // (Detailed animated Mk 15 Phalanx CIWS mounts & sponsons are built by nz-ciws.js)
 
   root.add(hullDetails);
 

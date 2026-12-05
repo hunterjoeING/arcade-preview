@@ -969,4 +969,328 @@ html[data-theme="dark"] .nz-status-pill {
   .nz-hud-actions {
     bottom: 138px;
   }
+  .nz-mode-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nz-mode-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .nz-mode-tabs .nz-mode-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  .nz-ciws-keys {
+    display: none;
+  }
+  .nz-ciws-top {
+    top: 56px;
+    gap: 5px;
+  }
+  .nz-ciws-strip {
+    gap: 6px;
+    padding: 5px 8px;
+  }
+  .nz-ciws-box {
+    min-width: 44px;
+  }
+  .nz-ciws-box b {
+    font-size: 13px;
+  }
+  .nz-ciws-fire-btn {
+    width: 82px;
+    height: 82px;
+    right: 14px;
+    bottom: 18px;
+  }
 }
+
+/* ========================================================================= */
+/* INFO CARD CTA BUTTON & MK 15 PHALANX CIWS RADAR / FLIR HUD                */
+/* ========================================================================= */
+.nz-info-cta {
+  margin-top: 10px;
+  width: 100%;
+  border: 1px solid #38bdf8;
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.nz-info-cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.nz-viewport.ciws-manual #nz-canvas {
+  cursor: crosshair;
+}
+
+.nz-ciws-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+  z-index: 19;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nz-ciws-hud.is-visible {
+  display: block;
+}
+
+.nz-ciws-dmg-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at center, transparent 48%, rgba(239, 68, 68, 0.58) 100%);
+  transition: opacity 0.12s ease;
+}
+
+.nz-ciws-dmg-flash.is-active {
+  opacity: 1;
+}
+
+.nz-ciws-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.nz-ciws-top {
+  position: absolute;
+  top: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 20px);
+  pointer-events: none;
+}
+
+.nz-ciws-switch {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(6, 16, 14, 0.84);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+
+.nz-ciws-subbtn {
+  border: none;
+  background: transparent;
+  color: #a7f3d0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nz-ciws-subbtn.active {
+  background: #10b981;
+  color: #04130f;
+}
+
+.nz-ciws-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(6, 16, 14, 0.82);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  backdrop-filter: blur(8px);
+  color: #4ade80;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.nz-ciws-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 54px;
+}
+
+.nz-ciws-box span {
+  font-size: 8.5px;
+  color: #86efac;
+  opacity: 0.78;
+  letter-spacing: 0.06em;
+}
+
+.nz-ciws-box b {
+  font-size: 15px;
+  line-height: 1.2;
+  color: #4ade80;
+}
+
+.nz-ciws-box b.is-warn {
+  color: #fbbf24;
+}
+
+.nz-ciws-box b.is-danger {
+  color: #f87171;
+}
+
+.nz-ciws-hull {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+.nz-ciws-hull i {
+  display: inline-block;
+  width: 14px;
+  height: 8px;
+  border-radius: 2px;
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.7);
+}
+
+.nz-ciws-hull i.is-lost {
+  background: rgba(239, 68, 68, 0.25);
+  box-shadow: none;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+.nz-ciws-heat-box {
+  min-width: 74px;
+}
+
+.nz-ciws-heat-track {
+  width: 72px;
+  height: 8px;
+  margin-top: 3px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  overflow: hidden;
+}
+
+.nz-ciws-heat-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #22c55e, #f59e0b 65%, #ef4444);
+  transition: width 0.05s linear;
+}
+
+.nz-ciws-banner {
+  position: absolute;
+  top: 132px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: rgba(6, 16, 14, 0.88);
+  border: 1px solid rgba(251, 191, 36, 0.72);
+  color: #fef3c7;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  display: none;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+}
+
+.nz-ciws-banner.is-visible {
+  display: block;
+}
+
+.nz-ciws-banner-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #fbbf24;
+}
+
+.nz-ciws-banner-sub {
+  font-size: 11.5px;
+  color: #d1fae5;
+  margin-top: 3px;
+}
+
+.nz-ciws-restart {
+  margin-top: 10px;
+}
+
+.nz-ciws-fire-btn {
+  position: absolute;
+  right: 22px;
+  bottom: 24px;
+  width: 90px;
+  height: 90px;
+  border-radius: 999px;
+  border: 2px solid rgba(251, 191, 36, 0.85);
+  background: radial-gradient(circle at 35% 30%, rgba(239, 68, 68, 0.92), rgba(153, 27, 27, 0.92));
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow: 0 10px 26px rgba(220, 38, 38, 0.48), inset 0 0 16px rgba(255, 255, 255, 0.18);
+  pointer-events: auto;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.nz-ciws-fire-btn.is-visible {
+  display: flex;
+}
+
+.nz-ciws-fire-btn span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.nz-ciws-fire-btn b {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.nz-ciws-fire-btn.is-firing {
+  transform: scale(0.95);
+  border-color: #fef08a;
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.85);
+}
+
+.nz-ciws-keys {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: #d1fae5;
+  background: rgba(6, 16, 14, 0.76);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+

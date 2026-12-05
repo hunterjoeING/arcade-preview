@@ -134,6 +134,43 @@ export const NIMITZ_SPECS = Object.freeze({
     z: -33.8
   },
 
+  // 3 Mk 15 Phalanx CIWS Sponson Mounts (yawRad: 0 = +X bow, -PI/2 = +Z starboard)
+  ciws: Object.freeze([
+    {
+      id: 'ciws-stbd-bow',
+      label: 'Phalanx 1 (Steuerbord Bug)',
+      x: 118.0,
+      y: 18.2,
+      z: 27.8,
+      baseYawRad: -1.18, // Starboard-bow open sea sector
+      minYawOffset: -1.48,
+      maxYawOffset: 1.48,
+      isPrimary: true
+    },
+    {
+      id: 'ciws-port-bow',
+      label: 'Phalanx 2 (Backbord Bug)',
+      x: 108.0,
+      y: 18.0,
+      z: -32.2,
+      baseYawRad: 1.25, // Port-bow sector
+      minYawOffset: -1.5,
+      maxYawOffset: 1.5,
+      isPrimary: false
+    },
+    {
+      id: 'ciws-stern',
+      label: 'Phalanx 3 (Heck Steuerbord)',
+      x: -161.0,
+      y: 17.6,
+      z: 25.8,
+      baseYawRad: -2.25, // Aft-starboard sector
+      minYawOffset: -1.6,
+      maxYawOffset: 1.6,
+      isPrimary: false
+    }
+  ]),
+
   // Under-deck machinery elevations (visible via X-Ray Flight Deck transparency)
   machinery: {
     catCylinderY: 18.2,
@@ -369,6 +406,24 @@ export const CAMERA_PRESETS = Object.freeze([
       'Zweikreis-Prinzip: Geschlossener Primärkreis (Orange-Rot) bleibt im Dampferzeuger getrennt – Sekundärdampf (Cyan) ist nicht radioaktiv',
       'Dampfspeicher (Accumulators): Puffern ~600 kg Dampf für jeden 2-Sekunden-Start, statt ihn direkt den Antriebsturbinen zu entziehen'
     ]
+  },
+  {
+    id: 'ciws',
+    key: '8',
+    label: 'CIWS Abwehr',
+    position: [130, 23.4, 38.5],
+    target: [118, 20.6, 27.8],
+    ctaMode: 'ciws',
+    ctaLabel: '🎯 Jetzt selbst abwehren →',
+    infoBadge: 'Mk 15 Phalanx CIWS · 20 mm Vulcan · 4.500/min',
+    infoTitle: 'Mk 15 Phalanx CIWS – Nächstbereichs-Raketenabwehr',
+    infoText: 'Das letzte Schutzschild der USS Nimitz: Ein autonomes Ku-Band-Radar in der weißen „R2-D2“-Kuppel erfasst anfliegende Seezielflugkörper und richtet die sechsläufige 20-mm-M61A1-Vulcan-Kanone blitzschnell ins Ziel.',
+    infoBullets: [
+      'Waffe: 20 mm M61A1 Vulcan Gatling (6 rotierende Läufe, 4.500 Schuss/Min)',
+      'Magazin: 1.550 Schuss unter dem Geschütz (Wolfram-/DU-Treibspiegelmunition)',
+      'Sensorik: Autonomes Ku-Band-Such- & Folgeradar + seitliche FLIR-Optik (Block 1B)',
+      'Geschlossener Regelkreis: Radar verfolgt Ziel & eigene Geschossgarbe live'
+    ]
   }
 ]);
 
@@ -476,6 +531,23 @@ export const HOTSPOT_SPECS = Object.freeze([
       '2× A4W PWR: ~550 MW thermisch pro Reaktor, ~20–25 Jahre ohne Brennelementwechsel, ~194 MW (260.000 PS) Wellenleistung',
       'Zweikreis-Prinzip: Strikte Trennung im Dampferzeuger hält den Katapultdampf 100 % frei von Radioaktivität',
       'Dampfspeicher (Accumulators): Liefern ~600 kg Dampf in ~2 s pro Start, ohne die Antriebsturbinen einzubremsen'
+    ]
+  },
+  {
+    id: 'hs-ciws',
+    num: '8',
+    label: 'Phalanx CIWS',
+    pos: [118, 23.4, 27.8],
+    cameraPreset: 'ciws',
+    ctaMode: 'ciws',
+    ctaLabel: '🎯 Jetzt selbst abwehren →',
+    badge: 'Mk 15 Phalanx · 20 mm Vulcan',
+    title: 'Mk 15 Phalanx CIWS Geschützturm',
+    text: 'Sechsläufiges 20-mm-Nahbereichs-Abwehrsystem mit autonomem Ku-Band-Radar („R2-D2“) und FLIR-Optik gegen tief anfliegende Seezielflugkörper.',
+    bullets: [
+      'Feuerrate: 4.500 Schuss/Min · 1.550 Schuss Magazin',
+      'Autonomer Radar-Vorhalt oder manuelle Steuerung im CIWS-Modus',
+      '3 Türme auf Rumpf-Sponsons sichern Bug und Heck der CVN-68'
     ]
   }
 ]);

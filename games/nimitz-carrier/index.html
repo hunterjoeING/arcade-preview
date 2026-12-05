@@ -49,9 +49,10 @@
       <!-- Top Mode & Quick-Action Dock -->
       <div class="nz-mode-dock" role="toolbar" aria-label="Modus- und Ansichtswahl">
         <div class="nz-dock-row">
-          <div class="nz-dock-group">
+          <div class="nz-dock-group nz-mode-tabs">
             <button type="button" class="nz-mode-btn active" data-app-mode="explainer">🔬 Technik-Explainer</button>
-            <button type="button" class="nz-mode-btn" data-app-mode="play">🕹️ Selbst landen &amp; starten</button>
+            <button type="button" class="nz-mode-btn" data-app-mode="play">🕹️ Landen &amp; Starten</button>
+            <button type="button" class="nz-mode-btn" data-app-mode="ciws">🎯 CIWS Abwehr</button>
           </div>
           <div class="nz-dock-group">
             <button type="button" class="nz-chip-btn" id="nz-btn-xray" title="Flugdeck transparent schalten (Unterdeck-Technik)">🩻 X-Ray Deck</button>
@@ -74,6 +75,7 @@
         </div>
         <p class="nz-info-text" id="nz-info-text"></p>
         <ul class="nz-info-bullets" id="nz-info-bullets"></ul>
+        <button type="button" class="nz-info-cta" id="nz-info-cta" hidden>🎯 Jetzt selbst abwehren →</button>
         <div class="nz-color-legend nz-info-legend" id="nz-info-legend" hidden>
           <span class="nz-leg-item"><i class="nz-leg-dot nz-leg-primary"></i>Primärkreis</span>
           <span class="nz-leg-item"><i class="nz-leg-dot nz-leg-secondary"></i>Sekundärdampf</span>
@@ -137,6 +139,50 @@
         </div>
       </div>
 
+      <!-- Mk 15 Phalanx CIWS Radar / FLIR Defense HUD -->
+      <div class="nz-ciws-hud" id="nz-ciws-hud" aria-label="Mk 15 Phalanx CIWS Radar-HUD">
+        <div class="nz-ciws-dmg-flash" id="nz-ciws-dmg-flash"></div>
+        <svg class="nz-ciws-svg" id="nz-ciws-svg" aria-hidden="true"></svg>
+
+        <!-- Sub-mode switch + Compact Military Telemetry -->
+        <div class="nz-ciws-top">
+          <div class="nz-ciws-switch" role="group" aria-label="CIWS Steuermodus">
+            <button type="button" class="nz-ciws-subbtn active" data-ciws-sub="auto">🤖 Autonom</button>
+            <button type="button" class="nz-ciws-subbtn" data-ciws-sub="manual">🎮 Manuell</button>
+          </div>
+          <div class="nz-ciws-strip">
+            <div class="nz-ciws-box"><span>WELLE</span><b id="nz-ciws-wave">1</b></div>
+            <div class="nz-ciws-box"><span>ABSCHÜSSE</span><b id="nz-ciws-kills">0</b></div>
+            <div class="nz-ciws-box">
+              <span>INTEGRITÄT</span>
+              <div class="nz-ciws-hull" id="nz-ciws-hull"><i></i><i></i><i></i></div>
+            </div>
+            <div class="nz-ciws-box"><span>MUNITION</span><b id="nz-ciws-ammo">1550</b></div>
+            <div class="nz-ciws-box nz-ciws-heat-box">
+              <span>LAUF-HITZE</span>
+              <div class="nz-ciws-heat-track"><div class="nz-ciws-heat-fill" id="nz-ciws-heat"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wave / Game Over Status Banner -->
+        <div class="nz-ciws-banner" id="nz-ciws-banner" aria-live="polite">
+          <div class="nz-ciws-banner-title" id="nz-ciws-banner-title">AUTONOMER RADAR-MODUS</div>
+          <div class="nz-ciws-banner-sub" id="nz-ciws-banner-sub">Ku-Band-Radar aktiv</div>
+          <button type="button" class="nz-hud-btn nz-hud-btn-primary nz-ciws-restart" id="nz-ciws-restart" hidden>↺ Neue Abwehr starten</button>
+        </div>
+
+        <!-- Mobile Multi-Touch FIRE Trigger (bottom-right, also usable in Manual mode) -->
+        <button type="button" class="nz-ciws-fire-btn" id="nz-ciws-fire-btn" aria-label="Phalanx CIWS Feuern">
+          <span>🔥</span>
+          <b>FEUER</b>
+        </button>
+
+        <div class="nz-ciws-keys" id="nz-ciws-keys">
+          <b>Maus</b> Zielen · <b>Linksklick / Leertaste</b> Feuer halten · <b>R</b> Neustart · Auf <b>⊕ Vorhaltepunkt</b> zielen
+        </div>
+      </div>
+
       <!-- Bottom Camera Focus Presets + Mobile Drawer Trigger (Explainer Mode) -->
       <div class="nz-bottom-bar" id="nz-explainer-bottom">
         <div class="nz-cam-strip" role="toolbar" aria-label="Kamera-Presets">
@@ -147,9 +193,10 @@
           <button type="button" class="nz-cam-btn" data-camera-preset="island"><b>5</b> Insel &amp; Aufzüge</button>
           <button type="button" class="nz-cam-btn" data-camera-preset="meatball"><b>6</b> Meatball</button>
           <button type="button" class="nz-cam-btn" data-camera-preset="reactor"><b>7</b> Reaktor &amp; Dampf</button>
+          <button type="button" class="nz-cam-btn" data-camera-preset="ciws"><b>8</b> CIWS Abwehr</button>
         </div>
         <button type="button" class="nz-mobile-toggle" id="nz-mobile-panel-toggle">🎛️ Steuerung &amp; X-Ray</button>
-        <div class="nz-orbit-hint">Ziehen: Drehen · Scroll/Pinch: Zoom · Tasten 1–7: Kameras · Leertaste: Pause</div>
+        <div class="nz-orbit-hint">Ziehen: Drehen · Scroll/Pinch: Zoom · Tasten 1–8: Kameras · Leertaste: Pause</div>
       </div>
     </section>
 
