@@ -688,7 +688,7 @@ export function createFlightSim() {
         catShuttleX,
         catPistonProgress: sim.phase === 'catapult_launch' ? clamp(sim.catProgress, 0, 1) : 0,
         steamIntensity: sim.steamIntensity,
-        steamBar: 41.0,
+        steamBar: sim.phase === 'catapult_launch' ? 41.0 - clamp(sim.catProgress, 0, 1) * 14.0 : 41.0,
         caughtWireIndex: sim.caughtWireIndex,
         wireTipWorld: sim.caughtWireIndex >= 0 ? { x: hookTip.x, y: deckY + 0.18, z: hookTip.z } : null,
         hydraulicStroke: sim.phase === 'arrested' ? sim.arrestProgress : 0,

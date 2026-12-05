@@ -128,6 +128,7 @@ const OCEAN_FRAG = /* glsl */ `
   uniform vec3 uWaterDeep;
   uniform vec3 uWaterShallow;
   uniform float uFogDensity;
+  uniform float uXray;
 
   varying vec3 vWorldPos;
   varying vec3 vWaveNormal;
@@ -278,7 +279,14 @@ const OCEAN_FRAG = /* glsl */ `
     float fogFactor = 1.0 - exp(-pow(fogDist * uFogDensity, 1.45));
     col = mix(col, uHorizonColor, clamp(fogFactor, 0.0, 1.0));
 
-    gl_FragColor = vec4(col, 1.0);
+    float alpha = 1.0;
+    if (uXray > 0.02) {
+      float xWin = smoothstep(-178.0, -166.0, x) * (1.0 - smoothstep(154.0, 168.0, x));
+      float zWin = 1.0 - smoothstep(18.0, 27.0, absZ);
+      alpha = mix(1.0, 0.14, clamp(uXray * xWin * zWin, 0.0, 1.0));
+    }
+
+    gl_FragColor = vec4(col, alpha);
   }
 `;
 
@@ -312,6 +320,7 @@ export function createNimitzOcean(scene) {
   const oceanMat = new THREE.ShaderMaterial({
     vertexShader: OCEAN_VERT,
     fragmentShader: OCEAN_FRAG,
+    transparent: false,
     uniforms: {
       uTime: { value: 0 },
       uShipSpeed: { value: NIMITZ_SPECS.identity.cruiseSpeedKt * KT_TO_MS },
@@ -323,7 +332,8 @@ export function createNimitzOcean(scene) {
       uHorizonColor: { value: new THREE.Vector3(0.64, 0.80, 0.94) },
       uWaterDeep: { value: new THREE.Vector3(0.015, 0.09, 0.19) },
       uWaterShallow: { value: new THREE.Vector3(0.04, 0.22, 0.34) },
-      uFogDensity: { value: 0.00055 }
+      uFogDensity: { value: 0.00055 },
+      uXray: { value: 0.0 }
     }
   });
 
@@ -333,6 +343,16 @@ export function createNimitzOcean(scene) {
   group.add(oceanMesh);
 
   scene.add(group);
+
+  function setXray(amount) {
+    const a = Math.max(0, Math.min(1, amount));
+    oceanMat.uniforms.uXray.value = a;
+    const needTrans = a > 0.02;
+    if (oceanMat.transparent !== needTrans) {
+      oceanMat.transparent = needTrans;
+      oceanMat.needsUpdate = true;
+    }
+  }
 
   function applyWeather(presetId, lights = {}) {
     const p = WEATHER_PRESETS[presetId] || WEATHER_PRESETS.day;
@@ -392,6 +412,7 @@ export function createNimitzOcean(scene) {
   return {
     group,
     applyWeather,
+    setXray,
     update
   };
 }

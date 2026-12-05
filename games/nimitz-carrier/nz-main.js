@@ -148,14 +148,21 @@ function initNimitzApp() {
     }
   }
 
+  function updateInfoLegend() {
+    const leg = $('nz-info-legend');
+    if (leg) leg.hidden = !(state.xray > 0.1 || state.activeCameraId === 'reactor' || state.activeCameraId === 'xray');
+  }
+
   function setXray(val) {
     state.xray = Math.max(0, Math.min(1, val));
     carrier.setXray(state.xray);
+    ocean.setXray(state.xray);
     const slider = $('nz-xray-slider');
     if (slider) slider.value = String(Math.round(state.xray * 100));
     const lbl = $('nz-xray-val');
     if (lbl) lbl.textContent = `${Math.round(state.xray * 100)} %`;
     $('nz-btn-xray')?.classList.toggle('active', state.xray > 0.1);
+    updateInfoLegend();
   }
 
   function selectCameraPreset(presetId, animate = true) {
@@ -175,6 +182,7 @@ function initNimitzApp() {
       btn.classList.toggle('active', btn.dataset.cameraPreset === p.id);
     });
     renderInfoCard(p.infoBadge, p.infoTitle, p.infoText, p.infoBullets);
+    updateInfoLegend();
   }
 
   function applyWeather(weatherId) {
@@ -461,7 +469,7 @@ function initNimitzApp() {
         updatePlayPauseBtn();
       } else if (e.code === 'KeyR') {
         selectCameraPreset('overview', true);
-      } else if (e.key >= '1' && e.key <= '6') {
+      } else if (e.key >= '1' && e.key <= '7') {
         const idx = parseInt(e.key, 10) - 1;
         if (CAMERA_PRESETS[idx]) selectCameraPreset(CAMERA_PRESETS[idx].id, true);
       }

@@ -74,6 +74,11 @@
         </div>
         <p class="nz-info-text" id="nz-info-text"></p>
         <ul class="nz-info-bullets" id="nz-info-bullets"></ul>
+        <div class="nz-color-legend nz-info-legend" id="nz-info-legend" hidden>
+          <span class="nz-leg-item"><i class="nz-leg-dot nz-leg-primary"></i>Primärkreis</span>
+          <span class="nz-leg-item"><i class="nz-leg-dot nz-leg-secondary"></i>Sekundärdampf</span>
+          <span class="nz-leg-item"><i class="nz-leg-dot nz-leg-drive"></i>Wellen &amp; Hydraulik</span>
+        </div>
       </article>
 
       <!-- Playable Carrier Landing & Takeoff HUD -->
@@ -141,9 +146,10 @@
           <button type="button" class="nz-cam-btn" data-camera-preset="xray"><b>4</b> X-Ray Unterdeck</button>
           <button type="button" class="nz-cam-btn" data-camera-preset="island"><b>5</b> Insel &amp; Aufzüge</button>
           <button type="button" class="nz-cam-btn" data-camera-preset="meatball"><b>6</b> Meatball</button>
+          <button type="button" class="nz-cam-btn" data-camera-preset="reactor"><b>7</b> Reaktor &amp; Dampf</button>
         </div>
         <button type="button" class="nz-mobile-toggle" id="nz-mobile-panel-toggle">🎛️ Steuerung &amp; X-Ray</button>
-        <div class="nz-orbit-hint">Ziehen: Drehen · Scroll/Pinch: Zoom · Tasten 1–6: Kameras · Leertaste: Pause</div>
+        <div class="nz-orbit-hint">Ziehen: Drehen · Scroll/Pinch: Zoom · Tasten 1–7: Kameras · Leertaste: Pause</div>
       </div>
     </section>
 
@@ -183,11 +189,16 @@
       <!-- 02 X-Ray Flight Deck Slider -->
       <div class="nz-panel-section">
         <div class="nz-section-head">
-          <label class="nz-section-label" for="nz-xray-slider">02 · X-Ray Flugdeck-Schnitt</label>
+          <label class="nz-section-label" for="nz-xray-slider">02 · X-Ray Rumpf &amp; Flugdeck</label>
           <span class="nz-val-readout" id="nz-xray-val">0 %</span>
         </div>
         <input type="range" class="nz-slider" id="nz-xray-slider" min="0" max="100" value="0" />
-        <p class="nz-hint-text">Macht das 25-mm-Stahlflugdeck transparent für freien Blick auf die C-13-Dampfzylinder &amp; Mk-7-Hydraulikzylinder.</p>
+        <p class="nz-hint-text">Macht Flugdeck &amp; Rumpfwand transparent für freien Blick auf A4W-Reaktoren, Dampfspeicher, Turbinen, C-13 &amp; Mk 7.</p>
+        <div class="nz-color-legend" aria-label="Farblegende X-Ray-Technik">
+          <span class="nz-leg-item"><i class="nz-leg-dot nz-leg-primary"></i>Primärkreislauf (Reaktor)</span>
+          <span class="nz-leg-item"><i class="nz-leg-dot nz-leg-secondary"></i>Sekundärdampf (Turbinen &amp; Katapult)</span>
+          <span class="nz-leg-item"><i class="nz-leg-dot nz-leg-drive"></i>Antriebswellen &amp; Hydraulik</span>
+        </div>
       </div>
 
       <!-- 03 Weather & Sea State -->

@@ -807,6 +807,56 @@ html[data-theme="dark"] .nz-status-pill {
   color: var(--text-muted);
 }
 
+.nz-color-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.nz-info-legend {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  color: inherit;
+  opacity: 0.9;
+}
+
+.nz-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.nz-leg-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+.nz-leg-primary {
+  background: #ff5a1f;
+  box-shadow: 0 0 6px rgba(255, 90, 31, 0.65);
+}
+
+.nz-leg-secondary {
+  background: #38bdf8;
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.65);
+}
+
+.nz-leg-drive {
+  background: #eab308;
+  box-shadow: 0 0 5px rgba(234, 179, 8, 0.55);
+}
+
 .nz-tel-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -861,8 +911,31 @@ html[data-theme="dark"] .nz-status-pill {
   .nz-hud-keys {
     display: none;
   }
+  .nz-bottom-bar {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .nz-cam-strip {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nz-cam-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .nz-cam-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 5px 8px;
+    font-size: 11px;
+  }
   .nz-mobile-toggle {
     display: inline-flex;
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
   .nz-side-panel {
     position: fixed;
@@ -880,7 +953,7 @@ html[data-theme="dark"] .nz-status-pill {
     display: flex;
   }
   .nz-info-card {
-    bottom: 98px;
+    bottom: 62px;
   }
   .nz-hud-strip {
     top: 56px;

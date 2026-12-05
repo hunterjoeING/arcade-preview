@@ -353,6 +353,22 @@ export const CAMERA_PRESETS = Object.freeze([
       'Ball zu hoch = zu hoch über Gleitpfad · Ball rot unten = Wave-Off!',
       'Zusammen mit dem LSO (Landing Signal Officer) präzise auf ±0,5 m'
     ]
+  },
+  {
+    id: 'reactor',
+    key: '7',
+    label: 'Reaktor & Dampf',
+    position: [38, 42, -132],
+    target: [-22, 6, 0],
+    autoXray: 0.85,
+    infoBadge: '2× Westinghouse A4W · 194 MW · Zweikreis',
+    infoTitle: 'Nuklearantrieb & Katapult-Dampferzeugung',
+    infoText: 'Zwei getrennte A4W-Druckwasserreaktoren liefern über Wärmetauscher nicht-radioaktiven Frischdampf für 4 Antriebsturbinen und die C-13-Katapulte.',
+    infoBullets: [
+      '2× A4W PWR: je ~550 MW thermisch, ~20–25 Jahre Betrieb ohne Brennelementwechsel, ~194 MW (260.000 PS) auf 4 Schrauben',
+      'Zweikreis-Prinzip: Geschlossener Primärkreis (Orange-Rot) bleibt im Dampferzeuger getrennt – Sekundärdampf (Cyan) ist nicht radioaktiv',
+      'Dampfspeicher (Accumulators): Puffern ~600 kg Dampf für jeden 2-Sekunden-Start, statt ihn direkt den Antriebsturbinen zu entziehen'
+    ]
   }
 ]);
 
@@ -445,6 +461,21 @@ export const HOTSPOT_SPECS = Object.freeze([
       'Plattformgröße: ca. 21 m × 16 m',
       'Hubzeit Hangar → Flugdeck: nur ~15 Sekunden',
       'Außenliegende Bauweise erhält volle Flugdeck-Struktur'
+    ]
+  },
+  {
+    id: 'hs-reactor',
+    num: '7',
+    label: 'A4W Reaktor & Dampf',
+    pos: [-16, 8.5, -4.0],
+    cameraPreset: 'reactor',
+    badge: '2× A4W PWR · 260.000 PS',
+    title: 'Nuklearantrieb, Zweikreis-System & Dampfspeicher',
+    text: 'Zwei Westinghouse A4W Druckwasserreaktoren liefern über getrennte Wärmetauscher sauberen Sekundärdampf für 4 Antriebsturbinen (4× 5-Blatt-Bronzeschrauben) und die Katapult-Dampfspeicher.',
+    bullets: [
+      '2× A4W PWR: ~550 MW thermisch pro Reaktor, ~20–25 Jahre ohne Brennelementwechsel, ~194 MW (260.000 PS) Wellenleistung',
+      'Zweikreis-Prinzip: Strikte Trennung im Dampferzeuger hält den Katapultdampf 100 % frei von Radioaktivität',
+      'Dampfspeicher (Accumulators): Liefern ~600 kg Dampf in ~2 s pro Start, ohne die Antriebsturbinen einzubremsen'
     ]
   }
 ]);

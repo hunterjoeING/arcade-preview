@@ -3,6 +3,7 @@
 
 import * as THREE from 'three';
 import { NIMITZ_SPECS, angledToWorld } from './nz-data.js';
+import { buildNimitzPropulsion } from './nz-propulsion.js';
 
 // Authentic CVN-68 asymmetric flight deck polygon in world (x, z)
 const DECK_POLY_XZ = [
@@ -437,16 +438,18 @@ export function buildNimitzCarrier(scene) {
   flaredShape.closePath();
 
   // Visible dark-red anti-fouling lower hull right at the waterline (y = -10.5 .. +1.7)
+  const matLowerHull = matAntiFouling.clone();
   const lowerHullGeo = new THREE.ExtrudeGeometry(waterlineShape, { depth: 12.2, bevelEnabled: false });
   lowerHullGeo.rotateX(Math.PI / 2);
-  const lowerHull = new THREE.Mesh(lowerHullGeo, matAntiFouling);
+  const lowerHull = new THREE.Mesh(lowerHullGeo, matLowerHull);
   lowerHull.position.y = 1.7;
   root.add(lowerHull);
 
   // Crisp black boot-top stripe (y = +1.7 .. +2.7)
+  const matBootHull = matBootTop.clone();
   const bootGeo = new THREE.ExtrudeGeometry(waterlineShape, { depth: 1.05, bevelEnabled: false });
   bootGeo.rotateX(Math.PI / 2);
-  const bootMesh = new THREE.Mesh(bootGeo, matBootTop);
+  const bootMesh = new THREE.Mesh(bootGeo, matBootHull);
   bootMesh.position.y = 2.75;
   bootMesh.scale.set(1.002, 1, 1.004);
   root.add(bootMesh);
@@ -951,6 +954,10 @@ export function buildNimitzCarrier(scene) {
   }
 
   root.add(machineryGroup);
+
+  const propulsion = buildNimitzPropulsion();
+  root.add(propulsion.group);
+
   scene.add(root);
 
   // =========================================================================
@@ -965,18 +972,33 @@ export function buildNimitzCarrier(scene) {
       matUpperHull.transparent = false;
       matUpperHull.opacity = 1.0;
       matUpperHull.depthWrite = true;
+      matLowerHull.transparent = false;
+      matLowerHull.opacity = 1.0;
+      matLowerHull.depthWrite = true;
+      matBootHull.transparent = false;
+      matBootHull.opacity = 1.0;
+      matBootHull.depthWrite = true;
       sponsonGroup.visible = true;
     } else {
       deckMat.transparent = true;
       deckMat.opacity = 1.0 - a * 0.80;
       deckMat.depthWrite = a < 0.2;
       matUpperHull.transparent = true;
-      matUpperHull.opacity = 1.0 - a * 0.86;
+      matUpperHull.opacity = 1.0 - a * 0.88;
       matUpperHull.depthWrite = false;
+      matLowerHull.transparent = true;
+      matLowerHull.opacity = 1.0 - a * 0.86;
+      matLowerHull.depthWrite = false;
+      matBootHull.transparent = true;
+      matBootHull.opacity = 1.0 - a * 0.86;
+      matBootHull.depthWrite = false;
       sponsonGroup.visible = a < 0.22;
     }
     deckMat.needsUpdate = true;
     matUpperHull.needsUpdate = true;
+    matLowerHull.needsUpdate = true;
+    matBootHull.needsUpdate = true;
+    propulsion.setXray(a);
   }
 
   function update(machinery, elapsedTime, ballNorm = 0) {
@@ -984,6 +1006,9 @@ export function buildNimitzCarrier(scene) {
     radar48.rotation.y = elapsedTime * 1.15;
     radar49.rotation.y = -elapsedTime * 0.78;
     radarNav.rotation.y = elapsedTime * 2.1;
+
+    // Nuclear propulsion shafts, 5-blade bronze propellers & steam flow pulses
+    propulsion.update(machinery, elapsedTime);
 
     meatballMesh.position.y = Math.max(-0.95, Math.min(0.95, ballNorm * 0.95));
     if (ballNorm < -0.72) {
