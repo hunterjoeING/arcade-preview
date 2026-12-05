@@ -8,6 +8,7 @@ const arcadeReleases = {
     pistenbully_800w: { title: "PistenBully 800 W – 3D-Steilhang-Simulation", href: "./games/pistenbully-800w/index.html", kind: "game" },
     gondola_station: { title: "2-Etagen-Funitel – 4 Riesenräder & Doppelseil 3D", href: "./games/gondola-station/index.html", kind: "game" },
     f14_tomcat: { title: "Grumman F-14D Super Tomcat – 3D-Technik-Explainer", href: "./games/f14-tomcat/index.html", kind: "game" },
+    nimitz_carrier: { title: "USS Nimitz (CVN-68) – 3D-Technik-Explainer & Trägerlandung", href: "./games/nimitz-carrier/index.html", kind: "game" },
     podracer: { title: "Canyon Podracer 3D", href: "./games/podracer/index.html", kind: "game" },
     eroadtrip: { title: "e-Roadtrip: Pixel Europe", href: "./games/e-roadtrip/index.html", kind: "game" },
     solitaire3d: { title: "3D Spider Solitär (4 Farben)", href: "./games/solitaire3d/index.html", kind: "game" },
@@ -50,12 +51,38 @@ const arcadeReleases = {
   },
   releases: [
     {
+      app: "arcade", version: "0.12.0", date: "2026-12-05", type: "feature", title: "Neuer 3D-Explainer: USS Nimitz (CVN-68)",
+      author: "Joe",
+      highlights: [
+        "Neuer 3D-Technik-Explainer USS Nimitz (CVN-68) im 3D-Explainer-Katalog und im Seitenmenü integriert.",
+        "Neues Anker-Icon für Marine- & Träger-Module ergänzt.",
+        "Sitemap, Feedback-Ziele und Versionsverlauf um den Flugzeugträger erweitert.",
+      ],
+    },
+    {
+      app: "arcade", version: "0.11.1", date: "2026-12-05", type: "patch", title: "Wiederverwendbare Live-Bestenliste für Prism-Spiele",
+      author: "Joe",
+      highlights: [
+        "Gemeinsame Live-Bestenlisten-Komponente für Desktop-Seitenleiste und mobile Rang-Leiste ergänzt.",
+        "Lokale Echtzeit-Sortierung mit flüssiger Positions-Animation ohne zusätzliche Server-Anfragen pro Zug.",
+      ],
+    },
+    {
       app: "arcade", version: "0.11.0", date: "2026-12-05", type: "feature", title: "2048 Prism ist zurück – plus Expert-Edition & HexaPrism",
       author: "Joe",
       highlights: [
         "2048 Prism ist im Originalzustand inklusive bisheriger Bestenliste wieder spielbar.",
         "Neu: 2048 Prism Expert mit festen Obsidian-Kernen, Frost-Ankern, Vorschau, Combo-Kette und eigener Bestenliste.",
         "Neu: HexaPrism – eigenständiges Waben-Merge-3-Zahlenpuzzle mit Kettenreaktionen, Reserve-Slot und 7★-Supernova.",
+      ],
+    },
+    {
+      app: "p2048", version: "0.2.0", date: "2026-12-05", type: "feature", title: "Live-Bestenliste während des Spielens",
+      author: "Joe",
+      highlights: [
+        "Sieh Zug für Zug deinen eigenen Live-Aufstieg in der Bestenliste direkt neben dem Spielfeld (Desktop) oder als aufklappbare Rang-Leiste (Mobil).",
+        "Beim Überholen wandert dein Eintrag flüssig animiert nach oben und zeigt den Punktabstand zum nächsten Platz.",
+        "Gleitendes Rang-Fenster (Top 3 plus dein direktes Umfeld) und rein lokale Sortierung ohne Server-Abfrage pro Zug.",
       ],
     },
     {
@@ -85,6 +112,15 @@ const arcadeReleases = {
       app: "p2048", version: "0.1.0", date: "2026-11-14", type: "feature", title: "Erste Version",
       author: "Joe", model: "Hydrogen",
       banner: false, highlights: ["Zahlenpuzzle mit 4×4- und 5×5-Feldern, Wischgesten und Pfeiltasten"],
+    },
+    {
+      app: "p2048_expert", version: "0.2.0", date: "2026-12-05", type: "feature", title: "Live-Bestenliste im Expert-Modus",
+      author: "Joe",
+      highlights: [
+        "Verfolge deinen laufenden Expert-Run live in der Bestenliste direkt neben dem Brett (Desktop) oder als kompakte aufklappbare Leiste (Mobil).",
+        "Flüssige Überhol-Animation mit Highlight-Puls und Punktabstand zum nächsthöheren Platz.",
+        "Eigene Expert-Bestenliste bleibt komplett getrennt von 2048 Prism und sortiert rein lokal ohne API-Aufruf pro Zug.",
+      ],
     },
     {
       app: "p2048_expert", version: "0.1.0", date: "2026-12-05", type: "feature", title: "Erste Version",
@@ -508,6 +544,15 @@ const arcadeReleases = {
       ],
     },
     {
+      app: "nimitz_carrier", version: "0.1.0", date: "2026-12-05", type: "feature", title: "Erste Version",
+      author: "Joe",
+      highlights: [
+        "Maßstabsgetreuer 333-m-Flugzeugträger USS Nimitz (CVN-68) auf animiertem Custom-Ozean mit Bugwelle, Wasserlinien-Gischt, Kielwasser und wählbarer Lichtstimmung (Tag, Sunset, Nordatlantik-Seegang).",
+        "X-Ray-Flugdeck-Transparenz legt C-13-Dampfkatapult-Doppelzylinder samt Dampfströmung sowie Mk-7-Fangseil-Hydraulikzylinder unter Deck synchron zu Katapultstart- und Fangseil-Sequenzen der F-14D frei.",
+        "Optionaler Spiel-Modus „Selbst landen & starten“ ab 1,35 km Endanflug mit IFLOLS-Meatball-HUD, Fangseil-1–4- & LSO-Bewertung (OK 3-WIRE, FAIR, BOLTER), anschließendem Katapultstart sowie Desktop- und Touch-Steuerung.",
+      ],
+    },
+    {
       app: "arcade", version: "0.3.0", date: "2026-11-25", type: "feature", title: "Bestenlisten pro Level",
       author: "Michi", model: "Sol 6.2",
       highlights: [
@@ -841,6 +886,15 @@ const arcadeReleases = {
       app: "zombie", version: "0.1.0", date: "2026-11-14", type: "feature", title: "Erste Version",
       author: "Joe", model: "Hydrogen",
       banner: false, highlights: ["Brückenspiel mit Zombie-Wellen, Energietoren und Verstärkungen"],
+    },
+    {
+      app: "tower", version: "0.4.0", date: "2026-12-05", type: "feature", title: "Turmdrehgeschwindigkeit & Energie-Generatoren",
+      author: "Joe",
+      highlights: [
+        "Physikalische Turmdrehung mit Feuerfreigabe: Schneller Puls-Turm (240°/s) für Kurven, träger Mörser (95°/s) & Railgun (75°/s) für lange Geraden; Frost-Prisma bleibt 360° rundum.",
+        "Neuer Energie-Generator (+10 / +20 / +34 ⚡ in 3 Stufen) belegt dieselben Bauplätze wie Geschütztürme – starke Kurven für Waffen freihalten, Randplätze für Strom nutzen.",
+        "Live-Energieanzeige im HUD, Energiemangel-Hinweis mit Generator-Markierung und Verkaufsschutz bei laufendem Strombedarf.",
+      ],
     },
     {
       app: "tower", version: "0.3.2", date: "2026-12-05", type: "patch", title: "Zurück-Navigation auf Elternebene aktualisiert",
