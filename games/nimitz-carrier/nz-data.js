@@ -424,6 +424,25 @@ export const CAMERA_PRESETS = Object.freeze([
       'Sensorik: Autonomes Ku-Band-Such- & Folgeradar + seitliche FLIR-Optik (Block 1B)',
       'Geschlossener Regelkreis: Radar verfolgt Ziel & eigene Geschossgarbe live'
     ]
+  },
+  {
+    id: 'hangar',
+    key: '9',
+    label: 'Hangar & Aufzug',
+    position: [54, 27.5, 96],
+    target: [2, 16.0, 14],
+    autoXray: 0.45,
+    ctaAction: 'elevator',
+    ctaLabel: '⬆️⬇️ Aufzug fahren',
+    infoBadge: '4 Seitenaufzüge · ~47 t · >60 Luftfahrzeuge',
+    infoTitle: 'Hangardeck & Flugzeugaufzüge',
+    infoText: 'Direkt unter dem Flugdeck erstreckt sich das beleuchtete Hangardeck (3 gepanzerte Bays mit Brandschutztoren) – verbunden über vier hydraulische Deckrand-Aufzüge.',
+    infoBullets: [
+      '4 Seitenaufzüge mit je ~47 t Tragkraft (Platz für 2 Kampfjets gleichzeitig)',
+      'Hangarkapazität & Air Wing: Platz für über 60 Luftfahrzeuge inkl. Wartungsbays',
+      'Gepanzerte Brandschutztore trennen Bay 1–3 zur Schadensbegrenzung',
+      'Blinkende Warnlichter & bewegliche Führungsstreben sichern jede Aufzugsfahrt'
+    ]
   }
 ]);
 
@@ -506,16 +525,18 @@ export const HOTSPOT_SPECS = Object.freeze([
   {
     id: 'hs-elev',
     num: '6',
-    label: 'Deckrand-Aufzug',
-    pos: [2, 22.0, 38.0],
-    cameraPreset: 'island',
-    badge: '4 Außenaufzüge · 60 t',
-    title: 'Hydraulische Flugzeugaufzüge',
-    text: 'Vier riesige Plattformen an den Deckrändern transportieren bis zu zwei Jagdflugzeuge gleichzeitig zwischen dem unterirdischen Hangardeck und dem Flugdeck.',
+    label: 'Hangar & Aufzug 2',
+    pos: [2, 22.0, 41.0],
+    cameraPreset: 'hangar',
+    ctaAction: 'elevator',
+    ctaLabel: '⬆️⬇️ Aufzug fahren',
+    badge: '4 Seitenaufzüge · ~47 t · >60 Jets',
+    title: 'Hangardeck & Flugzeugaufzüge',
+    text: 'Vier Außenaufzüge mit je ~47 t Tragkraft heben bis zu zwei Kampfjets in ca. 15 Sekunden vom beleuchteten Hangardeck (3 Bays mit Brandschutztoren) aufs Flugdeck.',
     bullets: [
-      'Plattformgröße: ca. 21 m × 16 m',
-      'Hubzeit Hangar → Flugdeck: nur ~15 Sekunden',
-      'Außenliegende Bauweise erhält volle Flugdeck-Struktur'
+      'Plattformgröße: ca. 21 m × 16 m · Tragkraft ~47 t je Aufzug',
+      'Träger-Air-Wing: Platz für über 60 Flugzeuge & Helikopter',
+      'Gepanzerte Brandschutztore teilen den Hangar in 3 Sicherheitszonen'
     ]
   },
   {
@@ -548,6 +569,37 @@ export const HOTSPOT_SPECS = Object.freeze([
       'Feuerrate: 4.500 Schuss/Min · 1.550 Schuss Magazin',
       'Autonomer Radar-Vorhalt oder manuelle Steuerung im CIWS-Modus',
       '3 Türme auf Rumpf-Sponsons sichern Bug und Heck der CVN-68'
+    ]
+  },
+  {
+    id: 'hs-crew',
+    num: '9',
+    label: 'Rainbow Shirts',
+    pos: [58.2, 22.8, 14.5],
+    cameraPreset: 'catapult',
+    badge: 'US Navy Deck-Crew · Farbcodierung',
+    title: '„Rainbow Shirts“ – Rollen auf dem Flugdeck',
+    text: 'Bei über 130 dB Lärmpegel kommuniziert die Flugdeck-Crew über klare Funktionsfarben an Trikots und Helmen:',
+    bullets: [
+      '🟡 Gelb: Katapult-„Shooter“ (geduckte Start-Geste!) & Einweiser',
+      '🟢 Grün: Katapult- & Fangseil-Crew · 🔴 Rot: Waffen & Feuerwehr',
+      '🟣 Violett („Grapes“): Kerosin-Betankung · 🔵 Blau: Aufzüge & Traktoren',
+      '⚪ Weiß: Sicherheitsoffiziere & LSO-Beobachter am Heck'
+    ]
+  },
+  {
+    id: 'hs-seahawk',
+    num: '10',
+    label: 'SH-60 Plane Guard',
+    pos: [-38, 34.5, 82],
+    cameraPreset: 'overview',
+    badge: 'SH-60 Seahawk · SAR-Bereitschaft',
+    title: 'SH-60 Seahawk – „Plane Guard“ Helikopter',
+    text: 'Bei jedem Start- und Landezyklus schwebt ein SH-60 Seahawk seitlich neben dem Träger in ständiger Rettungs-Bereitschaft (Search & Rescue).',
+    bullets: [
+      'Sofort-Bergung: Rettungsschwimmer & Seilwinde erreichen verunglückte Crews in Sekunden',
+      'Fliegt parallel zu den 28 kt Fahrtwind – erkennbar am weißen Downwash-Gischtkreis',
+      '4-Blatt-Hauptrotor (16,4 m) + gekippter Heckrotor für stabilen Schwebeflug'
     ]
   }
 ]);

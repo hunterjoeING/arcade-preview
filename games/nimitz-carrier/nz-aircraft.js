@@ -193,6 +193,9 @@ export function createNimitzAircraft(scene, { onLoaded } = {}) {
           parkedAirWing.add(holder);
         }
 
+        // Reuse already-loaded F-14D GLB in Hangar Bays & Animated Elevator 2 (zero extra downloads!)
+        onLoaded?.(model, () => buildF14LandingGear(matStrut, matTire));
+
         // Bind active hero F-14D rig
         rig.wingLeft = model.getObjectByName('WingPivot_Left') || null;
         rig.wingRight = model.getObjectByName('WingPivot_Right') || null;
@@ -203,7 +206,6 @@ export function createNimitzAircraft(scene, { onLoaded } = {}) {
         root.add(model);
         fallbackGroup.visible = false;
         glbLoaded = true;
-        onLoaded?.();
       },
       undefined,
       (err) => {

@@ -14,6 +14,7 @@ import { createNimitzAircraft } from './nz-aircraft.js';
 import { computeExplainerFrame, createFlightSim, SEQUENCE_DURATION } from './nz-physics.js';
 import { createNimitzAudio } from './nz-audio.js';
 import { createNimitzCIWS } from './nz-ciws.js';
+import { createNimitzDeckLife } from './nz-decklife.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -86,7 +87,10 @@ function initNimitzApp() {
   // =========================================================================
   const ocean = createNimitzOcean(scene);
   const carrier = buildNimitzCarrier(scene);
-  const aircraft = createNimitzAircraft(scene);
+  const deckLife = createNimitzDeckLife(scene);
+  const aircraft = createNimitzAircraft(scene, {
+    onLoaded: (model, buildGearFn) => deckLife.attachF14Model(model, buildGearFn)
+  });
   const audio = createNimitzAudio();
   const flightSim = createFlightSim();
   const ciws = createNimitzCIWS(scene, audio);
@@ -130,7 +134,7 @@ function initNimitzApp() {
   // =========================================================================
   // 4. INFO CARD, CAMERA PRESETS, WEATHER & X-RAY HELPERS
   // =========================================================================
-  function renderInfoCard(badge, title, text, bullets, ctaMode = null, ctaLabel = '') {
+  function renderInfoCard(badge, title, text, bullets, ctaMode = null, ctaLabel = '', ctaAction = null) {
     const card = $('nz-info-card');
     if (!card) return;
     const visible = state.showInfoCard && state.mode === 'explainer';
@@ -151,10 +155,12 @@ function initNimitzApp() {
     }
     const ctaBtn = $('nz-info-cta');
     if (ctaBtn) {
-      ctaBtn.hidden = !ctaMode;
-      if (ctaMode) {
+      const hasCta = Boolean(ctaMode || ctaAction);
+      ctaBtn.hidden = !hasCta;
+      if (hasCta) {
         ctaBtn.textContent = ctaLabel || '🎯 Jetzt selbst abwehren →';
-        ctaBtn.dataset.ctaMode = ctaMode;
+        ctaBtn.dataset.ctaMode = ctaMode || '';
+        ctaBtn.dataset.ctaAction = ctaAction || '';
       }
     }
   }
@@ -167,6 +173,7 @@ function initNimitzApp() {
   function setXray(val) {
     state.xray = Math.max(0, Math.min(1, val));
     carrier.setXray(state.xray);
+    deckLife.setXray(state.xray);
     ocean.setXray(state.xray);
     const slider = $('nz-xray-slider');
     if (slider) slider.value = String(Math.round(state.xray * 100));
@@ -182,6 +189,9 @@ function initNimitzApp() {
     if (typeof p.autoXray === 'number' && state.xray < p.autoXray) {
       setXray(p.autoXray);
     }
+    if (p.id === 'hangar') {
+      deckLife.triggerElevator();
+    }
     if (animate) {
       flyTo(p.position, p.target, 0.78);
     } else {
@@ -192,7 +202,7 @@ function initNimitzApp() {
     document.querySelectorAll('[data-camera-preset]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.cameraPreset === p.id);
     });
-    renderInfoCard(p.infoBadge, p.infoTitle, p.infoText, p.infoBullets, p.ctaMode, p.ctaLabel);
+    renderInfoCard(p.infoBadge, p.infoTitle, p.infoText, p.infoBullets, p.ctaMode, p.ctaLabel, p.ctaAction);
     updateInfoLegend();
   }
 
@@ -310,7 +320,7 @@ function initNimitzApp() {
       btn.addEventListener('click', () => {
         state.showInfoCard = true;
         selectCameraPreset(hs.cameraPreset, true);
-        renderInfoCard(hs.badge, hs.title, hs.text, hs.bullets, hs.ctaMode, hs.ctaLabel);
+        renderInfoCard(hs.badge, hs.title, hs.text, hs.bullets, hs.ctaMode, hs.ctaLabel, hs.ctaAction);
       });
       labelLayer.appendChild(btn);
       hotspotNodes.push({ el: btn, worldPos: new THREE.Vector3(...hs.pos) });
@@ -400,8 +410,20 @@ function initNimitzApp() {
   });
 
   $('nz-info-cta')?.addEventListener('click', () => {
-    const targetMode = $('nz-info-cta')?.dataset.ctaMode || 'ciws';
+    const btn = $('nz-info-cta');
+    if (btn?.dataset.ctaAction === 'elevator') {
+      deckLife.triggerElevator();
+      return;
+    }
+    const targetMode = btn?.dataset.ctaMode || 'ciws';
     setMode(targetMode, 'manual');
+  });
+
+  $('nz-btn-elevator')?.addEventListener('click', () => {
+    deckLife.triggerElevator();
+    if (state.mode === 'explainer' && state.xray < 0.35) {
+      setXray(0.45);
+    }
   });
 
   $('nz-btn-reset')?.addEventListener('click', () => {
@@ -618,7 +640,7 @@ function initNimitzApp() {
         updatePlayPauseBtn();
       } else if (e.code === 'KeyR') {
         selectCameraPreset('overview', true);
-      } else if (e.key >= '1' && e.key <= '8') {
+      } else if (e.key >= '1' && e.key <= '9') {
         const idx = parseInt(e.key, 10) - 1;
         if (CAMERA_PRESETS[idx]) selectCameraPreset(CAMERA_PRESETS[idx].id, true);
       }
@@ -894,6 +916,7 @@ function initNimitzApp() {
       }
       const frame = computeExplainerFrame(state.sequenceId, state.seqTime);
       carrier.update(frame.machinery, elapsed, 0);
+      deckLife.update(rawDt, elapsed, frame.machinery);
       aircraft.update(frame.aircraft, frame.machinery, rawDt * state.timeScale, elapsed);
       audio.update(frame.aircraft.throttle, frame.aircraft.afterburner, frame.machinery.steamIntensity);
       updateExplainerTelemetry(frame);
@@ -913,6 +936,7 @@ function initNimitzApp() {
       // Mk 15 Phalanx CIWS Air-Defense Mode (Autonomous Radar Demo or Manual)
       const idleFrame = computeExplainerFrame('catapult', 0.4);
       carrier.update(idleFrame.machinery, elapsed, 0);
+      deckLife.update(rawDt, elapsed, idleFrame.machinery);
       aircraft.update(idleFrame.aircraft, idleFrame.machinery, 0, elapsed);
       ciws.updateCamera(camera, rawDt, false);
       updateCiwsHUD();
@@ -940,6 +964,7 @@ function initNimitzApp() {
 
       const snap = flightSim.step(rawDt, input);
       carrier.update(snap.machinery, elapsed, snap.hud.ballNorm);
+      deckLife.update(rawDt, elapsed, snap.machinery);
       aircraft.update(snap.aircraft, snap.machinery, rawDt, elapsed);
       audio.update(snap.aircraft.throttle, snap.aircraft.afterburner, snap.machinery.steamIntensity);
       updatePlayHUD(snap);

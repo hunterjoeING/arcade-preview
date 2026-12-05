@@ -700,6 +700,7 @@ export function buildNimitzCarrier(scene) {
   // 5. FOUR STRUCTURALLY SUPPORTED DECK-EDGE AIRCRAFT ELEVATORS
   // =========================================================================
   for (const el of NIMITZ_SPECS.elevators) {
+    if (el.id === 'elev2') continue; // Animated Starboard Elevator 2 is built by nz-decklife.js
     const ez = el.z + el.side * 3.2;
     // Main platform
     const plat = new THREE.Mesh(new THREE.BoxGeometry(21.0, 1.15, 15.2), matDarkSteel);
