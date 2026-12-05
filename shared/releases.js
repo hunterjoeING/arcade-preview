@@ -416,6 +416,16 @@ const arcadeReleases = {
       ],
     },
     {
+      app: "f14_tomcat", version: "0.2.0", date: "2026-12-05", type: "feature", title: "Realistisches 3D-Außenmodell (VF-103) mit echtem Cutaway & Röntgen-Shader",
+      author: "Joe",
+      highlights: [
+        "Hochwertiges, realistisch proportioniertes 3D-Außenmodell der Grumman F-14 Tomcat in US-Navy-VF-103-Lackierung (Jolly Rogers) komplett lokal eingebunden.",
+        "Vollständig gekoppelte Schwenkflügel (20°–75°), Pendel-Höhenruder (Tailerons), geneigte Seitenruder, Beaver-Tail-Luftbremsen und Fanghaken.",
+        "Echter 3D-Technik-Schnitt schneidet gezielt nur die Außenhaut auf, sodass Titan-Zentralkasten, Überschall-Einlauframpen, APG-71-Radar und F110-Triebwerke ungeschnitten sichtbar bleiben.",
+        "Neuer Fresnel-Röntgen-Modus für Hell- und Dunkelmodus, kalibrierte Kamera-Fokusse und exakt platzierte 3D-Hotspots.",
+      ],
+    },
+    {
       app: "f14_tomcat", version: "0.1.0", date: "2026-12-03", type: "feature", title: "Erste Version",
       author: "Joe", model: "Neon",
       highlights: [
