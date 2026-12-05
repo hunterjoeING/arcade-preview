@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self' data: blob:; connect-src 'self' https://hunterjoe-scores.hunterjoeing.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Verbrennungsmotor 3D – Interaktiver Explainer · HunterJoe Arcade</title>
+  <meta name="description" content="Interaktiver 3D-Explainer für Verbrennungsmotoren (R4, R6, Boxer, V6, V8, Bugatti 8,0 l W16 Quad-Turbo & 8,3 l V16 Tourbillon) mit optionalem VTG- oder Wastegate-Turbolader: Cutaway, X-Ray, Drehzahl, Gaspedal, Muschelkurve und geführte Tour." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#F6F8FC" />
+  <link rel="canonical" href="https://hunterjoeing.github.io/games/combustion-engine/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HunterJoe Arcade" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Verbrennungsmotor 3D – Interaktiver Explainer · HunterJoe Arcade" />
+  <meta property="og:description" content="Erkunde R4, R6, Boxer, V6, V8, Bugatti 8,0 l W16 Quad-Turbo und 8,3 l V16 Tourbillon mit Standard- oder VTG-Turbolader in 3D-Schnittansicht, Muschelkurve und Tour." />
+  <meta property="og:url" content="https://hunterjoeing.github.io/games/combustion-engine/" />
+  <meta property="og:image" content="https://hunterjoeing.github.io/og-cover.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Verbrennungsmotor 3D – Interaktiver Explainer",
+    "description": "Interaktiver 3D-Explainer für Viertaktmotoren in sieben Bauformen (R4, R6, Boxer, V6, V8, Bugatti 8,0 l W16 Quad-Turbo, 8,3 l V16 Tourbillon) als Otto oder Turbodiesel mit umschaltbarem Standard-Wastegate- und VTG-Turbolader.",
+    "url": "https://hunterjoeing.github.io/games/combustion-engine/",
+    "inLanguage": "de",
+    "isAccessibleForFree": true,
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any (Webbrowser)",
+    "author": { "@type": "Person", "name": "Johannes Rudolph" }
+  }
+  </script>
+  <script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('arcade_theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../shared/vendor/three-0.170.0/build/three.module.min.js",
+      "three/addons/postprocessing/GTAOPass.js": "./vendor/three-0.170.0-addons/postprocessing/GTAOPass.js?v=0.7.0",
+      "three/addons/": "../../shared/vendor/three-0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="../../shared/arcade.css" />
+  <link rel="stylesheet" href="./styles.css?v=0.7.0" />
+</head>
+<body>
+  <header class="arcade-topbar ce-topbar">
+    <div class="topbar-left">
+      <a class="back-hub-btn" href="../../explainers.html" aria-label="Zurück zu den 3D-Technik-Explainer-Modellen">← 3D-Explainer</a>
+      <h1 class="topbar-title">🔥 Verbrennungsmotor 3D</h1>
+      <button type="button" class="ce-version-pill" id="ce-version-btn" title="Änderungen dieser Version anzeigen">v0.7.0</button>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="icon-btn" id="btn-arcade-theme" title="Hell-/Dunkel-Modus wechseln">☀️</button>
+      <button type="button" class="icon-btn" id="btn-mute" title="Ton an/aus">🔊</button>
+    </div>
+  </header>
+
+  <main class="ce-workspace">
+    <section class="ce-viewport" id="ce-viewport" aria-label="Interaktive 3D-Ansicht Verbrennungsmotor">
+      <canvas id="ce-canvas"></canvas>
+      <div class="ce-label-layer" id="ce-label-layer" aria-label="Bauteil-Beschriftungen"></div>
+
+      <!-- 01 Cutaway · 02 X-Ray · 03 Explosionsansicht -->
+      <div class="ce-mode-dock" role="toolbar" aria-label="3D-Ansicht und Einstellungen">
+        <div class="ce-dock-group">
+          <button type="button" class="ce-mode-btn" data-view-mode="normal">Außenansicht</button>
+          <button type="button" class="ce-mode-btn active" data-view-mode="cutaway"><span class="ce-mode-num">01</span> Cutaway</button>
+          <button type="button" class="ce-mode-btn" data-view-mode="xray"><span class="ce-mode-num">02</span> X-Ray</button>
+          <button type="button" class="ce-mode-btn" data-view-mode="exploded"><span class="ce-mode-num">03</span> Explosionsansicht</button>
+        </div>
+        <div class="ce-dock-group ce-dock-actions">
+          <button type="button" class="ce-chip-btn ce-engine-chip" id="ce-engine-chip" title="Aktiven Motor wechseln">R4 · Otto-Sauger</button>
+          <button type="button" class="ce-chip-btn" id="ce-btn-labels" title="Baugruppen beschriften">🏷️ Labels</button>
+          <button type="button" class="ce-chip-btn active" id="ce-btn-flow" title="Gaswechsel-Partikel anzeigen">💨 Gasfluss</button>
+          <button type="button" class="ce-chip-btn" id="ce-btn-reset" title="Kamera zurücksetzen">↺ Reset</button>
+          <button type="button" class="ce-chip-btn" id="ce-btn-settings" aria-label="Einstellungen" title="Einstellungen" aria-expanded="false" aria-controls="ce-settings"><span aria-hidden="true">⚙︎</span></button>
+        </div>
+        <section id="ce-settings" class="ce-settings-panel" aria-labelledby="ce-settings-heading" hidden>
+          <h2 id="ce-settings-heading">Einstellungen</h2>
+          <fieldset id="ce-ao-options" aria-describedby="ce-ao-status">
+            <legend>Ambient Occlusion</legend>
+            <small id="ce-ao-status">Kontaktschatten · automatisch</small>
+            <div class="ce-ao-options">
+              <label><input type="radio" name="ce-ao" value="0"><span>Aus</span></label>
+              <label><input type="radio" name="ce-ao" value="1"><span>Niedrig</span></label>
+              <label><input type="radio" name="ce-ao" value="2"><span>Mittel</span></label>
+              <label><input type="radio" name="ce-ao" value="3"><span>Stark</span></label>
+            </div>
+          </fieldset>
+          <label class="ce-setting-row">Schatten <input type="checkbox" id="ce-shadows" checked></label>
+          <div>
+            <div class="ce-setting-row"><label for="ce-gas-density">Gasdichte</label><output for="ce-gas-density" id="ce-density-value">100 %</output></div>
+            <input type="range" id="ce-gas-density" min="25" max="200" step="5" value="100" aria-valuetext="100 %">
+          </div>
+          <div class="ce-setting-row ce-fps">FPS <span id="ce-settings-fps">–</span></div>
+        </section>
+      </div>
+
+      <!-- Explosion Warning / Recovery Banner -->
+      <div class="ce-explosion-banner hidden" id="ce-explosion-banner" role="alert"></div>
+
+      <!-- 06 Step-by-Step Tour Card -->
+      <div class="ce-tour-card hidden" id="ce-tour-card" role="dialog" aria-label="Schritt-für-Schritt-Tour"></div>
+
+      <div class="ce-bottom-bar">
+        <button type="button" class="ce-tour-launcher" id="ce-btn-tour">🧭 06 Schritt-für-Schritt-Tour</button>
+        <button type="button" class="ce-mobile-toggle" id="ce-mobile-panel-toggle" aria-expanded="false">⚙️ Motor, Last &amp; Diagramme</button>
+        <div class="ce-orbit-hint">Ziehen: Drehen · Scroll/Pinch: Zoom · Klick: Bauteil prüfen</div>
+      </div>
+    </section>
+
+    <div class="ce-drawer-backdrop" id="ce-drawer-backdrop" aria-hidden="true"></div>
+
+    <!-- Right Engineering Sidebar -->
+    <aside class="ce-side-panel" id="ce-side-panel" aria-label="Motorauswahl, Drehzahl, Last, Diagramme und Bauteil-Inspektor">
+      <div class="ce-drawer-header">
+        <span class="ce-drawer-handle" aria-hidden="true"></span>
+        <div class="ce-drawer-header-row">
+          <span class="ce-drawer-title">⚙️ Motor, Last &amp; Diagramme</span>
+          <button type="button" class="ce-drawer-close" id="ce-drawer-close" aria-label="Zurück zur 3D-Ansicht">✕ Zurück zu 3D</button>
+        </div>
+      </div>
+
+      <!-- 00 Motor-Konzept, Bauform & Aufladung -->
+      <div class="ce-panel-section ce-engine-picker">
+        <div class="ce-section-head">
+          <span class="ce-section-label">00 · Motor &amp; Bauform</span>
+          <span class="ce-engine-spec-tag" id="ce-engine-spec-tag">2,0 l · 16V</span>
+        </div>
+        <div class="ce-concept-row" role="group" aria-label="Antriebskonzept">
+          <button type="button" class="ce-variant-btn active" data-concept="otto" aria-pressed="true">⛽ Otto (Benzin)</button>
+          <button type="button" class="ce-variant-btn" data-concept="diesel" aria-pressed="false">🛢️ Turbodiesel</button>
+        </div>
+        <div class="ce-layout-row" role="group" aria-label="Motor-Bauform">
+          <button type="button" class="ce-variant-btn active" data-layout="r4" aria-pressed="true">R4</button>
+          <button type="button" class="ce-variant-btn" data-layout="r6" aria-pressed="false">R6</button>
+          <button type="button" class="ce-variant-btn" data-layout="boxer4" aria-pressed="false" title="180° Vierzylinder-Boxer (2,0 l)">Boxer 4</button>
+          <button type="button" class="ce-variant-btn" data-layout="boxer6" aria-pressed="false" title="180° Sechszylinder-Boxer (3,0 l)">Boxer 6</button>
+          <button type="button" class="ce-variant-btn" data-layout="v6" aria-pressed="false">V6</button>
+          <button type="button" class="ce-variant-btn" data-layout="v8" aria-pressed="false">V8</button>
+          <button type="button" class="ce-variant-btn ce-variant-otto-only" data-layout="w16" aria-pressed="false" title="Bugatti 8,0 l W16 Quad-Turbo (nur Otto)">W16 8.0</button>
+          <button type="button" class="ce-variant-btn ce-variant-otto-only" data-layout="v16" aria-pressed="false" title="Bugatti Tourbillon 8,3 l V16 Sauger (nur Otto)">V16 8.3</button>
+        </div>
+        <div class="ce-turbo-wrap">
+          <div class="ce-sub-label">Aufladung / Turbolader</div>
+          <div class="ce-turbo-row" role="group" aria-label="Aufladung und Turbolader-Typ">
+            <button type="button" class="ce-variant-btn active" data-turbo="none" aria-pressed="true">Sauger</button>
+            <button type="button" class="ce-variant-btn" data-turbo="wastegate" aria-pressed="false">Standard-Turbo</button>
+            <button type="button" class="ce-variant-btn" data-turbo="vtg" aria-pressed="false">VTG-Lader</button>
+          </div>
+        </div>
+        <p class="ce-engine-subtitle" id="ce-engine-subtitle">2,0 l · 0° Reihe · DOHC 16V · Saugrohreinspritzung</p>
+      </div>
+
+      <!-- 04 RPM Slider + Slow-Mo -->
+      <div class="ce-panel-section ce-driving-controls">
+        <div class="ce-section-head">
+          <label class="ce-section-label" for="ce-rpm-slider">04 · Motordrehzahl (RPM)</label>
+          <span class="ce-rpm-readout" id="ce-rpm-val">2.400 U/min</span>
+        </div>
+        <input type="range" class="ce-slider" id="ce-rpm-slider" min="800" max="7000" step="50" value="2400" />
+        <div class="ce-section-head">
+          <label class="ce-section-label" for="ce-load-slider">04b · Gaspedal (Last)</label>
+          <span class="ce-rpm-readout" id="ce-load-val">38 %</span>
+        </div>
+        <p class="ce-load-help" id="ce-load-help">Das Pedal öffnet die Drosselklappe und stellt hier zugleich die Motorlast ein.</p>
+        <input type="range" class="ce-slider ce-load-slider" id="ce-load-slider" min="0" max="100" step="1" value="38" aria-describedby="ce-load-help" aria-valuetext="38 %" />
+        <div class="ce-gear-selector" id="ce-gear-selector" role="group" aria-label="Gangwahlanzeige" aria-describedby="ce-gear-info">
+          <span data-gear="0">N</span>
+          <span data-gear="1">1</span>
+          <span data-gear="2">2</span>
+          <span data-gear="3">3</span>
+          <span data-gear="4">4</span>
+          <span data-gear="5" class="active" aria-current="true">5</span>
+          <span data-gear="6">6</span>
+        </div>
+        <p class="ce-gear-info" id="ce-gear-info">5. Gang · i = 0,85 · Achse 3,2 · Konstantfahrt</p>
+        <div class="ce-preset-row">
+          <button type="button" class="ce-preset-btn" data-rpm="800" data-load="0" aria-pressed="false">Leerlauf</button>
+          <button type="button" class="ce-preset-btn active" data-rpm="2400" data-load="38" aria-pressed="true">Cruise</button>
+          <button type="button" class="ce-preset-btn" data-rpm="4250" data-load="100" aria-pressed="false">Max Nm</button>
+          <button type="button" class="ce-preset-btn" data-rpm="5950" data-load="100" aria-pressed="false">Max kW</button>
+        </div>
+        <div class="ce-speed-wrap">
+          <div class="ce-sub-label">Darstellungs-Tempo (Zeitlupe für 4-Takt-Analyse)</div>
+          <div class="ce-speed-row">
+            <button type="button" class="ce-speed-btn" data-scale="0">⏸ Pause</button>
+            <button type="button" class="ce-speed-btn" data-scale="0.06">0,06×</button>
+            <button type="button" class="ce-speed-btn active" data-scale="0.16">0,16×</button>
+            <button type="button" class="ce-speed-btn" data-scale="0.38">0,38×</button>
+          </div>
+        </div>
+        <div class="ce-status-pill" id="ce-status-badge" data-status="cruise">Teillast</div>
+      </div>
+
+      <!-- Live Cylinder Firing Order -->
+      <div class="ce-panel-section">
+        <div class="ce-section-head">
+          <span class="ce-section-label" id="ce-cyl-title">4-Takt Live · Zündfolge 1–3–4–2</span>
+          <span id="ce-cyl-spec" style="font-size:11px;color:var(--text-subtle);">2,0 l · DOHC 16V</span>
+        </div>
+        <div class="ce-cyl-grid" id="ce-cyl-grid" aria-label="Aktueller Takt pro Zylinder">
+          <div class="ce-cyl-pill" id="ce-cyl-badge-0" data-stroke="intake"><span class="ce-cyl-num">Zyl 1</span><span class="ce-cyl-stroke">Ansaugen</span></div>
+          <div class="ce-cyl-pill" id="ce-cyl-badge-1" data-stroke="compression"><span class="ce-cyl-num">Zyl 2</span><span class="ce-cyl-stroke">Verdichten</span></div>
+          <div class="ce-cyl-pill" id="ce-cyl-badge-2" data-stroke="exhaust"><span class="ce-cyl-num">Zyl 3</span><span class="ce-cyl-stroke">Ausstoßen</span></div>
+          <div class="ce-cyl-pill" id="ce-cyl-badge-3" data-stroke="power"><span class="ce-cyl-num">Zyl 4</span><span class="ce-cyl-stroke">Arbeiten</span></div>
+        </div>
+      </div>
+
+      <!-- Live Telemetry -->
+      <div class="ce-telemetry-grid" aria-label="Live-Telemetrie">
+        <div class="ce-metric">
+          <div class="ce-metric-label">Leistung</div>
+          <div class="ce-metric-val power" id="ce-tel-power">16 kW (22 PS)</div>
+        </div>
+        <div class="ce-metric">
+          <div class="ce-metric-label">Drehmoment</div>
+          <div class="ce-metric-val torque" id="ce-tel-torque">65 Nm</div>
+        </div>
+        <div class="ce-metric">
+          <div class="ce-metric-label">Zündungen / Sek.</div>
+          <div class="ce-metric-val" id="ce-tel-ign">80 / s</div>
+        </div>
+        <div class="ce-metric">
+          <div class="ce-metric-label">Wirkungsgrad η</div>
+          <div class="ce-metric-val" id="ce-tel-eff">26 %</div>
+          <div class="ce-metric-label" id="ce-tel-eff-note" hidden>keine Nutzleistung</div>
+        </div>
+        <div class="ce-metric">
+          <div class="ce-metric-label">Gang</div>
+          <div class="ce-metric-val" id="ce-tel-gear">5. Gang</div>
+          <div class="ce-metric-label" id="ce-tel-gear-note">Konstantfahrt</div>
+        </div>
+        <div class="ce-metric">
+          <div class="ce-metric-label">Geschwindigkeit</div>
+          <div class="ce-metric-val" id="ce-tel-speed">106 km/h</div>
+        </div>
+        <div class="ce-metric">
+          <div class="ce-metric-label">Spez. Verbrauch</div>
+          <div class="ce-metric-val" id="ce-tel-bsfc">326 g/kWh</div>
+        </div>
+        <div class="ce-metric">
+          <div class="ce-metric-label">Verbrauch</div>
+          <div class="ce-metric-val" id="ce-tel-fuel">6,7 l/100km</div>
+          <div class="ce-metric-label" id="ce-tel-fuel-note">7,1 l/h</div>
+        </div>
+        <div class="ce-metric ce-metric-boost" id="ce-metric-boost" hidden>
+          <div class="ce-boost-head">
+            <div class="ce-metric-label" id="ce-boost-title">Ladedruck (VTG-Lader)</div>
+            <button type="button" class="ce-turbo-focus-btn" id="ce-btn-turbo-focus" title="Kamera nah an die Turbine fahren, um VTG-Leitschaufeln bzw. Wastegate im Detail zu beobachten">🔍 Lader-Detail</button>
+          </div>
+          <div class="ce-metric-val boost" id="ce-tel-boost">0,00 bar</div>
+          <div class="ce-turbo-meter" aria-hidden="true"><div class="ce-turbo-meter-fill" id="ce-turbo-meter-fill"></div></div>
+          <div class="ce-metric-label" id="ce-tel-boost-note">VTG-Leitschaufeln · 50 %</div>
+        </div>
+        <p class="ce-map-help ce-drivetrain-note" id="ce-drivetrain-note">Beispielwerte: 6-Gang-Automatik (4,04 … 0,69), Achsantrieb 3,2, Reifen 225/45 R17, Kompaktklasse 1500 kg, cw·A 0,65 m².</p>
+      </div>
+
+      <!-- 05 Torque & Power Curve Chart -->
+      <div class="ce-panel-section">
+        <div class="ce-section-head">
+          <span class="ce-section-label">05 · Leistung &amp; Drehmoment</span>
+          <span style="font-size:11px;color:var(--text-subtle);">Prüfstand</span>
+        </div>
+        <div class="ce-chart-wrap">
+          <svg id="ce-dyno-chart" viewBox="0 0 320 158" role="img" aria-label="Leistung und Drehmoment bei Volllast über der Motordrehzahl"></svg>
+        </div>
+        <div class="ce-chart-legend">
+          <span><strong style="color:#2563eb;">━</strong> Leistung (kW) · <strong style="color:#ea580c;">┄</strong> Drehmoment (Nm) · Volllast</span>
+          <span>Ziehen ändert die Drehzahl</span>
+        </div>
+      </div>
+
+      <div class="ce-panel-section ce-map-section">
+        <div class="ce-section-head">
+          <span class="ce-section-label">05b · Muschelkurve (Wirkungsgradkennfeld)</span>
+        </div>
+        <div class="ce-chart-wrap">
+          <svg id="ce-bsfc-map" viewBox="0 0 320 200" role="img" aria-label="Wirkungsgradkennfeld mit Drehzahl, Nutzmoment und effektivem Mitteldruck" aria-describedby="ce-map-help ce-map-note"></svg>
+        </div>
+        <div class="ce-chart-legend ce-map-legend">
+          <span class="ce-map-legend-item"><i class="ce-map-key" aria-hidden="true"></i> Volllast</span>
+          <span class="ce-map-legend-item"><i class="ce-map-key road" aria-hidden="true"></i> Fahrwiderstand je Gang (konstante Fahrt)</span>
+        </div>
+        <p class="ce-map-help" id="ce-map-help">Muschellinien in g/kWh. Tippen oder Ziehen setzt Drehzahl und Last.</p>
+        <div class="ce-map-readout">
+          <span>η <strong id="ce-map-eff">26 %</strong></span>
+          <span>Spez. Verbrauch <strong id="ce-map-bsfc">326 g/kWh</strong></span>
+        </div>
+        <p class="ce-map-help" id="ce-map-note">Vereinfachtes Beispielkennfeld für einen klassischen 2,0-l-Saugbenziner mit Saugrohreinspritzung, keine Messdaten.</p>
+      </div>
+
+      <!-- Selected Part Inspector -->
+      <div class="ce-panel-section" id="ce-inspector" aria-live="polite"></div>
+    </aside>
+  </main>
+
+  <script src="../../shared/arcade.js?v=0.4.1"></script>
+  <script src="../../shared/releases.js?v=0.7.0"></script>
+  <script src="../../shared/update-banner.js?v=0.4.0"></script>
+  <script src="../../shared/burger-menu.js?v=0.4.0"></script>
+  <script type="module" src="./ce-main.js?v=0.7.0"></script>
+</body>
+</html>

@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self' data: blob:; connect-src 'self' https://hunterjoe-scores.hunterjoeing.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Bild-Quiz über Prozessoren (CPUs) der letzten 25 Jahre (2000–Heute): Vom 1-GHz-Rennen (Athlon Thunderbird & Pentium 4) über Athlon 64, Core 2 Duo, Nehalem & Sandy Bridge bis Ryzen, Threadripper, Apple M1 & 3D V-Cache." />
+  <title>Prozessoren (CPUs) der letzten 25 Jahre · Bild-Quiz · HunterJoe Arcade</title>
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#F6F8FC" />
+  <link rel="canonical" href="https://hunterjoeing.github.io/games/quiz-cpus/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HunterJoe Arcade" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Prozessoren (CPUs) der letzten 25 Jahre · Bild-Quiz · HunterJoe Arcade" />
+  <meta property="og:description" content="Bild-Quiz über Prozessoren (CPUs) der letzten 25 Jahre (2000–Heute): Vom 1-GHz-Rennen (Athlon Thunderbird &amp; Pentium 4) über Athlon 64, Core 2 Duo, Nehalem &amp; Sandy Bridge bis Ryzen, Threadripper, Apple M1 &amp; 3D V-Cache." />
+  <meta property="og:url" content="https://hunterjoeing.github.io/games/quiz-cpus/" />
+  <meta property="og:image" content="https://hunterjoeing.github.io/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Prozessoren (CPUs) der letzten 25 Jahre · Bild-Quiz · HunterJoe Arcade" />
+  <meta name="twitter:description" content="Bild-Quiz über Prozessoren (CPUs) der letzten 25 Jahre (2000–Heute): Vom 1-GHz-Rennen (Athlon Thunderbird &amp; Pentium 4) über Athlon 64, Core 2 Duo, Nehalem &amp; Sandy Bridge bis Ryzen, Threadripper, Apple M1 &amp; 3D V-Cache." />
+  <meta name="twitter:image" content="https://hunterjoeing.github.io/og-cover.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Quiz",
+        "name": "Prozessoren (CPUs) Bild-Quiz (2000–Heute)",
+        "description": "Bild-Quiz über Prozessoren (CPUs) der letzten 25 Jahre (2000–Heute): Vom 1-GHz-Rennen (Athlon Thunderbird & Pentium 4) über Athlon 64, Core 2 Duo, Nehalem & Sandy Bridge bis Ryzen, Threadripper, Apple M1 & 3D V-Cache.",
+        "url": "https://hunterjoeing.github.io/games/quiz-cpus/",
+        "inLanguage": "de",
+        "isAccessibleForFree": true,
+        "about": "Prozessoren (CPUs) & Die-Shots der letzten 25 Jahre",
+        "educationalUse": "Selbsttest / Wissensquiz",
+        "image": "https://hunterjoeing.github.io/og-cover.png",
+        "author": {
+          "@type": "Person",
+          "name": "Johannes Rudolph"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "HunterJoe Arcade",
+            "item": "https://hunterjoeing.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Prozessoren (CPUs) Bild-Quiz (2000–Heute)",
+            "item": "https://hunterjoeing.github.io/games/quiz-cpus/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('arcade_theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/arcade.css" />
+  <style>
+    :root {
+      --cpu-bg: #050b16;
+      --cpu-panel: rgba(11, 20, 38, 0.94);
+      --cpu-inset: rgba(7, 13, 26, 0.88);
+      --cpu-border: rgba(56, 189, 248, 0.22);
+      --cpu-border-strong: rgba(125, 211, 252, 0.45);
+      --cpu-accent: #0ea5e9;
+      --cpu-gold: #f59e0b;
+      --cpu-green: #4ade80;
+      --cpu-rose: #fb7185;
+      --cpu-text: #f8fafc;
+      --cpu-muted: #94a3b8;
+    }
+
+    html, body {
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(14, 165, 233, 0.26) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 12%, rgba(249, 115, 22, 0.16) 0%, transparent 45%),
+        linear-gradient(180deg, #091326 0%, #050b16 60%, #03070e 100%);
+      color: var(--cpu-text);
+      min-height: 100%;
+    }
+
+    .arcade-topbar {
+      background: rgba(5, 11, 22, 0.92);
+      border-bottom: 1px solid var(--cpu-border);
+    }
+
+    .back-hub-btn {
+      background: rgba(15, 29, 54, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #f1f5f9;
+    }
+    .back-hub-btn:hover {
+      background: rgba(23, 43, 77, 0.92);
+      border-color: rgba(125, 211, 252, 0.65);
+    }
+
+    .icon-btn {
+      background: rgba(11, 20, 38, 0.85);
+      border-color: var(--cpu-border);
+    }
+
+    .quiz-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .surface-panel {
+      background: var(--cpu-panel);
+      border: 1px solid var(--cpu-border);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
+    }
+
+    .hidden { display: none !important; }
+
+    .menu-panel { padding: 26px 24px 24px; }
+
+    .hero-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .cpu-crest-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #0284c7, #ea580c);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.32);
+    }
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 3.2vw, 28px);
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: #f8fafc;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      max-width: 68ch;
+    }
+
+    .settings-band {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--cpu-border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .setting-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+
+    .setting-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--cpu-muted);
+      min-width: 118px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .opt-pill {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--cpu-border);
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .opt-pill:hover {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: var(--cpu-border-strong);
+      color: #f8fafc;
+    }
+    .opt-pill.active-relaxed {
+      background: rgba(14, 165, 233, 0.24);
+      border-color: rgba(56, 189, 248, 0.7);
+      color: #e0f2fe;
+      font-weight: 700;
+    }
+    .opt-pill.active-timer {
+      background: rgba(217, 119, 6, 0.24);
+      border-color: rgba(245, 158, 11, 0.65);
+      color: #fef3c7;
+      font-weight: 700;
+    }
+    .opt-pill.active-len {
+      background: rgba(234, 88, 12, 0.24);
+      border-color: rgba(251, 146, 60, 0.68);
+      color: #ffedd5;
+      font-weight: 700;
+    }
+
+    .setting-hint {
+      font-size: 13px;
+      color: var(--cpu-muted);
+      line-height: 1.45;
+    }
+
+    .cat-section-title {
+      margin: 22px 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cpu-muted);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cat-card {
+      text-align: left;
+      padding: 18px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(16, 30, 56, 0.92), rgba(8, 15, 30, 0.96));
+      border: 1px solid var(--cpu-border);
+      color: var(--cpu-text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cpu-border-strong);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+    }
+    .cat-card.main-tour {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(155deg, rgba(2, 132, 199, 0.24), rgba(11, 20, 38, 0.96));
+    }
+
+    .cat-era {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fcd34d;
+    }
+    .cat-name {
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .cat-desc {
+      font-size: 13.5px;
+      color: #94a3b8;
+      line-height: 1.48;
+      flex: 1;
+    }
+    .cat-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .cat-go {
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    .stage-panel { padding: 20px 22px 24px; }
+
+    .stage-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--cpu-border);
+      margin-bottom: 14px;
+    }
+
+    .progress-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+    .recognized-tag {
+      color: #86efac;
+      font-weight: 700;
+    }
+
+    .timer-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(14, 165, 233, 0.18);
+      color: #bae6fd;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .timer-track {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #0ea5e9, #f59e0b, #ef4444);
+      transition: width 0.12s linear;
+    }
+
+    .hw-figure { margin: 0 0 14px; }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      max-height: clamp(235px, 38vh, 360px);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #030711;
+      border: 1px solid var(--cpu-border);
+      cursor: zoom-in;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: radial-gradient(circle at center, #0f1b33 0%, #030711 100%);
+      transition: transform 0.28s ease;
+    }
+    .photo-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    .photo-zoom-btn {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(5, 11, 22, 0.86);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .photo-credit {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.8px;
+      color: var(--cpu-muted);
+    }
+    .photo-credit a {
+      color: #7dd3fc;
+      text-decoration: underline;
+    }
+
+    .q-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .meta-tag {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(15, 29, 54, 0.88);
+      border: 1px solid var(--cpu-border);
+      color: #e2e8f0;
+    }
+    .meta-tag.era {
+      color: #fde68a;
+      background: rgba(120, 53, 15, 0.26);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .q-text {
+      margin: 0 0 18px;
+      font-size: clamp(18px, 2.3vw, 21px);
+      font-weight: 800;
+      line-height: 1.4;
+      color: #f8fafc;
+    }
+
+    .answers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .ans-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--cpu-border);
+      background: var(--cpu-inset);
+      color: #f8fafc;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, transform 0.1s;
+    }
+    .ans-btn:hover:not(:disabled) {
+      background: rgba(20, 36, 66, 0.92);
+      border-color: var(--cpu-border-strong);
+      transform: translateY(-1px);
+    }
+    .ans-btn:disabled { cursor: default; }
+    .ans-btn.eliminated { opacity: 0.22; pointer-events: none; }
+    .ans-btn.correct {
+      background: rgba(22, 101, 52, 0.44);
+      border-color: rgba(74, 222, 128, 0.82);
+      color: #dcfce7;
+    }
+    .ans-btn.wrong {
+      background: rgba(159, 18, 57, 0.38);
+      border-color: rgba(251, 113, 133, 0.75);
+      color: #ffe4e6;
+    }
+
+    .ans-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(30, 58, 95, 0.8);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .helpers-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--cpu-border);
+    }
+
+    .helper-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--cpu-border);
+      background: rgba(11, 20, 38, 0.85);
+      color: #e2e8f0;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .helper-btn:disabled { opacity: 0.36; cursor: not-allowed; }
+
+    .steckbrief {
+      margin-top: 20px;
+      padding: 20px 20px 18px;
+      border-radius: 14px;
+      background: rgba(6, 12, 24, 0.94);
+      border: 1px solid var(--cpu-border);
+      border-left: 4px solid var(--cpu-accent);
+      animation: fadeSlideUp 0.22s ease;
+    }
+    .steckbrief.is-right { border-left-color: var(--cpu-green); }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .sb-verdict {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .sb-verdict.ok { color: #86efac; }
+    .sb-verdict.miss { color: #fda4af; }
+    .sb-verdict.skip { color: #fde68a; }
+
+    .sb-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sb-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 850;
+      color: #f8fafc;
+    }
+    .sb-nick {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #fcd34d;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px 16px;
+      margin: 0 0 14px;
+      padding: 12px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .spec-item dt {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cpu-muted);
+      margin-bottom: 2px;
+    }
+    .spec-item dd {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .sb-trivia {
+      margin: 0 0 16px;
+      font-size: 15px;
+      line-height: 1.58;
+      color: #dbeafe;
+    }
+
+    .sb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sb-commons-link {
+      font-size: 12.5px;
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+    .sb-commons-link:hover { text-decoration: underline; }
+
+    .cpu-primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.34);
+    }
+
+    .result-panel { padding: 26px 24px 28px; }
+    .result-head {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--cpu-border);
+    }
+    .result-summary-pill {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .result-score-line {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 850;
+      margin: 0 0 6px;
+    }
+    .result-sub {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: #cbd5e1;
+    }
+    .result-cta-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .gallery-heading {
+      margin: 22px 0 14px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .gallery-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .gallery-row {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(7, 13, 26, 0.82);
+      border: 1px solid var(--cpu-border);
+      align-items: start;
+    }
+    .gallery-thumb {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--cpu-border);
+      padding: 0;
+      background: #030711;
+      cursor: zoom-in;
+    }
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .gallery-info h3 {
+      margin: 0 0 4px;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+    .gallery-meta {
+      font-size: 12.5px;
+      color: #fcd34d;
+      margin-bottom: 6px;
+    }
+    .gallery-trivia {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+    .gallery-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--cpu-muted);
+    }
+    .outcome-badge {
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .outcome-badge.ok { background: rgba(22, 101, 52, 0.4); color: #86efac; }
+    .outcome-badge.miss { background: rgba(159, 18, 57, 0.35); color: #fda4af; }
+    .outcome-badge.skip { background: rgba(120, 53, 15, 0.38); color: #fde68a; }
+
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9995;
+      background: rgba(2, 6, 15, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .lightbox-inner {
+      position: relative;
+      max-width: min(1160px, 96vw);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: #030712;
+    }
+    .lightbox-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    @media (max-width: 680px) {
+      .menu-panel, .stage-panel, .result-panel { padding: 16px 14px 20px; }
+      .cat-grid, .answers-grid, .gallery-row { grid-template-columns: 1fr; }
+      .hero-head { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body data-no-leaderboard="1">
+  <header class="arcade-topbar">
+    <div class="topbar-left">
+      <a href="../../quizzes.html" class="back-hub-btn">← Quizze</a>
+      <div class="topbar-title">🔬 Prozessoren (CPUs) · 25 Jahre</div>
+    </div>
+    <div class="topbar-right">
+      <button id="btn-mute" class="icon-btn" onclick="ArcadeAudio.toggleMute(this)" title="Ton AN/AUS">🔊</button>
+    </div>
+  </header>
+
+  <main class="quiz-wrap">
+    <section id="screen-menu" class="surface-panel menu-panel">
+      <div class="hero-head">
+        <div class="cpu-crest-badge" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+            <rect x="9" y="9" width="18" height="18" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="13" y="13" width="10" height="10" rx="1.5" fill="#38bdf8"/>
+            <path d="M13 4v5M18 4v5M23 4v5M13 27v5M18 27v5M23 27v5M4 13h5M4 18h5M4 23h5M27 13h5M27 18h5M27 23h5" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="hero-title">Prozessoren (CPUs) der letzten 25 Jahre (2000–Heute)</h1>
+          <p class="hero-lead">
+            Vom historischen 1-GHz-Duell im Jahr 2000 über AMD Athlon 64, Intel Core 2 Duo, Q6600, Nehalem und Sandy Bridge bis zur Ryzen-Chiplet-Revolution, Apple Silicon M1 und 3D V-Cache:
+            Erkenne die legendärsten Prozessoren anhand ihrer Fotos und Architektur-Meilensteine!
+          </p>
+        </div>
+      </div>
+
+      <div class="settings-band">
+        <div class="setting-row">
+          <span class="setting-label">Zeitmodus</span>
+          <div class="pill-group" id="countdown-bar">
+            <button type="button" id="opt-timer-off" class="opt-pill active-relaxed" data-timer="0">☕ Ohne Zeitlimit (Standard)</button>
+            <button type="button" id="opt-timer-on" class="opt-pill" data-timer="1">⏱ Optionaler Countdown (35s)</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Rundenlänge</span>
+          <div class="pill-group" id="length-bar">
+            <button type="button" class="opt-pill active-len" data-len="8">8 CPUs</button>
+            <button type="button" class="opt-pill" data-len="12">12 CPUs</button>
+            <button type="button" class="opt-pill" data-len="all">Alle 16 CPUs</button>
+          </div>
+        </div>
+        <div id="pool-status-bar" class="pool-status-bar"></div>
+      </div>
+
+      <div class="cat-section-title">Epoche wählen &amp; starten</div>
+      <div id="cat-grid" class="cat-grid"></div>
+    </section>
+
+    <section id="screen-play" class="surface-panel stage-panel hidden">
+      <div class="stage-topbar">
+        <div class="progress-cluster">
+          <span>CPU <strong id="q-num">1</strong> von <strong id="q-total">8</strong></span>
+          <span class="recognized-tag">✓ Erkannt: <span id="q-correct-count">0</span></span>
+        </div>
+        <button type="button" id="btn-play-timer" class="timer-toggle-btn">☕ Kein Zeitlimit</button>
+      </div>
+
+      <div id="timer-track" class="timer-track hidden">
+        <div id="timer-fill" class="timer-fill"></div>
+      </div>
+
+      <figure class="hw-figure">
+        <div id="photo-frame" class="photo-frame" title="Klicken zum Vergrößern">
+          <img id="hw-img" src="" alt="Prozessor-Foto zur aktuellen Frage" decoding="async" />
+          <button type="button" id="btn-zoom-photo" class="photo-zoom-btn">🔍 Foto vergrößern</button>
+        </div>
+        <figcaption class="photo-credit">
+          <span id="photo-attribution"></span>
+          <span id="photo-status-note">Klick aufs Bild öffnet Vollansicht</span>
+        </figcaption>
+      </figure>
+
+      <div class="q-meta-tags">
+        <span id="q-cat-pill" class="meta-tag">Ära</span>
+        <span id="q-era-pill" class="meta-tag era">Jahr</span>
+      </div>
+
+      <h2 id="q-text" class="q-text"></h2>
+      <div id="answers-grid" class="answers-grid"></div>
+
+      <div class="helpers-row">
+        <button type="button" id="joker-50" class="helper-btn">🎯 50:50 Tipp</button>
+        <button type="button" id="joker-skip" class="helper-btn">⏭ Auflösen &amp; weiter</button>
+        <button type="button" id="btn-back-menu" class="helper-btn" style="margin-left:auto;">← Epochenauswahl</button>
+      </div>
+
+      <div id="fact-sheet" class="steckbrief hidden" aria-live="polite">
+        <div id="sb-verdict" class="sb-verdict ok"></div>
+        <div class="sb-heading-row">
+          <h3 id="sb-title" class="sb-title"></h3>
+          <span id="sb-nick" class="sb-nick"></span>
+        </div>
+        <dl id="sb-specs" class="spec-grid"></dl>
+        <p id="sb-trivia" class="sb-trivia"></p>
+        <div class="sb-actions">
+          <span id="sb-commons-wrap"></span>
+          <button type="button" id="btn-next-q" class="cpu-primary-btn">Nächste CPU ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-result" class="surface-panel result-panel hidden">
+      <div class="result-head">
+        <div class="result-summary-pill">🔬 CPU-Historie 2000–Heute · Bild-Auswertung</div>
+        <h2 id="res-score-line" class="result-score-line"></h2>
+        <p id="res-sub" class="result-sub"></p>
+        <div class="result-cta-row">
+          <button type="button" id="btn-replay" class="cpu-primary-btn">🔄 Noch einmal spielen</button>
+          <button type="button" id="btn-change-cat" class="secondary-btn">🔬 Andere Epoche</button>
+          <a href="../../quizzes.html" class="secondary-btn" style="text-decoration:none;">🏠 Quizze</a>
+        </div>
+      </div>
+
+      <h3 class="gallery-heading">📖 Alle Prozessoren dieser Runde im Architektur-Überblick</h3>
+      <div id="gallery-list" class="gallery-list"></div>
+    </section>
+  </main>
+
+  <div id="lightbox-modal" class="lightbox-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Großansicht" />
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <button type="button" id="btn-lightbox-close" class="secondary-btn">✕ Schließen (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../shared/arcade.js"></script>
+  <script src="../../shared/quiz-engine.js"></script>
+  <script src="../../shared/quiz-data/bank-cpus.js"></script>
+  <script>
+    (function () {
+      const QUIZ_ID = 'cpus';
+      const COUNTDOWN_KEY = 'arcade_cpus_countdown';
+      const COUNTDOWN_SEC = 35;
+
+      const CATEGORIES = [
+        {
+          id: 'alle',
+          era: '2000–Heute · Alle 16 CPUs',
+          name: 'Große Reise durch 25 Jahre Prozessor-Geschichte',
+          desc: 'Vom offenen Keramik-Die des Athlon Thunderbird über Pentium 4, Core 2 Quad Q6600 und Sandy Bridge bis Ryzen, Threadripper, Apple M1 und 3D V-Cache.',
+          cls: 'main-tour'
+        },
+        {
+          id: 'ghz_64bit',
+          era: '2000–2007 · 8 CPUs',
+          name: 'Gigahertz-Rennen, 64-Bit & erste Multicore-Ära',
+          desc: 'Athlon Thunderbird, Pentium 4, Athlon 64, Pentium M, Athlon 64 X2, Core 2 Duo E6600, Core 2 Quad Q6600 und der PlayStation-3-Cell-Prozessor.',
+          cls: ''
+        },
+        {
+          id: 'modern_chiplets',
+          era: '2008–Heute · 8 CPUs',
+          name: 'Core-i-Ära, ARM-SoCs, Chiplets & 3D V-Cache',
+          desc: 'Core i7-920 (Nehalem), i7-2600K (Sandy Bridge), AMD FX Bulldozer, Raspberry Pi ARM, Ryzen 7 1800X, Threadripper, Apple M1 und Ryzen 7 5800X3D.',
+          cls: ''
+        }
+      ];
+
+      const QUESTIONS = ArcadeQuizEngine.getBank('cpus');
+
+      let selectedLen = '8';
+      let activeCat = 'alle';
+      let deck = [];
+      let qIdx = 0;
+      let correctCount = 0;
+      let resultsLog = [];
+      let answered = false;
+      let f50Available = true;
+      let timerId = null;
+      let timeLeft = COUNTDOWN_SEC;
+      let countdownExpired = false;
+
+      function isCountdownEnabled() {
+        try { return localStorage.getItem(COUNTDOWN_KEY) === '1'; } catch (e) { return false; }
+      }
+      function setCountdownEnabled(enabled) {
+        try { localStorage.setItem(COUNTDOWN_KEY, enabled ? '1' : '0'); } catch (e) {}
+      }
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function commonsUrl(fileTitle) {
+        const clean = String(fileTitle || '').replace(/^File:/i, '').trim().replace(/ /g, '_');
+        return 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(clean);
+      }
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function getPool(catId) {
+        return catId === 'alle' ? QUESTIONS.slice() : QUESTIONS.filter(q => q.cat === catId);
+      }
+      function computeRoundCount(poolLen) {
+        if (selectedLen === 'all') return poolLen;
+        return Math.min(parseInt(selectedLen, 10) || 8, poolLen);
+      }
+
+      function syncMenuControls() {
+        const timerOn = isCountdownEnabled();
+        document.getElementById('opt-timer-off').classList.toggle('active-relaxed', !timerOn);
+        document.getElementById('opt-timer-on').classList.toggle('active-timer', timerOn);
+        document.querySelectorAll('#length-bar .opt-pill').forEach(btn => {
+          btn.classList.toggle('active-len', btn.dataset.len === selectedLen);
+        });
+      }
+
+      function renderPoolStatus() {
+        const bar = document.getElementById('pool-status-bar');
+        if (!bar) return;
+        const stats = ArcadeQuizEngine.getSeenStats(QUIZ_ID, QUESTIONS);
+        const effCount = computeRoundCount(stats.total);
+        bar.innerHTML = `
+          <span class="pool-status-text">
+            📚 Pool: <strong>${stats.total}</strong> CPUs · ✨ Noch neu: <strong>${stats.unseen}</strong> · 🎯 Nächste Runde (Alle): <strong>${effCount}</strong>
+          </span>
+          <button type="button" class="pool-reset-btn" id="btn-pool-reset" ${stats.seen === 0 ? 'disabled style="opacity:0.45;cursor:default;"' : ''}>🔄 Verlauf zurücksetzen (${stats.seen})</button>
+        `;
+      }
+
+      function renderMenu() {
+        syncMenuControls();
+        renderPoolStatus();
+        const grid = document.getElementById('cat-grid');
+        grid.innerHTML = CATEGORIES.map(cat => {
+          const pool = getPool(cat.id);
+          const stats = ArcadeQuizEngine.getSeenStats(QUIZ_ID, pool);
+          const roundCount = computeRoundCount(pool.length);
+          return `
+            <button type="button" class="cat-card ${cat.cls}" data-cat="${cat.id}">
+              <div class="cat-top"><span class="cat-era">${escapeHtml(cat.era)}</span></div>
+              <div class="cat-name">${escapeHtml(cat.name)}</div>
+              <div class="cat-desc">${escapeHtml(cat.desc)}</div>
+              <div class="cat-foot">
+                <span>Runde: ${roundCount} von ${pool.length} CPUs (${stats.unseen} neu)</span>
+                <span class="cat-go">Starten →</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('pool-status-bar').addEventListener('click', (e) => {
+        const btn = e.target.closest('#btn-pool-reset');
+        if (!btn || btn.disabled) return;
+        ArcadeQuizEngine.resetSeen(QUIZ_ID, QUESTIONS);
+        if (window.ArcadeAudio) ArcadeAudio.pop();
+        renderMenu();
+      });
+
+      document.getElementById('countdown-bar').addEventListener('click', (e) => {
+        const btn = e.target.closest('.opt-pill');
+        if (!btn) return;
+        setCountdownEnabled(btn.dataset.timer === '1');
+        if (window.ArcadeAudio) ArcadeAudio.click();
+        syncMenuControls();
+      });
+
+      document.getElementById('length-bar').addEventListener('click', (e) => {
+        const btn = e.target.closest('.opt-pill');
+        if (!btn) return;
+        selectedLen = btn.dataset.len;
+        if (window.ArcadeAudio) ArcadeAudio.click();
+        renderMenu();
+      });
+
+      document.getElementById('cat-grid').addEventListener('click', (e) => {
+        const card = e.target.closest('.cat-card');
+        if (card) startQuiz(card.dataset.cat);
+      });
+
+      function stopTimer() {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+      }
+
+      function updatePlayTimerUI() {
+        const btn = document.getElementById('btn-play-timer');
+        const track = document.getElementById('timer-track');
+        const fill = document.getElementById('timer-fill');
+        if (!isCountdownEnabled()) {
+          track.classList.add('hidden');
+          btn.className = 'timer-toggle-btn';
+          btn.textContent = '☕ Kein Zeitlimit (Timer einschalten)';
+          return;
+        }
+        track.classList.remove('hidden');
+        if (countdownExpired || timeLeft <= 0) {
+          fill.style.width = '0%';
+          btn.textContent = '⏱ 35s um — in Ruhe weiter antworten';
+        } else {
+          fill.style.width = Math.max(0, Math.min(100, (timeLeft / COUNTDOWN_SEC) * 100)) + '%';
+          btn.textContent = `⏱ ${Math.ceil(timeLeft)}s (Timer ausschalten)`;
+        }
+      }
+
+      function startGentleCountdown() {
+        stopTimer();
+        if (!isCountdownEnabled() || answered) { updatePlayTimerUI(); return; }
+        let lastTs = performance.now();
+        updatePlayTimerUI();
+        timerId = setInterval(() => {
+          const now = performance.now();
+          timeLeft = Math.max(0, timeLeft - (now - lastTs) / 1000);
+          lastTs = now;
+          if (timeLeft <= 0) { timeLeft = 0; countdownExpired = true; stopTimer(); }
+          updatePlayTimerUI();
+        }, 120);
+      }
+
+      document.getElementById('btn-play-timer').addEventListener('click', () => {
+        const nextOn = !isCountdownEnabled();
+        setCountdownEnabled(nextOn);
+        if (window.ArcadeAudio) ArcadeAudio.click();
+        if (nextOn) {
+          if (timeLeft <= 0) { timeLeft = COUNTDOWN_SEC; countdownExpired = false; }
+          startGentleCountdown();
+        } else {
+          stopTimer();
+          updatePlayTimerUI();
+        }
+      });
+
+      function startQuiz(catId) {
+        activeCat = catId || 'alle';
+        if (window.ArcadeAudio) ArcadeAudio.click();
+        const pool = getPool(activeCat);
+        const reqCount = selectedLen === 'all' ? 'all' : (parseInt(selectedLen, 10) || 8);
+        deck = ArcadeQuizEngine.drawDeck(QUIZ_ID, pool, reqCount, 8).deck;
+        qIdx = 0;
+        correctCount = 0;
+        resultsLog = [];
+        document.getElementById('screen-menu').classList.add('hidden');
+        document.getElementById('screen-result').classList.add('hidden');
+        document.getElementById('screen-play').classList.remove('hidden');
+        showQuestion();
+      }
+
+      function renderTulluAttribution(credit) {
+        const cUrl = commonsUrl(credit.commons);
+        const rawLUrl = credit.licenseUrl || 'https://creativecommons.org/licenses/by-sa/4.0/';
+        const safeLUrl = /^https:\/\//i.test(String(rawLUrl)) ? rawLUrl : '';
+        const licenseHtml = safeLUrl
+          ? `<a href="${escapeHtml(safeLUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(credit.license)} ↗</a>`
+          : escapeHtml(credit.license);
+        return `📷 Urheber: ${escapeHtml(credit.artist)} · Lizenz: ${licenseHtml} · <a href="${escapeHtml(cUrl)}" target="_blank" rel="noopener noreferrer">Quelle (Wikimedia Commons) ↗</a> · (Web-Skalierung)`;
+      }
+
+      function showQuestion() {
+        stopTimer();
+        answered = false;
+        f50Available = true;
+        timeLeft = COUNTDOWN_SEC;
+        countdownExpired = false;
+
+        const item = deck[qIdx];
+        const catObj = CATEGORIES.find(c => c.id === item.cat);
+
+        document.getElementById('q-num').textContent = qIdx + 1;
+        document.getElementById('q-total').textContent = deck.length;
+        document.getElementById('q-correct-count').textContent = correctCount;
+        document.getElementById('q-cat-pill').textContent = catObj ? catObj.name : 'Prozessoren';
+        document.getElementById('q-era-pill').textContent = item.eraLabel;
+
+        const imgEl = document.getElementById('hw-img');
+        imgEl.alt = 'Prozessor-Foto zur aktuellen Frage';
+        imgEl.src = item.img;
+        document.getElementById('photo-attribution').innerHTML = renderTulluAttribution(item.credit);
+        document.getElementById('photo-status-note').textContent = 'Klick aufs Bild öffnet Vollansicht';
+
+        if (qIdx + 1 < deck.length) {
+          const pre = new Image();
+          pre.src = deck[qIdx + 1].img;
+        }
+
+        document.getElementById('q-text').textContent = item.q;
+        document.getElementById('fact-sheet').classList.add('hidden');
+        document.getElementById('joker-50').disabled = false;
+        document.getElementById('joker-skip').disabled = false;
+
+        const opts = shuffle(item.a.map((txt, idx) => ({ txt, isRight: idx === 0 })));
+        item._rendered = opts;
+        const letters = ['A', 'B', 'C', 'D'];
+        document.getElementById('answers-grid').innerHTML = opts.map((o, i) => `
+          <button type="button" class="ans-btn" data-idx="${i}">
+            <span class="ans-key">${letters[i]}</span>
+            <span>${escapeHtml(o.txt)}</span>
+          </button>
+        `).join('');
+
+        updatePlayTimerUI();
+        if (isCountdownEnabled()) startGentleCountdown();
+      }
+
+      document.getElementById('answers-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('.ans-btn');
+        if (!btn || answered || btn.classList.contains('eliminated')) return;
+        pickAnswer(parseInt(btn.dataset.idx, 10));
+      });
+
+      function pickAnswer(idx) {
+        if (answered) return;
+        answered = true;
+        stopTimer();
+
+        const item = deck[qIdx];
+        const chosen = item._rendered[idx];
+        const buttons = document.querySelectorAll('#answers-grid .ans-btn');
+        buttons.forEach((b, i) => {
+          b.disabled = true;
+          if (item._rendered[i].isRight) b.classList.add('correct');
+        });
+
+        let status = 'miss';
+        if (chosen && chosen.isRight) {
+          correctCount++;
+          status = 'ok';
+          if (window.ArcadeAudio) ArcadeAudio.perkGood();
+        } else {
+          if (buttons[idx]) buttons[idx].classList.add('wrong');
+          if (window.ArcadeAudio) ArcadeAudio.perkBad();
+        }
+
+        resultsLog.push({ item, status });
+        ArcadeQuizEngine.markSeen(QUIZ_ID, item);
+        document.getElementById('q-correct-count').textContent = correctCount;
+        document.getElementById('joker-50').disabled = true;
+        document.getElementById('joker-skip').disabled = true;
+        revealSteckbrief(item, status);
+      }
+
+      function revealSteckbrief(item, status) {
+        const info = item.wasDasIst;
+        const sheet = document.getElementById('fact-sheet');
+        sheet.classList.toggle('is-right', status === 'ok');
+
+        document.getElementById('hw-img').alt = info.title;
+        document.getElementById('photo-status-note').textContent = info.title;
+
+        const verdictEl = document.getElementById('sb-verdict');
+        verdictEl.className = 'sb-verdict ' + status;
+        verdictEl.textContent = status === 'ok'
+          ? '✓ Richtig erkannt — Technik-Steckbrief:'
+          : (status === 'skip' ? 'ℹ Aufgelöst — Technik-Steckbrief:' : '✗ Knapp daneben — Technik-Steckbrief:');
+
+        document.getElementById('sb-title').textContent = info.title;
+        document.getElementById('sb-nick').textContent = info.nick || '';
+
+        const specs = [
+          { k: 'Erscheinungsjahr', v: info.year },
+          { k: 'Fertigung (Node)', v: info.node },
+          { k: 'Sockel / Package', v: info.socket },
+          { k: 'Kerne & Architektur', v: info.cores }
+        ];
+        document.getElementById('sb-specs').innerHTML = specs.map(s => `
+          <div class="spec-item"><dt>${escapeHtml(s.k)}</dt><dd>${escapeHtml(s.v)}</dd></div>
+        `).join('');
+
+        document.getElementById('sb-trivia').textContent = info.trivia;
+        document.getElementById('sb-commons-wrap').innerHTML = `
+          <a class="sb-commons-link" href="${escapeHtml(commonsUrl(item.credit.commons))}" target="_blank" rel="noopener noreferrer">
+            Originaldatei: ${escapeHtml(item.credit.commons.replace(/^File:/, ''))} · ${escapeHtml(item.credit.artist)} ↗
+          </a>
+        `;
+
+        document.getElementById('btn-next-q').textContent =
+          qIdx + 1 >= deck.length ? 'Zur Runden-Übersicht ▶' : 'Nächste CPU ▶';
+
+        sheet.classList.remove('hidden');
+        sheet.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function nextQuestion() {
+        if (!answered) return;
+        if (window.ArcadeAudio) ArcadeAudio.click();
+        qIdx++;
+        if (qIdx >= deck.length) finishQuiz();
+        else { showQuestion(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      }
+
+      document.getElementById('btn-next-q').addEventListener('click', nextQuestion);
+
+      document.getElementById('joker-50').addEventListener('click', () => {
+        if (!f50Available || answered) return;
+        f50Available = false;
+        document.getElementById('joker-50').disabled = true;
+        if (window.ArcadeAudio) ArcadeAudio.pop();
+        const item = deck[qIdx];
+        const wrongIndices = shuffle(item._rendered.map((o, i) => (o.isRight ? -1 : i)).filter(i => i >= 0)).slice(0, 2);
+        const buttons = document.querySelectorAll('#answers-grid .ans-btn');
+        wrongIndices.forEach(i => buttons[i] && buttons[i].classList.add('eliminated'));
+      });
+
+      document.getElementById('joker-skip').addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        stopTimer();
+        if (window.ArcadeAudio) ArcadeAudio.click();
+        const item = deck[qIdx];
+        document.querySelectorAll('#answers-grid .ans-btn').forEach((b, i) => {
+          b.disabled = true;
+          if (item._rendered[i].isRight) b.classList.add('correct');
+        });
+        document.getElementById('joker-50').disabled = true;
+        document.getElementById('joker-skip').disabled = true;
+        resultsLog.push({ item, status: 'skip' });
+        ArcadeQuizEngine.markSeen(QUIZ_ID, item);
+        revealSteckbrief(item, 'skip');
+      });
+
+      function finishQuiz() {
+        stopTimer();
+        document.getElementById('screen-play').classList.add('hidden');
+        document.getElementById('screen-result').classList.remove('hidden');
+
+        const catObj = CATEGORIES.find(c => c.id === activeCat);
+        document.getElementById('res-score-line').textContent =
+          `${correctCount} von ${deck.length} Prozessoren richtig erkannt`;
+        document.getElementById('res-sub').textContent =
+          `Epoche: ${catObj ? catObj.name : activeCat} — unten findest du alle gezeigten CPUs mit Architektur-Details und Lizenzlinks.`;
+
+        if (window.ArcadeAudio) ArcadeAudio.win();
+
+        document.getElementById('gallery-list').innerHTML = resultsLog.map((entry, idx) => {
+          const it = entry.item;
+          const info = it.wasDasIst;
+          const badgeTxt = entry.status === 'ok' ? '✓ Richtig erkannt' : (entry.status === 'skip' ? 'ℹ Aufgelöst' : '✗ Verwechselt');
+          return `
+            <article class="gallery-row">
+              <button type="button" class="gallery-thumb" data-gidx="${idx}" title="Foto vergrößern">
+                <img src="${escapeHtml(it.img)}" alt="${escapeHtml(info.title)}" loading="lazy" />
+              </button>
+              <div class="gallery-info">
+                <h3>${escapeHtml(info.title)}</h3>
+                <div class="gallery-meta">${escapeHtml(info.year)} · ${escapeHtml(info.node)} · ${escapeHtml(info.socket)} · ${escapeHtml(info.cores)}</div>
+                <p class="gallery-trivia">${escapeHtml(info.trivia)}</p>
+                <div class="gallery-status">
+                  <span class="outcome-badge ${entry.status}">${badgeTxt}</span>
+                  <span>${renderTulluAttribution(it.credit)}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('gallery-list').addEventListener('click', (e) => {
+        const thumb = e.target.closest('.gallery-thumb');
+        if (!thumb) return;
+        const entry = resultsLog[parseInt(thumb.dataset.gidx, 10)];
+        if (entry) openLightbox(entry.item, true);
+      });
+
+      function backToMenu() {
+        stopTimer();
+        if (window.ArcadeAudio) ArcadeAudio.click();
+        document.getElementById('screen-play').classList.add('hidden');
+        document.getElementById('screen-result').classList.add('hidden');
+        document.getElementById('screen-menu').classList.remove('hidden');
+        renderMenu();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('btn-back-menu').addEventListener('click', backToMenu);
+      document.getElementById('btn-change-cat').addEventListener('click', backToMenu);
+      document.getElementById('btn-replay').addEventListener('click', () => startQuiz(activeCat));
+
+      function openLightbox(item, allowTitleReveal) {
+        const modal = document.getElementById('lightbox-modal');
+        const img = document.getElementById('lightbox-img');
+        const cap = document.getElementById('lightbox-caption');
+        img.src = item.img;
+        const revealed = allowTitleReveal || answered;
+        img.alt = revealed ? item.wasDasIst.title : 'Vergrößerte Ansicht des Prozessors';
+        cap.textContent = revealed
+          ? `${item.wasDasIst.title} — Foto: ${item.credit.artist} (${item.credit.license})`
+          : `Foto: ${item.credit.artist} · ${item.credit.license} (Wikimedia Commons)`;
+        modal.classList.remove('hidden');
+      }
+
+      function closeLightbox() {
+        document.getElementById('lightbox-modal').classList.add('hidden');
+      }
+
+      document.getElementById('photo-frame').addEventListener('click', () => {
+        if (deck[qIdx]) openLightbox(deck[qIdx], false);
+      });
+      document.getElementById('btn-lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeLightbox();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        const ae = document.activeElement;
+        if ((e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) ||
+            (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) ||
+            document.querySelector('.arcade-modal-backdrop, #abm-drawer.open')) {
+          return;
+        }
+        const lb = document.getElementById('lightbox-modal');
+        if (!lb.classList.contains('hidden')) {
+          if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+          return;
+        }
+        if (document.getElementById('screen-play').classList.contains('hidden')) return;
+        if (!answered && ['1', '2', '3', '4'].includes(e.key)) {
+          const idx = parseInt(e.key, 10) - 1;
+          const btn = document.querySelector(`#answers-grid .ans-btn[data-idx="${idx}"]`);
+          if (btn && !btn.classList.contains('eliminated')) pickAnswer(idx);
+        } else if (answered && (e.key === 'Enter' || e.key === ' ')) {
+          if (e.target.closest('a, #btn-back-menu, #btn-mute, #btn-zoom-photo, #btn-play-timer')) return;
+          e.preventDefault();
+          nextQuestion();
+        }
+      });
+
+      if (window.ArcadeAudio) ArcadeAudio.syncButton(document.getElementById('btn-mute'));
+      renderMenu();
+    })();
+  </script>
+</body>
+</html>

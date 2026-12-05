@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self' data: blob:; connect-src 'self' https://hunterjoe-scores.hunterjoeing.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Quiz Arena – Wissens- &amp; Schnellrate-Quiz</title>
+  <meta name="description" content="Schnelles Wissensquiz direkt im Browser mit 25s-Zeitbonus oder entspannt ohne Limit: 75 Klassik-Fragen sowie 675-Fragen Mega-Mix aus 9 Themenwelten mit Streak-Multiplikator." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#F6F8FC" />
+  <link rel="canonical" href="https://hunterjoeing.github.io/games/quiz/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HunterJoe Arcade" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Quiz Arena – Wissens- &amp; Schnellrate-Quiz" />
+  <meta property="og:description" content="Schnelles Wissensquiz direkt im Browser mit 25s-Zeitbonus oder entspannt ohne Limit: 75 Klassik-Fragen sowie 675-Fragen Mega-Mix aus 9 Themenwelten mit Streak-Multiplikator." />
+  <meta property="og:url" content="https://hunterjoeing.github.io/games/quiz/" />
+  <meta property="og:image" content="https://hunterjoeing.github.io/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Quiz Arena – Wissens- &amp; Schnellrate-Quiz" />
+  <meta name="twitter:description" content="Schnelles Wissensquiz direkt im Browser mit 25s-Zeitbonus oder entspannt ohne Limit: 75 Klassik-Fragen sowie 675-Fragen Mega-Mix aus 9 Themenwelten mit Streak-Multiplikator." />
+  <meta name="twitter:image" content="https://hunterjoeing.github.io/og-cover.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Quiz",
+        "name": "Quiz Arena: Klassik & Mega-Mix",
+        "description": "Schnelles Wissensquiz direkt im Browser mit 25s-Zeitbonus oder entspannt ohne Limit: 75 Klassik-Fragen sowie 675-Fragen Mega-Mix aus 9 Themenwelten mit Streak-Multiplikator.",
+        "url": "https://hunterjoeing.github.io/games/quiz/",
+        "inLanguage": "de",
+        "isAccessibleForFree": true,
+        "about": "Allgemeinwissen & Themen-Mega-Mix",
+        "educationalUse": "Selbsttest / Wissensquiz",
+        "image": "https://hunterjoeing.github.io/og-cover.png",
+        "author": {
+          "@type": "Person",
+          "name": "Johannes Rudolph"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "HunterJoe Arcade",
+            "item": "https://hunterjoeing.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Quiz Arena: Klassik & Mega-Mix",
+            "item": "https://hunterjoeing.github.io/games/quiz/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('arcade_theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../shared/arcade.css">
+  <style>
+    .quiz-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 14px 36px;
+    }
+    .diff-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 6px;
+    }
+    .diff-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      background: rgba(15, 23, 42, 0.88);
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .diff-pill:hover {
+      border-color: var(--accent-cyan);
+      color: #f8fafc;
+    }
+    .diff-pill.active {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border-color: #7dd3fc;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);
+    }
+    .diff-pill.pro.active {
+      background: linear-gradient(135deg, #dc2626, #f43f5e);
+      border-color: #fda4af;
+      box-shadow: 0 4px 16px rgba(244, 63, 94, 0.35);
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .cat-card {
+      text-align: left;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(15, 28, 56, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.14s, background 0.14s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-cyan);
+      background: rgba(14, 116, 144, 0.28);
+    }
+    .cat-icon { font-size: 28px; }
+    .cat-name { font-size: 16px; font-weight: 800; }
+    .cat-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; flex: 1; }
+    .cat-meta {
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      color: #7dd3fc;
+      margin-top: 4px;
+    }
+    .cat-card.featured {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.28), rgba(15, 28, 56, 0.92));
+    }
+    .cat-card.mega {
+      grid-column: 1 / -1;
+      border-color: rgba(168, 85, 247, 0.65);
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.38), rgba(14, 116, 144, 0.28), rgba(15, 28, 56, 0.94));
+    }
+    .cat-card.mega:hover {
+      border-color: #c084fc;
+      background: linear-gradient(135deg, rgba(107, 33, 168, 0.45), rgba(14, 116, 144, 0.35), rgba(15, 28, 56, 0.96));
+    }
+
+    .quiz-stage { padding: 20px; }
+    .quiz-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .timer-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #38bdf8, #4ade80);
+      transition: width 0.1s linear, background 0.2s;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .q-cat-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+    }
+    .q-diff-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    .q-diff-pill.easy { background: rgba(22, 163, 74, 0.22); border-color: #4ade80; color: #bbf7d0; }
+    .q-diff-pill.mid  { background: rgba(234, 179, 8, 0.22); border-color: #facc15; color: #fef08a; }
+    .q-diff-pill.pro  { background: rgba(225, 29, 72, 0.26); border-color: #fb7185; color: #ffe4e6; }
+    .q-text {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.38;
+      margin: 0 0 18px;
+    }
+    .answers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .ans-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s, transform 0.1s;
+    }
+    .ans-btn:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      background: rgba(14, 116, 144, 0.3);
+      transform: translateY(-1px);
+    }
+    .ans-btn:disabled { cursor: default; }
+    .ans-btn.eliminated { opacity: 0.24; pointer-events: none; }
+    .ans-btn.correct {
+      background: rgba(22, 163, 74, 0.34);
+      border-color: #4ade80;
+      color: #dcfce7;
+    }
+    .ans-btn.wrong {
+      background: rgba(225, 29, 72, 0.34);
+      border-color: #fb7185;
+      color: #ffe4e6;
+    }
+    .ans-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .jokers-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .joker-btn {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(120, 53, 15, 0.25);
+      color: #fde68a;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .joker-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+    .fact-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hidden { display: none !important; }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .stat-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      text-align: center;
+    }
+    .stat-box small { display: block; color: var(--text-muted); font-size: 11.5px; }
+    .stat-box strong { display: block; font-size: 22px; margin-top: 4px; color: #7dd3fc; font-family: var(--font-mono); }
+
+    @media (max-width: 600px) {
+      .answers-grid { grid-template-columns: 1fr; }
+      .q-text { font-size: 17.5px; }
+      .result-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="arcade-topbar">
+    <div class="topbar-left">
+      <a href="../../quizzes.html" class="back-hub-btn">← Quizze</a>
+      <div class="topbar-title">🧠 Quiz Arena</div>
+    </div>
+    <div class="topbar-right">
+      <span class="pill-stat">🏆 Rekord: <span id="top-best">0</span></span>
+      <button id="btn-mute" class="icon-btn" onclick="ArcadeAudio.toggleMute(this)" title="Ton AN/AUS">🔊</button>
+    </div>
+  </header>
+
+  <main class="quiz-wrap">
+    <!-- Start / Category Screen -->
+    <section id="screen-menu" class="glass-card" style="padding: 20px;">
+      <h1 style="margin:0 0 6px; font-size: 23px;">Wähle deine Quiz-Runde</h1>
+      <p style="margin:0; color: var(--text-muted); font-size: 14px; line-height:1.45;">
+        75 Allgemeinwissen-Fragen + 675 Fragen im Mega-Mix · Standard: 20 Fragen pro Runde · Anti-Wiederholungs-Pool!
+      </p>
+      <div class="diff-bar" id="diff-bar">
+        <button class="diff-pill active" data-diff="all">🎯 Alle Stufen</button>
+        <button class="diff-pill" data-diff="easy">🟢 Basiswissen</button>
+        <button class="diff-pill" data-diff="mid">🟡 Kenner</button>
+        <button class="diff-pill pro" data-diff="pro">🔴 Profi (1,5× Pkt)</button>
+      </div>
+      <div class="quiz-time-bar" id="time-mode-bar">
+        <span style="font-size:12px;color:var(--text-muted);font-weight:700;">Tempo:</span>
+        <button type="button" class="time-mode-pill active" data-relaxed="0">⚡ Mit Zeitbonus (sanfter Ablauf)</button>
+        <button type="button" class="time-mode-pill relaxed" data-relaxed="1">☕ Ohne Zeitlimit (in Ruhe überlegen)</button>
+      </div>
+      <div id="cat-grid" class="cat-grid"></div>
+    </section>
+
+    <!-- Active Question Screen -->
+    <section id="screen-play" class="glass-card quiz-stage hidden">
+      <div class="quiz-meta-row">
+        <span>Frage <strong id="q-num">1</strong> / <strong id="q-total">20</strong></span>
+        <span>🔥 Serie: <strong id="q-streak">0</strong>×</span>
+        <span>⭐ Punkte: <strong id="q-score">0</strong></span>
+        <button type="button" id="btn-timer-mode" class="quiz-speed-btn" onclick="toggleTimerModeInPlay()" title="Zwischen Zeitbonus und Entspannt wechseln">⏱ <strong id="q-sec">25</strong>s</button>
+      </div>
+      <div class="timer-track"><div id="timer-fill" class="timer-fill"></div></div>
+      <div class="badge-row">
+        <span id="q-cat" class="q-cat-pill">Kategorie</span>
+        <span id="q-diff" class="q-diff-pill easy">🟢 Basis</span>
+      </div>
+      <h2 id="q-text" class="q-text">Frage wird geladen...</h2>
+      <div id="answers-grid" class="answers-grid"></div>
+      <div class="jokers-row">
+        <button id="joker-50" class="joker-btn" onclick="useJoker5050()">🎯 50:50 Joker</button>
+        <button id="joker-time" class="joker-btn" onclick="useJokerTime()">⏱ +10 Sek.</button>
+        <button id="joker-skip" class="joker-btn" onclick="useJokerSkip()">⏭ Überspringen</button>
+        <button class="secondary-btn" style="margin-left:auto" onclick="backToMenu()">Abbrechen</button>
+      </div>
+      <div id="fact-box" class="fact-box hidden">
+        <div id="fact-text" style="flex:1; min-width: 210px;"></div>
+        <button id="btn-next-q" class="primary-btn" onclick="nextQuestion()">Weiter ▶</button>
+      </div>
+    </section>
+
+    <!-- Results Screen -->
+    <section id="screen-result" class="glass-card quiz-stage hidden" style="text-align:center;">
+      <div style="font-size:44px; margin-bottom:6px;" id="res-emoji">🏆</div>
+      <h1 style="margin:0 0 6px; font-size:24px;" id="res-heading">Runde geschafft!</h1>
+      <p style="margin:0; color:var(--text-muted);" id="res-sub"></p>
+      <div class="result-grid">
+        <div class="stat-box"><small>Gesamtpunkte</small><strong id="res-score">0</strong></div>
+        <div class="stat-box"><small>Richtige Antworten</small><strong id="res-correct">0/20</strong></div>
+        <div class="stat-box"><small>Beste Serie</small><strong id="res-streak">0</strong></div>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="primary-btn" onclick="replayCategory()">🔄 Nochmal spielen</button>
+        <button class="secondary-btn" onclick="backToMenu()">📚 Andere Kategorie</button>
+        <a href="../../quizzes.html" class="secondary-btn" style="text-decoration:none;">🏠 Quizze</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../shared/arcade.js"></script>
+  <script src="../../shared/quiz-engine.js"></script>
+  <script src="../../shared/quiz-data/bank-general.js"></script>
+  <script src="../../shared/quiz-data/bank-ai.js"></script>
+  <script src="../../shared/quiz-data/bank-movies.js"></script>
+  <script src="../../shared/quiz-data/bank-egypt.js"></script>
+  <script src="../../shared/quiz-data/bank-diving.js"></script>
+  <script src="../../shared/quiz-data/bank-emobility.js"></script>
+  <script src="../../shared/quiz-data/bank-history.js"></script>
+  <script src="../../shared/quiz-data/bank-china.js"></script>
+  <script src="../../shared/quiz-data/bank-politics.js"></script>
+  <script>
+    const CATEGORIES = [
+      { id: 'mega',    icon: '🌌', name: 'Mega-Mix: Alle 9 Welten',  cls: 'featured mega', desc: 'Das Master-Quiz quer durch alle 9 Wissenswelten – Allgemeinwissen, KI, Kino, Ägypten, Tauchen, E-Mobilität, Geschichte & Ökonomie.' },
+      { id: 'mix',     icon: '⚡', name: 'Allgemeinwissen-Mix',      cls: 'featured',      desc: 'Zufällige Fragen quer durch Technik, Natur, Geografie, Wissenschaft, Geschichte & Kultur.' },
+      { id: 'tech',    icon: '🚀', name: 'Technik & Raumfahrt',      cls: '',              desc: 'E-Mobilität, Raketen, Computer, KI & digitale Welt' },
+      { id: 'nature',  icon: '🦁', name: 'Natur, Tiere & Ozeane',    cls: '',              desc: 'Rekorde der Tierwelt, Dinos, Botanik, Wälder & Meere' },
+      { id: 'geo',     icon: '🌍', name: 'Geografie & Weltrekorde',  cls: '',              desc: 'Hauptstädte, Gebirge, Flüsse, Inseln & Staaten' },
+      { id: 'science', icon: '🔬', name: 'Wissenschaft & Physik',    cls: '',              desc: 'Elemente, Energie, Licht, Kosmos & Naturgesetze' },
+      { id: 'history', icon: '🏛️', name: 'Geschichte & Erfindungen', cls: '',              desc: 'Meilensteine, Entdeckungen & Weltchronik' },
+      { id: 'culture', icon: '🎨', name: 'Kultur, Sport & Alltag',   cls: '',              desc: 'Musik, Literatur, Kulinarik, Architektur & Weltrekorde' }
+    ];
+
+    const CAT_NAMES = Object.fromEntries(CATEGORIES.map(c => [c.id, c.icon + ' ' + c.name]));
+
+    const TOPIC_LABELS = {
+      general:   '🌐 Allgemeinwissen',
+      ai:        '🤖 KI & Technik',
+      movies:    '🎬 Kino & Filme',
+      egypt:     '🏺 Ägypten',
+      diving:    '🤿 Tauchen',
+      emobility: '⚡ E-Mobilität',
+      history:   '🏛️ Weltgeschichte',
+      china:     '🏮 Chinas Geschichte',
+      politics:  '⚖️ Ökonomie & Politik'
+    };
+
+    const DIFF_INFO = {
+      easy: { label: '🟢 Basis',  cls: 'easy', mult: 1.0 },
+      mid:  { label: '🟡 Kenner', cls: 'mid',  mult: 1.2 },
+      pro:  { label: '🔴 Profi',  cls: 'pro',  mult: 1.5 }
+    };
+
+    function normDiff(d) {
+      if (d === 'nerd') return 'pro';
+      return DIFF_INFO[d] ? d : 'easy';
+    }
+
+    const ALL_TOPIC_IDS = ['general', 'ai', 'movies', 'egypt', 'diving', 'emobility', 'history', 'china', 'politics'];
+    const GENERAL_QUESTIONS = ArcadeQuizEngine.getBank('general');
+    const MEGA_QUESTIONS = ALL_TOPIC_IDS.flatMap(id => ArcadeQuizEngine.getBank(id));
+
+    let selectedDiff = 'all';
+    let activeCat = 'mix';
+    let menuControls = null;
+    let deck = [];
+    let qIdx = 0;
+    let score = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let correctCount = 0;
+    let answered = false;
+    let timeLeft = 25;
+    let questionMaxTime = 25;
+    let timerId = null;
+    let jokers = { f50: true, time: true, skip: true };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function refreshTopBest() {
+      const b = ArcadeScores.getBest('quiz');
+      document.getElementById('top-best').textContent = b ? b.best : 0;
+    }
+
+    function getMatchingPool(catId) {
+      const base = catId === 'mega'
+        ? MEGA_QUESTIONS
+        : (catId === 'mix' ? GENERAL_QUESTIONS : GENERAL_QUESTIONS.filter(q => q.cat === catId));
+      if (selectedDiff === 'all') return base;
+      return base.filter(q => normDiff(q.diff) === selectedDiff);
+    }
+
+    function renderMenu() {
+      const reqLen = menuControls ? menuControls.getLength() : 20;
+      const grid = document.getElementById('cat-grid');
+      grid.innerHTML = CATEGORIES.map(c => {
+        const pool = getMatchingPool(c.id);
+        const stats = ArcadeQuizEngine.getSeenStats('quiz', pool);
+        const roundLen = ArcadeQuizEngine.resolveRoundCount(reqLen, stats.total, 20);
+        return `
+          <button class="cat-card ${c.cls || ''}" onclick="startQuiz('${c.id}')">
+            <span class="cat-icon">${c.icon}</span>
+            <span class="cat-name">${c.name}</span>
+            <span class="cat-desc">${c.desc}</span>
+            <span class="cat-meta">${stats.total} Fragen (${stats.unseen} neu) · Runde: ${roundLen}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('diff-bar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.diff-pill');
+      if (!btn) return;
+      selectedDiff = btn.dataset.diff;
+      document.querySelectorAll('#diff-bar .diff-pill').forEach(p => p.classList.toggle('active', p === btn));
+      ArcadeAudio.click();
+      if (menuControls) menuControls.refresh();
+      renderMenu();
+    });
+
+    function startQuiz(catId) {
+      ArcadeAudio.click();
+      activeCat = catId;
+      const pool = getMatchingPool(catId);
+      const reqLen = menuControls ? menuControls.getLength() : 20;
+      const drawn = ArcadeQuizEngine.drawDeck('quiz', pool, reqLen, 20);
+      deck = drawn.deck;
+      if (!deck.length) return;
+      qIdx = 0;
+      score = 0;
+      streak = 0;
+      bestStreak = 0;
+      correctCount = 0;
+      jokers = { f50: true, time: true, skip: true };
+
+      document.getElementById('screen-menu').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-play').classList.remove('hidden');
+      document.getElementById('joker-50').disabled = false;
+      document.getElementById('joker-time').disabled = false;
+      document.getElementById('joker-skip').disabled = false;
+      showQuestion();
+    }
+
+    function showQuestion() {
+      clearInterval(timerId);
+      timerId = null;
+      answered = false;
+      const item = deck[qIdx];
+      const dKey = normDiff(item.diff);
+      const di = DIFF_INFO[dKey];
+      questionMaxTime = ArcadeQuizPrefs.getDurationSec(dKey);
+      timeLeft = ArcadeQuizPrefs.isRelaxed() ? 0 : questionMaxTime;
+
+      document.getElementById('q-num').textContent = qIdx + 1;
+      document.getElementById('q-total').textContent = deck.length;
+      document.getElementById('q-score').textContent = score;
+      document.getElementById('q-streak').textContent = streak;
+
+      const catLabel = (activeCat === 'mega' && item._topic && item._topic !== 'general')
+        ? (TOPIC_LABELS[item._topic] || item._topic)
+        : (CAT_NAMES[item.cat] || 'Wissen');
+      document.getElementById('q-cat').textContent = catLabel;
+
+      const qDiffEl = document.getElementById('q-diff');
+      qDiffEl.textContent = di.label;
+      qDiffEl.className = 'q-diff-pill ' + di.cls;
+
+      document.getElementById('q-text').textContent = item.q;
+      document.getElementById('fact-box').classList.add('hidden');
+
+      document.getElementById('joker-50').disabled = !jokers.f50;
+      document.getElementById('joker-skip').disabled = !jokers.skip;
+
+      // Index 0 of a[] is always correct; shuffle display order cleanly
+      const indexedOpts = item.a.map((txt, idx) => ({ txt, isRight: idx === 0 }));
+      const shuffledOpts = shuffle(indexedOpts);
+      item._rendered = shuffledOpts;
+
+      const grid = document.getElementById('answers-grid');
+      grid.textContent = '';
+      shuffledOpts.forEach((o, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ans-btn';
+        btn.dataset.idx = String(i);
+        btn.addEventListener('click', () => pickAnswer(i));
+        const keySpan = document.createElement('span');
+        keySpan.className = 'ans-key';
+        keySpan.textContent = String(i + 1);
+        const txtSpan = document.createElement('span');
+        txtSpan.textContent = o.txt;
+        btn.appendChild(keySpan);
+        btn.appendChild(txtSpan);
+        grid.appendChild(btn);
+      });
+
+      updateTimerUI();
+      if (!ArcadeQuizPrefs.isRelaxed()) startBonusTimer();
+    }
+
+    function startBonusTimer() {
+      clearInterval(timerId);
+      let lastTick = performance.now();
+      timerId = setInterval(() => {
+        const now = performance.now();
+        timeLeft = Math.max(0, timeLeft - (now - lastTick) / 1000);
+        lastTick = now;
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          clearInterval(timerId);
+          timerId = null;
+        }
+        updateTimerUI();
+      }, 100);
+    }
+
+    function updateTimerUI() {
+      ArcadeQuizPrefs.updateTimerUI({
+        btnEl: document.getElementById('btn-timer-mode'),
+        fillEl: document.getElementById('timer-fill'),
+        jokerTimeEl: document.getElementById('joker-time'),
+        jokerTimeAvailable: jokers.time,
+        timeLeft,
+        maxTime: questionMaxTime,
+        answered
+      });
+    }
+
+    function toggleTimerModeInPlay() {
+      const nextRelaxed = !ArcadeQuizPrefs.isRelaxed();
+      ArcadeQuizPrefs.setRelaxed(nextRelaxed);
+      ArcadeQuizPrefs.initMenuBar('time-mode-bar');
+      clearInterval(timerId);
+      timerId = null;
+      ArcadeAudio.click();
+      if (nextRelaxed) {
+        timeLeft = 0;
+        updateTimerUI();
+      } else if (!answered) {
+        updateTimerUI();
+        if (timeLeft > 0) startBonusTimer();
+      } else {
+        updateTimerUI();
+      }
+    }
+
+    function pickAnswer(idx) {
+      if (answered) return;
+      answered = true;
+      clearInterval(timerId);
+      const item = deck[qIdx];
+      ArcadeQuizEngine.markSeen('quiz', item);
+      const chosen = item._rendered[idx];
+      const buttons = Array.from(document.querySelectorAll('#answers-grid .ans-btn'));
+      buttons.forEach(b => (b.disabled = true));
+
+      if (chosen && chosen.isRight) {
+        buttons[idx].classList.add('correct');
+        streak++;
+        bestStreak = Math.max(bestStreak, streak);
+        correctCount++;
+        const speedBonus = (ArcadeQuizPrefs.isRelaxed() || timeLeft <= 0) ? 0 : Math.round(timeLeft * 6);
+        const streakMult = Math.min(2.5, 1 + (streak - 1) * 0.2);
+        const diffMult = DIFF_INFO[normDiff(item.diff)].mult;
+        score += Math.round((100 + speedBonus) * streakMult * diffMult);
+        ArcadeAudio.perkGood();
+      } else {
+        if (buttons[idx]) buttons[idx].classList.add('wrong');
+        streak = 0;
+        const rightIdx = item._rendered.findIndex(o => o.isRight);
+        if (rightIdx >= 0 && buttons[rightIdx]) buttons[rightIdx].classList.add('correct');
+        ArcadeAudio.perkBad();
+      }
+
+      revealFact();
+    }
+
+    function revealFact(prefix = '') {
+      const item = deck[qIdx];
+      document.getElementById('q-score').textContent = score;
+      document.getElementById('q-streak').textContent = streak;
+      document.getElementById('joker-50').disabled = true;
+      document.getElementById('joker-skip').disabled = true;
+      updateTimerUI();
+      document.getElementById('fact-text').textContent = prefix + (item.exp || '');
+      document.getElementById('btn-next-q').textContent = qIdx + 1 >= deck.length ? 'Ergebnis ansehen 🏆' : 'Nächste Frage ▶';
+      document.getElementById('fact-box').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      ArcadeAudio.click();
+      qIdx++;
+      if (qIdx >= deck.length) {
+        finishQuiz();
+      } else {
+        showQuestion();
+      }
+    }
+
+    function useJoker5050() {
+      if (!jokers.f50 || answered) return;
+      jokers.f50 = false;
+      document.getElementById('joker-50').disabled = true;
+      ArcadeAudio.pop();
+      const item = deck[qIdx];
+      const wrongIndices = shuffle(item._rendered.map((o, i) => (o.isRight ? -1 : i)).filter(i => i >= 0)).slice(0, 2);
+      const buttons = document.querySelectorAll('#answers-grid .ans-btn');
+      wrongIndices.forEach(i => buttons[i] && buttons[i].classList.add('eliminated'));
+    }
+
+    function useJokerTime() {
+      if (!jokers.time || answered || ArcadeQuizPrefs.isRelaxed()) return;
+      jokers.time = false;
+      timeLeft = Math.min(questionMaxTime + 10, timeLeft + 10);
+      updateTimerUI();
+      startBonusTimer();
+      ArcadeAudio.pop();
+    }
+
+    function useJokerSkip() {
+      if (!jokers.skip || answered) return;
+      jokers.skip = false;
+      document.getElementById('joker-skip').disabled = true;
+      clearInterval(timerId);
+      answered = true;
+      ArcadeQuizEngine.markSeen('quiz', deck[qIdx]);
+      ArcadeAudio.click();
+      nextQuestion();
+    }
+
+    function finishQuiz() {
+      clearInterval(timerId);
+      document.getElementById('screen-play').classList.add('hidden');
+      document.getElementById('screen-result').classList.remove('hidden');
+
+      const diffTag = DIFF_INFO[selectedDiff] ? DIFF_INFO[selectedDiff].label.replace(/^.\s/, '') : 'Alle Stufen';
+      const scoreRes = ArcadeQuizEngine.submitNormalizedScore('quiz', score, correctCount, deck.length, {
+        cat: activeCat,
+        diff: selectedDiff
+      });
+      const isNewRecord = scoreRes.isNewRecord;
+      refreshTopBest();
+
+      document.getElementById('res-score').textContent = score;
+      document.getElementById('res-correct').textContent = `${correctCount}/${deck.length}`;
+      document.getElementById('res-streak').textContent = `${bestStreak}×`;
+      document.getElementById('res-emoji').textContent = correctCount >= Math.ceil(deck.length * 0.8) ? '🏆' : (correctCount >= Math.ceil(deck.length * 0.5) ? '👏' : '💡');
+      document.getElementById('res-heading').textContent = isNewRecord ? 'Neuer Quiz-Rekord!' : 'Runde abgeschlossen!';
+      const normNote = scoreRes.normalized ? ` · Bestenliste (20er-Norm): ${scoreRes.recordedScore} Pkt` : '';
+      document.getElementById('res-sub').textContent = `${CAT_NAMES[activeCat]} · ${diffTag}${normNote}`;
+      if (correctCount >= Math.ceil(deck.length * 0.5)) ArcadeAudio.win(); else ArcadeAudio.click();
+    }
+
+    function replayCategory() {
+      startQuiz(activeCat);
+    }
+
+    function backToMenu() {
+      clearInterval(timerId);
+      ArcadeAudio.click();
+      document.getElementById('screen-play').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-menu').classList.remove('hidden');
+      if (menuControls) menuControls.refresh();
+      renderMenu();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const ae = document.activeElement;
+      if ((e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) ||
+          (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) ||
+          document.querySelector('.arcade-modal-backdrop, #abm-drawer.open')) {
+        return;
+      }
+      if (document.getElementById('screen-play').classList.contains('hidden')) return;
+      if (!answered && ['1', '2', '3', '4'].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        const btn = document.querySelector(`#answers-grid .ans-btn[data-idx="${idx}"]`);
+        if (btn && !btn.classList.contains('eliminated')) pickAnswer(idx);
+      } else if (answered && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    ArcadeAudio.syncButton(document.getElementById('btn-mute'));
+    ArcadeQuizPrefs.initMenuBar('time-mode-bar');
+    menuControls = ArcadeQuizEngine.initMenuControls({
+      quizId: 'quiz',
+      getPool: () => getMatchingPool('mega'),
+      onUpdate: () => renderMenu(),
+      lengths: [10, 20, 30, 50],
+      defaultLen: 20,
+      showAllLabel: '50'
+    });
+    refreshTopBest();
+    renderMenu();
+  </script>
+</body>
+</html>

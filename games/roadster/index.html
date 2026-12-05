@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self' data: blob:; connect-src 'self' https://hunterjoe-scores.hunterjoeing.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Hyper-Roadster – Kaltgas-Landung</title>
+  <meta name="description" content="Arcade-Flugspiel direkt im Browser: Starte über die Mega-Rampe in den Himmel und lande den Hyper-Roadster mit Kaltgasdüsen und Gyro-Steuerung auf der Zielplattform." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#F6F8FC" />
+  <link rel="canonical" href="https://hunterjoeing.github.io/games/roadster/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HunterJoe Arcade" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Hyper-Roadster – Kaltgas-Landung" />
+  <meta property="og:description" content="Arcade-Flugspiel direkt im Browser: Starte über die Mega-Rampe in den Himmel und lande den Hyper-Roadster mit Kaltgasdüsen und Gyro-Steuerung auf der Zielplattform." />
+  <meta property="og:url" content="https://hunterjoeing.github.io/games/roadster/" />
+  <meta property="og:image" content="https://hunterjoeing.github.io/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hyper-Roadster – Kaltgas-Landung" />
+  <meta name="twitter:description" content="Arcade-Flugspiel direkt im Browser: Starte über die Mega-Rampe in den Himmel und lande den Hyper-Roadster mit Kaltgasdüsen und Gyro-Steuerung auf der Zielplattform." />
+  <meta name="twitter:image" content="https://hunterjoeing.github.io/og-cover.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "VideoGame",
+        "name": "Hyper-Roadster Lander",
+        "description": "Arcade-Flugspiel direkt im Browser: Starte über die Mega-Rampe in den Himmel und lande den Hyper-Roadster mit Kaltgasdüsen und Gyro-Steuerung auf der Zielplattform.",
+        "url": "https://hunterjoeing.github.io/games/roadster/",
+        "inLanguage": "de",
+        "isAccessibleForFree": true,
+        "applicationCategory": "Game",
+        "operatingSystem": "Any (Webbrowser)",
+        "gamePlatform": "Web Browser",
+        "genre": "Arcade / Action",
+        "image": "https://hunterjoeing.github.io/og-cover.png",
+        "author": {
+          "@type": "Person",
+          "name": "Johannes Rudolph"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "HunterJoe Arcade",
+            "item": "https://hunterjoeing.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Hyper-Roadster Lander",
+            "item": "https://hunterjoeing.github.io/games/roadster/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('arcade_theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../shared/arcade.css">
+  <style>
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+    .arcade-topbar {
+      flex: 0 0 auto;
+    }
+    .roadster-shell {
+      flex: 0 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 8px;
+      box-sizing: border-box;
+      animation: editorialFadeIn 0.45s var(--ease-boutique) both;
+    }
+    .hud-strip {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-soft);
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+    }
+    .hud-metrics {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .gas-bar-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gas-track {
+      display: inline-flex;
+      width: 84px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-sand);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+    .gas-fill {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: var(--accent-primary);
+      transition: width 0.08s;
+    }
+    .canvas-stage {
+      position: relative;
+      height: clamp(360px, 76dvh, 760px);
+      min-height: 140px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-soft);
+      background: #0B1220;
+      touch-action: none;
+    }
+    canvas#gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .overlay-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(6px);
+      z-index: 20;
+    }
+    .overlay-card.hidden { display: none !important; }
+    .modal-inner {
+      width: min(460px, 100%);
+      padding: 28px 30px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-main);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+    .controls-bar {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .touch-pad-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+      justify-content: space-between;
+    }
+    .ctrl-touch-btn {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      padding: 13px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-boutique);
+    }
+    .ctrl-touch-btn:hover {
+      background: var(--bg-sand);
+      border-color: var(--accent-primary);
+    }
+    .ctrl-touch-btn.active,
+    .ctrl-touch-btn:active {
+      background: var(--bg-sand);
+      border-color: var(--accent-primary);
+      transform: scale(0.98);
+    }
+    .thrust-big {
+      flex: 1;
+      max-width: 280px;
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+    .thrust-big:hover,
+    .thrust-big.active,
+    .thrust-big:active {
+      background: var(--accent-primary-hover);
+      border-color: var(--accent-primary-hover);
+      color: #FFFFFF;
+    }
+    .assist-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--accent-sage-soft);
+      border: 1px solid var(--accent-primary);
+      color: var(--accent-primary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-boutique);
+    }
+    .assist-pill.off {
+      background: var(--bg-sand);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+    }
+    .stage-touch-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+    }
+    .stage-touch-layer.hidden,
+    #overlay:not(.hidden) ~ #stage-controls {
+      display: none !important;
+    }
+    .stage-pad-cluster {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      pointer-events: none;
+    }
+    .stage-thumb-btn {
+      pointer-events: auto;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #F6F8FC;
+      font-weight: 700;
+      font-size: 19px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.05;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+    }
+    .stage-thumb-btn small {
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(246, 248, 252, 0.85);
+      margin-top: 2px;
+    }
+    .stage-thumb-btn.thrust {
+      width: 72px;
+      height: 72px;
+      border-color: rgba(96, 165, 250, 0.72);
+      background: rgba(30, 58, 138, 0.82);
+      font-size: 20px;
+    }
+    .stage-thumb-btn.active,
+    .stage-thumb-btn:active {
+      background: rgba(30, 58, 138, 0.96);
+      border-color: #F6F8FC;
+      transform: scale(0.95);
+    }
+    .hint-desktop {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    html[data-theme="dark"] .overlay-card {
+      background: rgba(11, 17, 32, 0.72);
+    }
+    html[data-theme="light"] .canvas-stage {
+      background: #DCE3EE;
+    }
+    html[data-theme="light"] #ov-desc { color: var(--text-muted) !important; }
+
+    @media (max-width: 680px) {
+      .roadster-shell {
+        padding: 4px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+        gap: 6px;
+      }
+      .hud-strip {
+        padding: 8px 10px;
+        gap: 6px 8px;
+        font-size: 11px;
+      }
+      .hud-metrics {
+        gap: 6px 10px;
+      }
+      .assist-pill {
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+      .hint-desktop { display: none; }
+      .ctrl-touch-btn {
+        padding: 10px 12px;
+        font-size: 12.5px;
+        border-radius: 10px;
+      }
+      .stage-thumb-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 17px;
+      }
+      .stage-thumb-btn.thrust {
+        width: 66px;
+        height: 66px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="arcade-topbar">
+    <div class="topbar-left">
+      <a href="../../games.html" class="back-hub-btn">← Games</a>
+      <div class="topbar-title">🚗💨 Hyper-Roadster: Kaltgas-Landung</div>
+    </div>
+    <div class="topbar-right">
+      <span class="pill-stat">🏆 <span id="top-best">0</span></span>
+      <button id="btn-mute" class="icon-btn" onclick="ArcadeAudio.toggleMute(this)" title="Ton AN/AUS">🔊</button>
+    </div>
+  </header>
+
+  <div class="roadster-shell">
+    <div class="hud-strip">
+      <div class="hud-metrics">
+        <span>Mission <strong id="hud-lvl">1/5</strong> · <span id="hud-lvlname">Canyon-Rampe</span></span>
+        <span>Punkte: <strong id="hud-score">0</strong></span>
+        <span class="gas-bar-wrap">
+          💨 N₂:
+          <span class="gas-track"><span id="hud-gas" class="gas-fill"></span></span>
+          <strong id="hud-gas-pct">100%</strong>
+        </span>
+        <span>Sinken: <strong id="hud-vy">0.0</strong> m/s</span>
+        <span>Winkel: <strong id="hud-ang">0°</strong></span>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <button id="btn-assist" class="assist-pill" onclick="toggleAssist()">🛰️ Stabilisator: AN</button>
+        <button id="btn-pads" class="assist-pill" onclick="toggleStagePads()">🎮 Bild-Pads: AN</button>
+        <button class="secondary-btn" style="padding:4px 9px;font-size:11.5px;" onclick="restartLevel()">🔄 Neu</button>
+      </div>
+    </div>
+
+    <div class="canvas-stage" id="stage">
+      <canvas id="gameCanvas"></canvas>
+
+      <div id="overlay" class="overlay-card">
+        <div class="modal-inner">
+          <div style="font-size:40px; margin-bottom:6px;" id="ov-icon">🚗💨</div>
+          <h2 id="ov-title" style="margin:0 0 8px;">Kaltgas-Rampe bereit!</h2>
+          <p id="ov-desc" style="margin:0 0 16px; color:#cbd5e1; font-size:13.5px; line-height:1.5;">
+            Der Roadster rast die Rampe hinauf und hebt ab! Nutze die <strong>Kaltluftdüsen</strong>, um ihn weich und gerade auf dem grünen Landefeld aufzusetzen.<br><br>
+            <strong>Steuerung:</strong><br>
+            <b>Leertaste / W / ↑</b> oder <b>Bild-Pad rechts</b> = Brems-Schub nach oben<br>
+            <b>← / → / A / D</b> oder <b>Bild-Pads links</b> = In der Luft leicht neigen &amp; lenken
+          </p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button id="ov-btn" class="primary-btn" onclick="startCurrentMission()">🚀 Rampe starten!</button>
+            <button id="ov-reset-all" class="secondary-btn hidden" onclick="startFromLevelOne()">Von Mission 1</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="stage-controls" class="stage-touch-layer" aria-label="Bildschirm-Steuerung">
+        <div class="stage-pad-cluster">
+          <button type="button" class="stage-thumb-btn" id="pad-left" aria-label="Links neigen">↺<small>LINKS</small></button>
+          <button type="button" class="stage-thumb-btn" id="pad-right" aria-label="Rechts neigen">↻<small>RECHTS</small></button>
+        </div>
+        <div class="stage-pad-cluster">
+          <button type="button" class="stage-thumb-btn thrust" id="pad-thrust" aria-label="Kaltluft-Schub">💨<small>SCHUB</small></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="touch-pad-group">
+        <div style="display:flex; gap:8px;">
+          <button class="ctrl-touch-btn" id="btn-left">↺ Links</button>
+          <button class="ctrl-touch-btn" id="btn-right">Rechts ↻</button>
+        </div>
+        <span class="hint-desktop">Tastatur: <b>← / →</b> Neigen &amp; Lenken · <b>Leertaste / ↑</b> Kaltluft-Bodendüsen</span>
+        <button class="ctrl-touch-btn thrust-big" id="btn-thrust">💨 KALT-SCHUB (BREMSEN)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../shared/arcade.js"></script>
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const stage = document.getElementById('stage');
+
+    const LEVELS = [
+      { name: 'Canyon-Rampe', gravity: 135, airDrag: 0.996, wind: 0, padX: 1150, padY: 120, padW: 210, moving: false, moon: false, launchV: 380 },
+      { name: 'Wolkenkratzer-Sprung', gravity: 155, airDrag: 0.996, wind: 0, padX: 1180, padY: 210, padW: 175, moving: false, moon: false, launchV: 415 },
+      { name: 'Drohnenschiff (Ozean)', gravity: 150, airDrag: 0.996, wind: -10, padX: 1230, padY: 95, padW: 175, moving: true, moon: false, launchV: 425 },
+      { name: 'Mondbasis-Sprung', gravity: 95, airDrag: 0.999, wind: 0, padX: 1460, padY: 130, padW: 175, moving: false, moon: true, launchV: 365 },
+      { name: 'Sturm-Schlucht (Finale)', gravity: 168, airDrag: 0.995, wind: -20, padX: 1160, padY: 180, padW: 155, moving: true, moon: false, launchV: 445 }
+    ];
+
+    let lvlIdx = 0;
+    let totalScore = 0;
+    let autoAssist = true;
+    let state = 'menu'; // 'menu' | 'ramp' | 'air' | 'landed' | 'crashed'
+    let phaseTime = 0;
+
+    // World coordinates: origin (0,0) at ground start of runway, +X right, +Y up
+    let car = {
+      x: 40, y: 12, vx: 0, vy: 0, angle: 0, angVel: 0,
+      gas: 100, wheelSpin: 0, rampBoost: false
+    };
+    let cam = { x: 160, y: 120, zoom: 1.45 };
+    let padCurrentX = 980;
+    let particles = [];
+    let stars = Array.from({ length: 75 }, () => ({
+      x: Math.random(),
+      y: Math.random() * 0.72,
+      r: 0.7 + Math.random() * 1.6,
+      a: 0.35 + Math.random() * 0.65
+    }));
+    const keys = { left: false, right: false, thrust: false };
+    let gasSoundCooldown = 0;
+    let currentRunId = ArcadeScores.newRunId('roadster');
+
+    function refreshTopBest() {
+      const b = ArcadeScores.getBest('roadster');
+      document.getElementById('top-best').textContent = b ? b.best : 0;
+    }
+
+    function toggleAssist() {
+      autoAssist = !autoAssist;
+      const btn = document.getElementById('btn-assist');
+      btn.textContent = autoAssist ? '🛰️ Stabilisator: AN' : '⚡ Profi-Modus (Frei)';
+      btn.classList.toggle('off', !autoAssist);
+      ArcadeAudio.click();
+    }
+
+    const STAGE_PADS_KEY = 'roadster_stage_pads';
+    let stagePadsEnabled = (() => {
+      try {
+        const saved = localStorage.getItem(STAGE_PADS_KEY);
+        if (saved === '1') return true;
+        if (saved === '0') return false;
+      } catch (_) {}
+      const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      return Boolean(coarse || 'ontouchstart' in window || window.innerWidth <= 900);
+    })();
+
+    function applyStagePadsUI() {
+      const layer = document.getElementById('stage-controls');
+      const btn = document.getElementById('btn-pads');
+      if (layer) layer.classList.toggle('hidden', !stagePadsEnabled);
+      if (btn) {
+        btn.textContent = stagePadsEnabled ? '🎮 Bild-Pads: AN' : '🎮 Bild-Pads: AUS';
+        btn.classList.toggle('off', !stagePadsEnabled);
+      }
+    }
+
+    function toggleStagePads() {
+      stagePadsEnabled = !stagePadsEnabled;
+      try { localStorage.setItem(STAGE_PADS_KEY, stagePadsEnabled ? '1' : '0'); } catch (_) {}
+      applyStagePadsUI();
+      clearAllControls();
+      ArcadeAudio.click();
+    }
+
+    function rampHeightAt(x) {
+      if (x < 0) return 0;
+      if (x <= 180) return 0;
+      if (x <= 420) {
+        const t = (x - 180) / 240;
+        return t * t * 145;
+      }
+      return -9999; // past ramp lip
+    }
+
+    function rampSlopeAt(x) {
+      if (x <= 180 || x > 420) return 0;
+      const t = (x - 180) / 240;
+      const dyDx = (2 * t * 145) / 240;
+      return Math.atan(dyDx);
+    }
+
+    function setupMission() {
+      clearAllControls();
+      const cfg = LEVELS[lvlIdx];
+      document.getElementById('hud-lvl').textContent = `${lvlIdx + 1}/${LEVELS.length}`;
+      document.getElementById('hud-lvlname').textContent = cfg.name;
+      document.getElementById('hud-score').textContent = totalScore;
+      car = { x: 30, y: 14, vx: 60, vy: 0, angle: 0, angVel: 0, gas: 100, wheelSpin: 0, rampBoost: false };
+      padCurrentX = cfg.padX;
+      cam = { x: 180, y: 110, zoom: 1.55 };
+      particles = [];
+      phaseTime = 0;
+    }
+
+    let missionStartScore = 0;
+
+    function startCurrentMission() {
+      ArcadeAudio.click();
+      document.getElementById('overlay').classList.add('hidden');
+      setupMission();
+      state = 'ramp';
+    }
+
+    function restartLevel() {
+      document.getElementById('overlay').classList.add('hidden');
+      totalScore = missionStartScore;
+      setupMission();
+      state = 'ramp';
+      ArcadeAudio.click();
+    }
+
+    function startFromLevelOne() {
+      lvlIdx = 0;
+      totalScore = 0;
+      missionStartScore = 0;
+      currentRunId = ArcadeScores.newRunId('roadster');
+      startCurrentMission();
+    }
+
+    function spawnColdGas(wx, wy, dirX, dirY, spread = 0.35, speed = 175, count = 2) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.atan2(dirY, dirX) + (Math.random() - 0.5) * spread;
+        const spd = speed * (0.75 + Math.random() * 0.55);
+        particles.push({
+          x: wx,
+          y: wy,
+          vx: car.vx * 0.4 + Math.cos(ang) * spd,
+          vy: car.vy * 0.4 + Math.sin(ang) * spd,
+          life: 0.34 + Math.random() * 0.22,
+          maxLife: 0.56,
+          size: 4 + Math.random() * 6,
+          kind: 'gas'
+        });
+      }
+    }
+
+    function spawnSpark(wx, wy, color = '#fbbf24') {
+      particles.push({
+        x: wx, y: wy,
+        vx: (Math.random() - 0.5) * 180,
+        vy: Math.random() * 140 + 40,
+        life: 0.45 + Math.random() * 0.3,
+        maxLife: 0.75,
+        size: 3 + Math.random() * 3,
+        kind: 'spark',
+        color
+      });
+    }
+
+    function resize() {
+      const r = stage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(320, Math.floor(r.width * dpr));
+      canvas.height = Math.max(200, Math.floor(r.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(resize).observe(stage);
+    }
+    resize();
+
+    function normalizeAngle(rad) {
+      return Math.atan2(Math.sin(rad), Math.cos(rad));
+    }
+
+    const SAFE_SINK_MPS = 5.2;
+    const SAFE_ANGLE_DEG = 26;
+
+    function stepPhysics(dt) {
+      const cfg = LEVELS[lvlIdx];
+      phaseTime += dt;
+
+      if (cfg.moving && state !== 'landed') {
+        padCurrentX = cfg.padX + Math.sin(performance.now() * 0.0014) * 85;
+      }
+
+      if (state === 'ramp') {
+        const accel = keys.thrust ? 390 : 250;
+        const targetV = keys.thrust ? cfg.launchV * 1.14 : cfg.launchV;
+        car.vx = Math.min(targetV, car.vx + accel * dt);
+        car.x += car.vx * dt;
+        const groundY = rampHeightAt(car.x);
+        const slope = rampSlopeAt(car.x);
+
+        if (car.x <= 420) {
+          car.y = groundY + 13;
+          car.angle = slope;
+          car.wheelSpin += car.vx * dt * 0.14;
+          if (car.x > 180) {
+            spawnColdGas(car.x - 26 * Math.cos(car.angle), car.y - 26 * Math.sin(car.angle),
+              -Math.cos(car.angle), -Math.sin(car.angle), 0.25, 190, 2);
+            if (Math.random() < 0.4) spawnSpark(car.x - 18, groundY + 2, '#38bdf8');
+          }
+          // Smooth camera stays close during acceleration
+          cam.x += (car.x + 120 - cam.x) * 0.12;
+          cam.y += (car.y + 65 - cam.y) * 0.12;
+          cam.zoom += (1.35 - cam.zoom) * 0.08;
+        } else {
+          // Launch off the ramp lip!
+          const launchSlope = rampSlopeAt(419);
+          const totalSpd = car.vx;
+          car.vx = Math.cos(launchSlope) * totalSpd * 0.88;
+          car.vy = Math.sin(launchSlope) * totalSpd * 0.92;
+          state = 'air';
+          ArcadeAudio.pop();
+        }
+      } else if (state === 'air') {
+        const hasGas = car.gas > 0.2;
+        const cos = Math.cos(car.angle);
+        const sin = Math.sin(car.angle);
+
+        // Main upward / forward Cold-Gas Underbody Thrusters
+        if (keys.thrust && hasGas) {
+          const thrustPower = cfg.moon ? 335 : 390;
+          // Slightly blend upward assist if autoAssist is on so braking a fall feels intuitive!
+          const nx = -sin * 0.88;
+          const ny = cos * 0.96;
+          car.vx += nx * thrustPower * dt;
+          car.vy += ny * thrustPower * dt;
+          car.gas = Math.max(0, car.gas - 21 * dt);
+
+          // Front & rear underbody cold-gas nozzles
+          const fNozzleX = car.x + 16 * cos + 10 * sin;
+          const fNozzleY = car.y + 16 * sin - 10 * cos;
+          const rNozzleX = car.x - 16 * cos + 10 * sin;
+          const rNozzleY = car.y - 16 * sin - 10 * cos;
+          spawnColdGas(fNozzleX, fNozzleY, sin, -cos, 0.36, 220, 2);
+          spawnColdGas(rNozzleX, rNozzleY, sin, -cos, 0.36, 220, 2);
+
+          gasSoundCooldown -= dt;
+          if (gasSoundCooldown <= 0) {
+            ArcadeAudio.coldGas();
+            gasSoundCooldown = 0.08;
+          }
+        }
+
+        // Attitude + horizontal Cold-Gas RCS Thrusters (exhaust opposite to thrust vector)
+        const tiltForce = autoAssist ? 4.2 : 5.4;
+        if (keys.left) {
+          car.angVel += tiltForce * dt;
+          if (hasGas) {
+            car.vx -= 140 * dt;
+            car.gas = Math.max(0, car.gas - 5 * dt);
+            spawnColdGas(car.x + 24 * cos, car.y + 24 * sin, cos, sin, 0.28, 130, 1);
+          }
+        } else if (keys.right) {
+          car.angVel -= tiltForce * dt;
+          if (hasGas) {
+            car.vx += 140 * dt;
+            car.gas = Math.max(0, car.gas - 5 * dt);
+            spawnColdGas(car.x - 24 * cos, car.y - 24 * sin, -cos, -sin, 0.28, 130, 1);
+          }
+        } else if (autoAssist) {
+          // Gentle gyro assist returns Roadster toward level flight automatically
+          car.angVel += (-normalizeAngle(car.angle) * 5.2 - car.angVel * 3.8) * dt;
+        }
+
+        if (!autoAssist) car.angVel *= Math.pow(0.88, dt * 60);
+        car.angle = normalizeAngle(car.angle + car.angVel * dt);
+        if (autoAssist) {
+          car.angle = Math.max(-0.62, Math.min(0.62, car.angle));
+        }
+
+        // Gravity & gentle wind
+        car.vy -= cfg.gravity * dt;
+        car.vx += cfg.wind * dt;
+        car.vx *= Math.pow(cfg.airDrag, dt * 60);
+
+        car.x += car.vx * dt;
+        car.y += car.vy * dt;
+        car.wheelSpin += 2.2 * dt;
+
+        // Dynamic Camera: zooms wide at high altitude, zooms close on landing approach!
+        const r = stage.getBoundingClientRect();
+        const midX = (car.x + padCurrentX) * 0.5;
+        const altAbovePad = Math.max(0, car.y - cfg.padY);
+        const horizSpan = Math.abs(padCurrentX - car.x) + 320;
+        const vertSpan = altAbovePad + 260;
+        const targetZoomX = Math.max(0.46, Math.min(1.42, r.width / horizSpan));
+        const targetZoomY = Math.max(0.46, Math.min(1.42, r.height / vertSpan));
+        const desiredZoom = Math.min(targetZoomX, targetZoomY);
+        const focusX = altAbovePad < 90 ? car.x * 0.72 + padCurrentX * 0.28 : midX;
+        const focusY = Math.max(120, (car.y + cfg.padY) * 0.5 + 30);
+
+        cam.zoom += (desiredZoom - cam.zoom) * 0.06;
+        cam.x += (focusX - cam.x) * 0.08;
+        cam.y += (focusY - cam.y) * 0.08;
+
+        // Check Landing Pad collision
+        const padLeft = padCurrentX - cfg.padW * 0.5;
+        const padRight = padCurrentX + cfg.padW * 0.5;
+        const padSurfaceY = cfg.padY + 13;
+
+        if (car.x >= padLeft - 10 && car.x <= padRight + 10 && car.y <= padSurfaceY && car.vy <= 0 && car.y >= cfg.padY - 22) {
+          const sinkSpeedMps = Math.abs(car.vy) / 28; // Scaled to readable m/s
+          const deg = Math.abs((normalizeAngle(car.angle) * 180) / Math.PI);
+          if (sinkSpeedMps <= SAFE_SINK_MPS && deg <= SAFE_ANGLE_DEG) {
+            // Safe landing!
+            car.y = padSurfaceY;
+            car.vy = 0;
+            car.vx = 0;
+            car.angle = 0;
+            state = 'landed';
+            onLanded(sinkSpeedMps, deg);
+          } else {
+            onCrashed(`Zu hart oder schräg aufgesetzt (${sinkSpeedMps.toFixed(1)} m/s, ${deg.toFixed(0)}°)!`);
+          }
+        } else if (car.y < -160) {
+          onCrashed('In die Tiefe gestürzt – Zielplattform verfehlt!');
+        } else if (car.x < 420 && car.y < rampHeightAt(car.x) + 8) {
+          onCrashed('Zurück auf der Rampe abgestürzt!');
+        }
+      }
+
+      // Update particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.kind === 'gas') {
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          p.size += 18 * dt;
+        } else {
+          p.vy -= 260 * dt;
+        }
+        p.life -= dt;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      // Update HUD
+      const sinkMps = state === 'air' ? Math.max(0, -car.vy / 28) : 0;
+      const deg = Math.round((normalizeAngle(car.angle) * 180) / Math.PI);
+      const isLightHud = window.ArcadeTheme && ArcadeTheme.isLight();
+      const vyEl = document.getElementById('hud-vy');
+      vyEl.textContent = sinkMps.toFixed(1);
+      vyEl.style.color = sinkMps > SAFE_SINK_MPS
+        ? (isLightHud ? '#be123c' : '#fb7185')
+        : (sinkMps > 3.5 ? (isLightHud ? '#b45309' : '#fbbf24') : (isLightHud ? '#15803d' : '#4ade80'));
+      const angEl = document.getElementById('hud-ang');
+      angEl.textContent = deg + '°';
+      angEl.style.color = Math.abs(deg) > SAFE_ANGLE_DEG
+        ? (isLightHud ? '#be123c' : '#fb7185')
+        : (isLightHud ? '#15803d' : '#4ade80');
+      document.getElementById('hud-gas').style.width = Math.round(car.gas) + '%';
+      document.getElementById('hud-gas-pct').textContent = Math.round(car.gas) + '%';
+    }
+
+    function onLanded(sinkMps, deg) {
+      for (let i = 0; i < 36; i++) {
+        spawnSpark(car.x, car.y - 8, i % 2 === 0 ? '#4ade80' : '#38bdf8');
+      }
+      ArcadeAudio.win();
+
+      const precisionBonus = Math.max(0, Math.round((SAFE_SINK_MPS - sinkMps) * 90));
+      const angleBonus = Math.max(0, Math.round((SAFE_ANGLE_DEG - deg) * 12));
+      const gasBonus = Math.round(car.gas * 6);
+      const pts = 300 + precisionBonus + angleBonus + gasBonus;
+      totalScore += pts;
+      document.getElementById('hud-score').textContent = totalScore;
+
+      ArcadeScores.record('roadster', totalScore, `${totalScore} Pkt (Mission ${lvlIdx + 1})`, false, { runId: currentRunId });
+      refreshTopBest();
+
+      const isFinal = lvlIdx >= LEVELS.length - 1;
+      document.getElementById('ov-icon').textContent = isFinal ? '🏆' : '🎯';
+      document.getElementById('ov-title').textContent = isFinal ? 'Alle 5 Missionen gemeistert!' : `Saubere Landung! (+${pts} Pkt)`;
+      document.getElementById('ov-desc').innerHTML =
+        `Sinkgeschwindigkeit: <strong>${sinkMps.toFixed(1)} m/s</strong> · Winkel: <strong>${deg.toFixed(0)}°</strong> · Rest-Gas: <strong>${Math.round(car.gas)}%</strong><br><br>` +
+        (isFinal ? `Gesamt-Highscore: <strong>${totalScore} Punkte</strong>` : `Bereit für die nächste Rampe: <strong>${LEVELS[lvlIdx + 1].name}</strong>?`);
+
+      const btn = document.getElementById('ov-btn');
+      if (isFinal) {
+        btn.textContent = '🔄 Neue Runde ab Mission 1';
+        btn.onclick = startFromLevelOne;
+        document.getElementById('ov-reset-all').classList.add('hidden');
+      } else {
+        btn.textContent = '🚀 Nächste Mission ▶';
+        btn.onclick = () => {
+          lvlIdx++;
+          missionStartScore = totalScore;
+          startCurrentMission();
+        };
+        document.getElementById('ov-reset-all').classList.remove('hidden');
+      }
+      document.getElementById('overlay').classList.remove('hidden');
+    }
+
+    function onCrashed(reason) {
+      state = 'crashed';
+      ArcadeAudio.explosion();
+      for (let i = 0; i < 42; i++) {
+        spawnSpark(car.x, car.y, i % 2 === 0 ? '#fb7185' : '#fbbf24');
+      }
+      document.getElementById('ov-icon').textContent = '💥';
+      document.getElementById('ov-title').textContent = 'Bruchlandung!';
+      document.getElementById('ov-desc').textContent = reason + ' Tipp: Mit Leertaste/Kalt-Schub frühzeitig vor dem Pad abbremsen!';
+      const btn = document.getElementById('ov-btn');
+      btn.textContent = '🔄 Mission wiederholen';
+      btn.onclick = startCurrentMission;
+      document.getElementById('ov-reset-all').classList.remove('hidden');
+      document.getElementById('overlay').classList.remove('hidden');
+    }
+
+    function drawScene() {
+      const r = stage.getBoundingClientRect();
+      const w = r.width, h = r.height;
+      const cfg = LEVELS[lvlIdx];
+      const nowSec = performance.now() * 0.001;
+      const isLight = window.ArcadeTheme && ArcadeTheme.isLight();
+      const daylight = isLight && !cfg.moon;
+
+      // 1. Multi-layer atmospheric sky gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      if (cfg.moon) {
+        sky.addColorStop(0, '#01030a');
+        sky.addColorStop(0.55, '#091026');
+        sky.addColorStop(1, '#111b36');
+      } else if (daylight) {
+        if (cfg.moving) {
+          sky.addColorStop(0, '#0284c7');
+          sky.addColorStop(0.55, '#7dd3fc');
+          sky.addColorStop(1, '#e0f2fe');
+        } else if (cfg.wind !== 0) {
+          sky.addColorStop(0, '#1e3a8a');
+          sky.addColorStop(0.55, '#60a5fa');
+          sky.addColorStop(1, '#cbd5e1');
+        } else {
+          sky.addColorStop(0, '#0369a1');
+          sky.addColorStop(0.55, '#7dd3fc');
+          sky.addColorStop(1, '#f0f9ff');
+        }
+      } else if (cfg.moving) {
+        sky.addColorStop(0, '#020617');
+        sky.addColorStop(0.5, '#0b1936');
+        sky.addColorStop(1, '#0c4a6e');
+      } else if (cfg.wind !== 0) {
+        sky.addColorStop(0, '#060918');
+        sky.addColorStop(0.55, '#1e1b4b');
+        sky.addColorStop(1, '#312e81');
+      } else {
+        sky.addColorStop(0, '#040a1d');
+        sky.addColorStop(0.55, '#14234a');
+        sky.addColorStop(1, '#1e3a5f');
+      }
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, w, h);
+
+      // Aurora / celestial / solar glow
+      const glowX = ((w * 0.72 - cam.x * 0.02) % w + w) % w;
+      const neb = ctx.createRadialGradient(glowX, h * 0.24, 8, glowX, h * 0.24, w * 0.45);
+      neb.addColorStop(0, cfg.moon
+        ? 'rgba(56, 189, 248, 0.22)'
+        : daylight
+          ? 'rgba(253, 224, 71, 0.28)'
+          : (cfg.wind ? 'rgba(168, 85, 247, 0.22)' : 'rgba(251, 146, 60, 0.16)'));
+      neb.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = neb;
+      ctx.fillRect(0, 0, w, h);
+
+      // Celestial body (Earth on Moon level / Daytime Sun / Night Moon)
+      const orbX = w * 0.82 - cam.x * 0.015;
+      const orbY = h * 0.19;
+      ctx.save();
+      if (cfg.moon) {
+        const eGrad = ctx.createRadialGradient(orbX - 8, orbY - 8, 4, orbX, orbY, 34);
+        eGrad.addColorStop(0, '#93c5fd');
+        eGrad.addColorStop(0.55, '#0284c7');
+        eGrad.addColorStop(1, '#082f49');
+        ctx.fillStyle = eGrad;
+        ctx.beginPath();
+        ctx.arc(orbX, orbY, 32, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      } else if (daylight) {
+        const sGrad = ctx.createRadialGradient(orbX - 6, orbY - 6, 4, orbX, orbY, 30);
+        sGrad.addColorStop(0, '#ffffff');
+        sGrad.addColorStop(0.55, '#fde047');
+        sGrad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+        ctx.fillStyle = sGrad;
+        ctx.beginPath();
+        ctx.arc(orbX, orbY, 30, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        const mGrad = ctx.createRadialGradient(orbX - 5, orbY - 5, 2, orbX, orbY, 24);
+        mGrad.addColorStop(0, '#fef9c3');
+        mGrad.addColorStop(0.7, '#fde68a');
+        mGrad.addColorStop(1, 'rgba(253, 230, 138, 0.15)');
+        ctx.fillStyle = mGrad;
+        ctx.beginPath();
+        ctx.arc(orbX, orbY, 22, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      if (daylight) {
+        // Soft sunlit clouds in Light Mode
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        for (let ci = 0; ci < 6; ci++) {
+          const cx = (((ci * 210 + nowSec * 6 - cam.x * 0.04) % (w + 180)) + (w + 180)) % (w + 180) - 90;
+          const cy = h * (0.14 + (ci % 3) * 0.11);
+          const sc = 0.85 + (ci % 2) * 0.35;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 20 * sc, 0, Math.PI * 2);
+          ctx.arc(cx + 22 * sc, cy - 6 * sc, 24 * sc, 0, Math.PI * 2);
+          ctx.arc(cx + 46 * sc, cy + 2 * sc, 18 * sc, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        // Twinkling parallax stars
+        stars.forEach((s, idx) => {
+          const tw = 0.5 + 0.5 * Math.sin(nowSec * 2.2 + idx * 1.7);
+          ctx.fillStyle = `rgba(226, 232, 240, ${(s.a * (0.55 + 0.45 * tw)).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(((s.x * w - cam.x * 0.03) % w + w) % w, s.y * h, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // Parallax distant skyline / mountains (screen space)
+      ctx.save();
+      const parFar = -(cam.x * 0.08) % 260;
+      ctx.fillStyle = cfg.moon
+        ? '#0b132b'
+        : daylight
+          ? (cfg.moving ? '#475569' : '#64748b')
+          : (cfg.moving ? '#072238' : '#0b1834');
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = -260; x <= w + 260; x += 65) {
+        const px = x + parFar;
+        const py = h * 0.68 - Math.abs(Math.sin(x * 0.013 + lvlIdx)) * (cfg.moon ? 38 : 66);
+        ctx.lineTo(px, py);
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fill();
+
+      if (lvlIdx === 1) {
+        const bScroll = -(cam.x * 0.14) % 180;
+        for (let bx = -180; bx < w + 180; bx += 90) {
+          const sx = bx + bScroll;
+          const bh = 95 + ((Math.abs(Math.round(bx / 90)) * 47) % 85);
+          ctx.fillStyle = daylight ? '#334155' : '#09152b';
+          ctx.fillRect(sx, h - bh, 64, bh);
+          ctx.fillStyle = daylight ? 'rgba(186, 230, 253, 0.72)' : 'rgba(56, 189, 248, 0.32)';
+          for (let wy = h - bh + 10; wy < h - 14; wy += 12) {
+            for (let wx = sx + 8; wx < sx + 54; wx += 11) {
+              if ((wx + wy) % 3 !== 0) ctx.fillRect(wx, wy, 5, 6);
+            }
+          }
+        }
+      }
+      ctx.restore();
+
+      // Storm wind streaks when wind active
+      if (cfg.wind !== 0) {
+        ctx.save();
+        ctx.strokeStyle = daylight ? 'rgba(15, 23, 42, 0.25)' : 'rgba(186, 230, 253, 0.25)';
+        ctx.lineWidth = 1.4;
+        for (let i = 0; i < 16; i++) {
+          const sy = ((i * 53 + nowSec * 14) % (h * 0.72));
+          const sx = (((i * 197 + nowSec * cfg.wind * 18) % w) + w) % w;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(sx - 38, sy + 5);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 2. World transform
+      ctx.save();
+      ctx.translate(w * 0.5, h * 0.55);
+      ctx.scale(cam.zoom, -cam.zoom);
+      ctx.translate(-cam.x, -cam.y);
+
+      if (cfg.moving) {
+        const waterGrad = ctx.createLinearGradient(0, -180, 0, 25);
+        if (daylight) {
+          waterGrad.addColorStop(0, '#075985');
+          waterGrad.addColorStop(0.6, '#0284c7');
+          waterGrad.addColorStop(1, '#38bdf8');
+        } else {
+          waterGrad.addColorStop(0, '#021224');
+          waterGrad.addColorStop(0.6, '#082f49');
+          waterGrad.addColorStop(1, '#0e7490');
+        }
+        ctx.fillStyle = waterGrad;
+        ctx.fillRect(-1200, -1200, 5200, 1214);
+
+        ctx.strokeStyle = daylight ? 'rgba(240, 249, 255, 0.80)' : 'rgba(125, 211, 252, 0.48)';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (let wx = -500; wx <= 2800; wx += 26) {
+          const wy = 10 + Math.sin(wx * 0.025 + nowSec * 3.1) * 5.2 + Math.cos(wx * 0.012 - nowSec * 1.8) * 2.6;
+          if (wx === -500) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+        }
+        ctx.stroke();
+      } else {
+        const grd = ctx.createLinearGradient(0, -120, 0, 10);
+        if (cfg.moon) {
+          grd.addColorStop(0, '#1e293b');
+          grd.addColorStop(1, '#475569');
+        } else if (daylight) {
+          grd.addColorStop(0, '#334155');
+          grd.addColorStop(1, '#475569');
+        } else {
+          grd.addColorStop(0, '#0f172a');
+          grd.addColorStop(1, '#1e293b');
+        }
+        ctx.fillStyle = grd;
+        ctx.fillRect(-1200, -1200, 5200, 1200);
+
+        ctx.fillStyle = daylight ? '#475569' : '#334155';
+        ctx.fillRect(-350, -8, 560, 9);
+        ctx.fillStyle = daylight ? 'rgba(224, 242, 254, 0.78)' : 'rgba(56, 189, 248, 0.45)';
+        for (let rx = -120; rx < 170; rx += 32) {
+          ctx.fillRect(rx, -2.5, 16, 2);
+        }
+      }
+
+      // Mega-Ramp Structure with Steel Lattice Truss + Speed Chevrons
+      const rampGrad = ctx.createLinearGradient(180, 0, 420, 150);
+      rampGrad.addColorStop(0, '#1e293b');
+      rampGrad.addColorStop(0.6, '#334155');
+      rampGrad.addColorStop(1, '#0ea5e9');
+      ctx.fillStyle = rampGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(180, 0);
+      for (let rx = 185; rx <= 420; rx += 5) {
+        ctx.lineTo(rx, rampHeightAt(rx));
+      }
+      ctx.lineTo(420, -24);
+      ctx.lineTo(0, -24);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let rx = 200; rx <= 410; rx += 35) {
+        const ry = rampHeightAt(rx);
+        ctx.moveTo(rx, 0);
+        ctx.lineTo(rx, ry);
+        if (rx + 35 <= 420) ctx.lineTo(rx + 35, 0);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(15, 1);
+      ctx.lineTo(180, 1);
+      for (let rx = 185; rx <= 420; rx += 5) ctx.lineTo(rx, rampHeightAt(rx));
+      ctx.stroke();
+
+      const chevPhase = (nowSec * 3.5) % 1;
+      for (let ci = 0; ci < 5; ci++) {
+        const ct = (ci / 5 + chevPhase * 0.2) % 1;
+        const cx = 195 + ct * 215;
+        const cy = rampHeightAt(cx) + 7;
+        const sa = rampSlopeAt(cx);
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(sa);
+        ctx.fillStyle = `rgba(56, 189, 248, ${(0.35 + ct * 0.65).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.moveTo(-6, -4); ctx.lineTo(4, 0); ctx.lineTo(-6, 4); ctx.lineTo(-3, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Pad & Platform (ASDS Drone Ship / Skyscraper Pillar / Landing Gantry)
+      const px0 = padCurrentX - cfg.padW * 0.5;
+      const py = cfg.padY;
+      ctx.fillStyle = daylight ? '#1e293b' : '#0f172a';
+      ctx.fillRect(px0 - 16, -240, cfg.padW + 32, py + 240);
+
+      ctx.strokeStyle = cfg.moving ? 'rgba(56, 189, 248, 0.35)' : 'rgba(148, 163, 184, 0.25)';
+      ctx.lineWidth = 2;
+      for (let sx = px0 + 10; sx < px0 + cfg.padW - 10; sx += 28) {
+        ctx.beginPath();
+        ctx.moveTo(sx, -40);
+        ctx.lineTo(sx, py - 8);
+        ctx.stroke();
+      }
+      if (cfg.moving) {
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+        ctx.fillRect(px0 - 18, 10, cfg.padW + 36, 7);
+      }
+
+      const coneAlpha = 0.08 + 0.06 * Math.sin(nowSec * 4.5);
+      const coneGrad = ctx.createLinearGradient(0, py, 0, py + 150);
+      coneGrad.addColorStop(0, `rgba(74, 222, 128, ${(coneAlpha * (daylight ? 3.2 : 2.4)).toFixed(2)})`);
+      coneGrad.addColorStop(1, 'rgba(74, 222, 128, 0)');
+      ctx.fillStyle = coneGrad;
+      ctx.beginPath();
+      ctx.moveTo(px0 + 8, py);
+      ctx.lineTo(px0 + cfg.padW - 8, py);
+      ctx.lineTo(px0 + cfg.padW + 36, py + 150);
+      ctx.lineTo(px0 - 36, py + 150);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#10b981';
+      ctx.fillRect(px0, py - 8, cfg.padW, 9);
+      ctx.fillStyle = '#a7f3d0';
+      ctx.fillRect(px0 + 10, py - 2, cfg.padW - 20, 3);
+      const blink = Math.sin(nowSec * 6) > 0;
+      ctx.fillStyle = blink ? '#4ade80' : '#059669';
+      ctx.beginPath();
+      ctx.arc(px0 + 6, py + 2, 4.5, 0, Math.PI * 2);
+      ctx.arc(px0 + cfg.padW - 6, py + 2, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(padCurrentX, py - 22);
+      ctx.scale(1, -1);
+      ctx.fillStyle = 'rgba(167, 243, 208, 0.88)';
+      ctx.strokeStyle = 'rgba(2, 6, 23, 0.72)';
+      ctx.lineWidth = 2.5;
+      ctx.font = 'bold 11px monospace';
+      ctx.textAlign = 'center';
+      ctx.strokeText(cfg.moving ? 'ASDS // LANDUNG' : 'ZIELZONE', 0, 0);
+      ctx.fillText(cfg.moving ? 'ASDS // LANDUNG' : 'ZIELZONE', 0, 0);
+      ctx.restore();
+
+      // 3. Cold-Gas & Spark Particles
+      particles.forEach(p => {
+        const alpha = Math.max(0, p.life / p.maxLife);
+        if (p.kind === 'gas') {
+          const gr = ctx.createRadialGradient(p.x, p.y, 0.5, p.x, p.y, p.size * 1.25);
+          gr.addColorStop(0, `rgba(240, 249, 255, ${(alpha * 0.95).toFixed(2)})`);
+          gr.addColorStop(0.45, `rgba(56, 189, 248, ${(alpha * 0.62).toFixed(2)})`);
+          gr.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          ctx.fillStyle = gr;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 1.25, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = alpha;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+      });
+
+      // 4. Sculpted Crimson Hyper-Roadster
+      ctx.save();
+      ctx.translate(car.x, car.y);
+      ctx.rotate(car.angle);
+
+      const beam = ctx.createLinearGradient(25, 0, 145, 0);
+      beam.addColorStop(0, daylight ? 'rgba(254, 249, 195, 0.28)' : 'rgba(224, 242, 254, 0.34)');
+      beam.addColorStop(1, 'rgba(224, 242, 254, 0)');
+      ctx.fillStyle = beam;
+      ctx.beginPath();
+      ctx.moveTo(26, 2);
+      ctx.lineTo(140, 26);
+      ctx.lineTo(140, -18);
+      ctx.lineTo(26, -3);
+      ctx.closePath();
+      ctx.fill();
+
+      const drawMachCone = (nx, ny, rot, len, col) => {
+        ctx.save();
+        ctx.translate(nx, ny);
+        ctx.rotate(rot);
+        const tg = ctx.createLinearGradient(0, 0, 0, -len);
+        tg.addColorStop(0, '#f0f9ff');
+        tg.addColorStop(0.4, col);
+        tg.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = tg;
+        ctx.beginPath();
+        ctx.moveTo(-4, 0);
+        ctx.lineTo(0, -len);
+        ctx.lineTo(4, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      };
+
+      if (state === 'air' && keys.thrust && car.gas > 0.2) {
+        drawMachCone(-13, -6, 0, 34 + Math.random() * 12, 'rgba(56, 189, 248, 0.85)');
+        drawMachCone(13, -6, 0, 34 + Math.random() * 12, 'rgba(56, 189, 248, 0.85)');
+      }
+      if (state === 'air' && keys.left && car.gas > 0.2) {
+        drawMachCone(24, 2, Math.PI * 0.5, 22 + Math.random() * 6, 'rgba(186, 230, 253, 0.8)');
+      }
+      if (state === 'air' && keys.right && car.gas > 0.2) {
+        drawMachCone(-24, 2, -Math.PI * 0.5, 22 + Math.random() * 6, 'rgba(186, 230, 253, 0.8)');
+      }
+
+      ctx.fillStyle = '#090d16';
+      ctx.beginPath();
+      ctx.roundRect(-27, -6, 54, 5, 2);
+      ctx.fill();
+
+      const bodyGrad = ctx.createLinearGradient(0, -4, 0, 14);
+      bodyGrad.addColorStop(0, '#991b1b');
+      bodyGrad.addColorStop(0.55, '#ef4444');
+      bodyGrad.addColorStop(1, '#fecaca');
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.moveTo(-26, -2);
+      ctx.lineTo(25, -2);
+      ctx.quadraticCurveTo(28, 3, 21, 5);
+      ctx.lineTo(7, 7);
+      ctx.lineTo(-4, 13);
+      ctx.lineTo(-17, 12);
+      ctx.lineTo(-24, 6);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-18, 5);
+      ctx.lineTo(18, 4);
+      ctx.stroke();
+
+      const glassGrad = ctx.createLinearGradient(-14, 12, 8, 5);
+      glassGrad.addColorStop(0, '#020617');
+      glassGrad.addColorStop(1, '#38bdf8');
+      ctx.fillStyle = glassGrad;
+      ctx.beginPath();
+      ctx.moveTo(-14, 6);
+      ctx.lineTo(-11, 11.5);
+      ctx.lineTo(-1, 12);
+      ctx.lineTo(9, 6);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#f0f9ff';
+      ctx.fillRect(21, 1, 5, 2.6);
+      ctx.fillStyle = '#fb7185';
+      ctx.fillRect(-26, 1.5, 4, 2.5);
+
+      [-15, 16].forEach(wx => {
+        ctx.save();
+        ctx.translate(wx, -6);
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(0, 0, 6.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.rotate(car.wheelSpin);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1.1;
+        for (let k = 0; k < 5; k++) {
+          const ang = (k / 5) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(ang) * 4.2, Math.sin(ang) * 4.2);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      ctx.restore(); // end car
+      ctx.restore(); // end world
+
+      // 5. Crisp Visor Landing Telemetry HUD
+      if (state === 'air' || state === 'ramp') {
+        const dxMeters = Math.round((padCurrentX - car.x) / 10);
+        const vSpd = Math.round(Math.hypot(car.vx, car.vy) / 10);
+        const safeRate = (Math.max(0, -car.vy / 28) <= SAFE_SINK_MPS) && (Math.abs((normalizeAngle(car.angle) * 180) / Math.PI) <= SAFE_ANGLE_DEG);
+
+        ctx.fillStyle = isLight ? 'rgba(255, 255, 255, 0.90)' : 'rgba(2, 6, 23, 0.72)';
+        ctx.strokeStyle = isLight
+          ? (safeRate ? 'rgba(21, 128, 61, 0.68)' : 'rgba(194, 65, 12, 0.68)')
+          : (safeRate ? 'rgba(74, 222, 128, 0.5)' : 'rgba(251, 146, 60, 0.5)');
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(12, 12, 236, 44, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = isLight ? '#0369a1' : '#7dd3fc';
+        ctx.font = 'bold 12px monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`ZIEL: ${dxMeters >= 0 ? dxMeters + 'm voraus ->' : Math.abs(dxMeters) + 'm zurueck <-'}`, 22, 30);
+        ctx.fillStyle = isLight ? (safeRate ? '#15803d' : '#c2410c') : (safeRate ? '#4ade80' : '#fb923c');
+        ctx.font = '11px monospace';
+        ctx.fillText(`SPEED: ${vSpd} m/s · ${safeRate ? 'LAGE OK' : 'ABBREMSEN / NEIGEN'}`, 22, 47);
+      }
+    }
+    let lastFrame = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.04, (now - lastFrame) / 1000);
+      lastFrame = now;
+      if (state === 'ramp' || state === 'air' || particles.length > 0) {
+        stepPhysics(dt);
+      }
+      drawScene();
+      requestAnimationFrame(loop);
+    }
+
+    const heldSources = { left: new Set(), right: new Set(), thrust: new Set() };
+    function setControlActive(sourceId, keyName, on) {
+      if (on) heldSources[keyName].add(sourceId);
+      else heldSources[keyName].delete(sourceId);
+      keys[keyName] = heldSources[keyName].size > 0;
+    }
+
+    function clearAllControls() {
+      ['left', 'right', 'thrust'].forEach(k => {
+        heldSources[k].clear();
+        keys[k] = false;
+      });
+      document.querySelectorAll('.ctrl-touch-btn.active, .stage-thumb-btn.active')
+        .forEach(el => el.classList.remove('active'));
+    }
+
+    // Bind Keyboard
+    window.addEventListener('keydown', (e) => {
+      const ae = document.activeElement;
+      if ((e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) ||
+          (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) ||
+          document.querySelector('.arcade-modal-backdrop, #abm-drawer.open')) {
+        return;
+      }
+      if (['ArrowLeft', 'a', 'A'].includes(e.key)) setControlActive('kbd', 'left', true);
+      if (['ArrowRight', 'd', 'D'].includes(e.key)) setControlActive('kbd', 'right', true);
+      if ([' ', 'ArrowUp', 'w', 'W'].includes(e.key)) {
+        e.preventDefault();
+        setControlActive('kbd', 'thrust', true);
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (['ArrowLeft', 'a', 'A'].includes(e.key)) setControlActive('kbd', 'left', false);
+      if (['ArrowRight', 'd', 'D'].includes(e.key)) setControlActive('kbd', 'right', false);
+      if ([' ', 'ArrowUp', 'w', 'W'].includes(e.key)) setControlActive('kbd', 'thrust', false);
+    });
+    window.addEventListener('blur', clearAllControls);
+
+    // Bind Multi-Touch / Pointer Hold Buttons (with pointer capture for smooth thumb drift)
+    function bindHoldBtn(el, keyName) {
+      if (!el) return;
+      const sourceId = el.id || (keyName + '_' + Math.random().toString(36).slice(2, 6));
+      const press = (ev) => {
+        ev.preventDefault();
+        try {
+          if (ev.pointerId != null && el.setPointerCapture) el.setPointerCapture(ev.pointerId);
+        } catch (_) {}
+        setControlActive(sourceId, keyName, true);
+        el.classList.add('active');
+      };
+      const release = (ev) => {
+        if (ev) ev.preventDefault();
+        setControlActive(sourceId, keyName, false);
+        el.classList.remove('active');
+      };
+      el.addEventListener('pointerdown', press);
+      el.addEventListener('pointerup', release);
+      el.addEventListener('pointercancel', release);
+      el.addEventListener('lostpointercapture', release);
+    }
+    bindHoldBtn(document.getElementById('btn-left'), 'left');
+    bindHoldBtn(document.getElementById('btn-right'), 'right');
+    bindHoldBtn(document.getElementById('btn-thrust'), 'thrust');
+    bindHoldBtn(document.getElementById('pad-left'), 'left');
+    bindHoldBtn(document.getElementById('pad-right'), 'right');
+    bindHoldBtn(document.getElementById('pad-thrust'), 'thrust');
+
+    ArcadeAudio.syncButton(document.getElementById('btn-mute'));
+    applyStagePadsUI();
+    refreshTopBest();
+    setupMission();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

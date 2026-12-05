@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self' data: blob:; connect-src 'self' https://hunterjoe-scores.hunterjoeing.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b19'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%2316a34a'/%3E%3Ccircle cx='25' cy='28' r='3.5' fill='%23f87171'/%3E%3Ccircle cx='39' cy='28' r='3.5' fill='%23f87171'/%3E%3Crect x='23' y='38' width='18' height='4' rx='2' fill='%230f172a'/%3E%3C/svg%3E">
+  <title>Zombie Horde: Gate Runner 3D</title>
+  <meta name="description" content="Rasantes 3D-Browser-Actionspiel: Weiche Zombie-Horden auf der Perspektiv-Brücke aus, verbessere Truppen durch Energietore (+Soldaten, Streuschuss, Feuerrate) und sprenge Fässer." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#F6F8FC" />
+  <link rel="canonical" href="https://hunterjoeing.github.io/games/zombie/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HunterJoe Arcade" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Zombie Horde: Gate Runner 3D" />
+  <meta property="og:description" content="Rasantes 3D-Browser-Actionspiel: Weiche Zombie-Horden auf der Perspektiv-Brücke aus, verbessere Truppen durch Energietore (+Soldaten, Streuschuss, Feuerrate) und sprenge Fässer." />
+  <meta property="og:url" content="https://hunterjoeing.github.io/games/zombie/" />
+  <meta property="og:image" content="https://hunterjoeing.github.io/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zombie Horde: Gate Runner 3D" />
+  <meta name="twitter:description" content="Rasantes 3D-Browser-Actionspiel: Weiche Zombie-Horden auf der Perspektiv-Brücke aus, verbessere Truppen durch Energietore (+Soldaten, Streuschuss, Feuerrate) und sprenge Fässer." />
+  <meta name="twitter:image" content="https://hunterjoeing.github.io/og-cover.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "VideoGame",
+        "name": "Zombie Horde: Gate Runner",
+        "description": "Rasantes 3D-Browser-Actionspiel: Weiche Zombie-Horden auf der Perspektiv-Brücke aus, verbessere Truppen durch Energietore (+Soldaten, Streuschuss, Feuerrate) und sprenge Fässer.",
+        "url": "https://hunterjoeing.github.io/games/zombie/",
+        "inLanguage": "de",
+        "isAccessibleForFree": true,
+        "applicationCategory": "Game",
+        "operatingSystem": "Any (Webbrowser)",
+        "gamePlatform": "Web Browser",
+        "genre": "Arcade / Action",
+        "image": "https://hunterjoeing.github.io/og-cover.png",
+        "author": {
+          "@type": "Person",
+          "name": "Johannes Rudolph"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "HunterJoe Arcade",
+            "item": "https://hunterjoeing.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Zombie Horde: Gate Runner",
+            "item": "https://hunterjoeing.github.io/games/zombie/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('arcade_theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../shared/vendor/three-0.170.0/build/three.module.min.js",
+      "three/addons/": "../../shared/vendor/three-0.170.0/examples/jsm/",
+      "EffectComposer": "../../shared/vendor/three-0.170.0/examples/jsm/postprocessing/EffectComposer.js",
+      "RenderPass": "../../shared/vendor/three-0.170.0/examples/jsm/postprocessing/RenderPass.js",
+      "UnrealBloomPass": "../../shared/vendor/three-0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js",
+      "OutputPass": "../../shared/vendor/three-0.170.0/examples/jsm/postprocessing/OutputPass.js"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="../../shared/arcade.css">
+  <style>
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+    .zombie-shell {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      gap: 8px;
+      animation: editorialFadeIn 0.45s var(--ease-boutique) both;
+    }
+    .hud-strip {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-soft);
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+    }
+    .hud-group {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .zb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-sand);
+      border: 1px solid var(--border-hairline);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .zb-pill strong {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .zb-squad-bar-wrap {
+      width: 46px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.25);
+      overflow: hidden;
+    }
+    .zb-squad-bar {
+      height: 100%;
+      width: 3.3%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e, #38bdf8);
+      transition: width 0.16s ease;
+    }
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .zb-cam-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+    .zb-cam-btn.active {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+    .stage-wrap {
+      position: relative;
+      height: clamp(380px, 78dvh, 800px);
+      min-height: 220px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-soft);
+      background: #070b1a;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    html[data-theme="light"] .stage-wrap {
+      background: #cfe4f7;
+    }
+    canvas#zCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .overlay-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(246, 248, 252, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 20;
+    }
+    html[data-theme="dark"] .overlay-card {
+      background: rgba(7, 11, 26, 0.70);
+    }
+    .overlay-card.hidden { display: none !important; }
+    .modal-inner {
+      width: min(440px, 100%);
+      padding: 26px 28px;
+      border-radius: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-main);
+      text-align: center;
+      box-shadow: var(--shadow-hover);
+      animation: editorialFadeIn 0.28s var(--ease-boutique);
+    }
+    #ov-desc {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .hint-foot {
+      flex-shrink: 0;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    @media (max-width: 640px) {
+      .arcade-topbar { padding: 6px 10px; gap: 6px; }
+      .topbar-title { font-size: 13.5px; }
+      .back-hub-btn { padding: 5px 9px; font-size: 11.5px; }
+      .zombie-shell { padding: 4px 8px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 6px; }
+      .hud-strip { padding: 6px 8px; gap: 5px; border-radius: 12px; }
+      .hud-group { gap: 4px; }
+      .zb-pill { padding: 2px 7px; font-size: 11px; gap: 3px; }
+      .zb-squad-bar-wrap { width: 28px; height: 5px; }
+      .hud-actions { gap: 4px; }
+      .hud-actions button { padding: 4px 8px !important; font-size: 11px !important; }
+      .hint-foot { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="arcade-topbar">
+    <div class="topbar-left">
+      <a href="../../games.html" class="back-hub-btn">← Games</a>
+      <div class="topbar-title">🧟 Zombie Horde: Gate Runner 3D</div>
+    </div>
+    <div class="topbar-right">
+      <span class="pill-stat">🏆 <span id="top-best">0</span></span>
+      <button id="btn-mute" class="icon-btn" onclick="ArcadeAudio.toggleMute(this)" title="Ton AN/AUS">🔊</button>
+    </div>
+  </header>
+
+  <div class="zombie-shell">
+    <div class="hud-strip">
+      <div class="hud-group">
+        <span class="zb-pill">
+          👥 Trupp: <strong id="hud-squad">1</strong>
+          <span class="zb-squad-bar-wrap" aria-hidden="true"><span id="hud-squad-bar" class="zb-squad-bar"></span></span>
+        </span>
+        <span class="zb-pill">🌊 Welle: <strong id="hud-wave">1</strong></span>
+        <span class="zb-pill">⚡ Kadenz: <strong id="hud-rate">1.0×</strong></span>
+        <span class="zb-pill">🔥 Waffe: <strong id="hud-weapon">Karabiner</strong></span>
+        <span class="zb-pill">🛡️ Schild: <strong id="hud-shield">0</strong></span>
+        <span class="zb-pill">⭐ Punkte: <strong id="hud-score">0</strong></span>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-cam" type="button" class="secondary-btn zb-cam-btn" onclick="toggleZBCam()" title="Kamerawinkel wechseln">📐 Kamera</button>
+        <button class="secondary-btn" style="padding:5px 10px;font-size:12px;" onclick="startGame()">🔄 Neustart</button>
+      </div>
+    </div>
+
+    <div class="stage-wrap" id="stage">
+      <canvas id="zCanvas"></canvas>
+
+      <div id="overlay" class="overlay-card">
+        <div class="modal-inner">
+          <div style="font-size:40px; margin-bottom:6px;" id="ov-emoji">🧟🔫</div>
+          <h2 id="ov-title" style="margin:0 0 8px;">Zombie Horde Survival 3D</h2>
+          <p id="ov-desc">
+            Dein Trupp schießt automatisch nach vorn! Steuere <strong>links &amp; rechts</strong> über die 3D-Brücke, lade schießbare Energietore mit Dauerfeuer hoch und weiche gepanzerten <strong>🔒-Fallen</strong> &amp; schnellen Flanken-Horden aus!<br><br>
+            <strong>Steuerung:</strong><br>
+            Finger / Maus direkt ziehen <b>oder</b> <b>← / → / A / D</b>
+          </p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button id="ov-btn" class="primary-btn" onclick="startGame()">🔥 Welle starten!</button>
+            <button id="ov-board-btn" type="button" class="secondary-btn hidden" onclick="if(window.ArcadeScores)ArcadeScores.openLeaderboardModal('zombie')">🏆 Bestenliste</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint-foot">
+      Steuerung: Maus / Finger nach links &amp; rechts ziehen oder Tasten <b>← / → / A / D</b> · Nur Tore ohne 🔒 lassen sich hochschießen!
+    </div>
+  </div>
+
+  <script src="../../shared/arcade.js"></script>
+  <script type="module" src="./zb-game.js"></script>
+</body>
+</html>

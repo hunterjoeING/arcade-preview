@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://upload.wikimedia.org; media-src 'self' data: blob:; connect-src 'self' https://hunterjoe-scores.hunterjoeing.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Canyon Podracer 3D · HunterJoe Arcade</title>
+  <meta name="description" content="Rasantes 3D-Podracer-Rennspiel mit Three.js: Doppelturbinen, knisternde Energie-Blitze, kurvenreiche Wüsten-Canyon-Strecke, Boost-Pads, Steinbögen, UnrealBloom &amp; Bestenliste." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#F6F8FC" />
+  <link rel="canonical" href="https://hunterjoeing.github.io/games/podracer/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HunterJoe Arcade" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Canyon Podracer 3D · HunterJoe Arcade" />
+  <meta property="og:description" content="Steuere deinen 3D-Podracer mit Hochgeschwindigkeits-Turbinen, Energie-Blitzen und Boost-Pads durch den Wüsten-Canyon." />
+  <meta property="og:url" content="https://hunterjoeing.github.io/games/podracer/" />
+  <meta property="og:image" content="https://hunterjoeing.github.io/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Canyon Podracer 3D · HunterJoe Arcade" />
+  <meta name="twitter:description" content="Rasantes 3D-Podracer-Rennspiel mit Three.js direkt im Browser." />
+  <meta name="twitter:image" content="https://hunterjoeing.github.io/og-cover.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "VideoGame",
+        "name": "Canyon Podracer 3D",
+        "description": "Rasantes 3D-Podracer-Rennspiel mit Three.js durch eine kurvenreiche Wüsten-Canyon-Strecke mit Boost-Pads, Steinbögen und lokalem & globalem Leaderboard.",
+        "url": "https://hunterjoeing.github.io/games/podracer/",
+        "inLanguage": "de",
+        "isAccessibleForFree": true,
+        "applicationCategory": "Game",
+        "operatingSystem": "Any (Webbrowser)",
+        "gamePlatform": "Web Browser",
+        "genre": "Racing / 3D Action",
+        "image": "https://hunterjoeing.github.io/og-cover.png",
+        "author": {
+          "@type": "Person",
+          "name": "Johannes Rudolph"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "HunterJoe Arcade", "item": "https://hunterjoeing.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Canyon Podracer 3D", "item": "https://hunterjoeing.github.io/games/podracer/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>(function(){try{document.documentElement.setAttribute('data-theme',localStorage.getItem('arcade_theme')==='dark'?'dark':'light');}catch(e){}})();</script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../../shared/vendor/three-0.170.0/build/three.module.min.js",
+      "three/addons/": "../../shared/vendor/three-0.170.0/examples/jsm/",
+      "three/addons/postprocessing/GTAOPass.js": "./vendor/three-0.170.0-addons/postprocessing/GTAOPass.js?v=0.2.0"
+    }
+  }
+  </script>
+  <style id="pod-arcade-theme"></style>
+  <script>
+    // Keep the shared Arcade shell while using system fonts for this offline-rendered course.
+    fetch('../../shared/arcade.css').then(response => response.text()).then(css => {
+      document.getElementById('pod-arcade-theme').textContent = css.replace(
+        /^@import\s+url\(['"]https?:\/\/[^'"]+['"]\);[ \t]*$/gm, ''
+      );
+    }).catch(() => {});
+  </script>
+  <link rel="stylesheet" href="./styles.css?v=0.2.0" />
+</head>
+<body>
+  <header class="arcade-topbar">
+    <div class="topbar-left">
+      <a href="../../games.html" class="back-hub-btn">← Games</a>
+      <h1 class="topbar-title">Canyon Podracer 3D</h1>
+      <button id="pod-version" type="button" title="Änderungen anzeigen">v0.2.0</button>
+    </div>
+    <div class="topbar-right">
+      <span class="pill-stat">🏆 <span id="top-best">0</span></span>
+      <button id="btn-mute" class="icon-btn" onclick="ArcadeAudio.toggleMute(this)" title="Ton AN/AUS">🔊</button>
+    </div>
+  </header>
+
+  <main class="pod-stage" id="pod-stage">
+      <canvas id="pod-canvas" tabindex="0" aria-label="Rennstrecke"></canvas>
+      <div class="pod-hud" aria-label="Rennanzeigen">
+        <div class="telemetry">
+          <span class="instrument speed"><small>Tempo</small><b id="hud-speed">0</b><i>km/h</i></span>
+          <span class="instrument"><small>Runde <b id="hud-lap">1/3</b></small><strong id="hud-time">0:00,000</strong></span>
+          <span class="instrument"><small>Position</small><strong id="hud-position">P4/4</strong></span>
+          <span class="instrument extra"><small>Punkte</small><strong id="hud-score">0</strong></span>
+          <span class="instrument extra"><small>Combo</small><strong id="hud-combo">1×</strong></span>
+          <span class="instrument gauge"><small>Schild <span id="hud-damage" hidden aria-label="Rumpfschaden"></span></small><meter id="hud-shield" min="0" max="100" value="100"></meter></span>
+          <span class="instrument gauge"><small>Boost</small><meter id="hud-boost" min="0" max="100" value="100"></meter></span>
+          <span id="hud-fps" hidden></span>
+        </div>
+        <div class="pod-actions">
+          <button id="btn-pod-restart" type="button" aria-label="Rennen neu starten">↻<span> Neustart</span></button>
+          <button id="pod-gear" type="button" aria-label="Grafikeinstellungen" aria-expanded="false" aria-controls="pod-settings">⚙</button>
+        </div>
+      </div>
+      <section id="pod-settings" aria-label="Grafikeinstellungen" hidden>
+        <h2>Grafik &amp; Rennen</h2>
+        <label>Grafikqualität <select id="set-quality"><option value="">Automatisch</option><option value="0">Niedrig</option><option value="1">Mittel</option><option value="2">Hoch</option></select></label>
+        <label>Kontaktschatten <select id="set-ao"><option value="">Automatisch</option><option value="0">Aus</option><option value="1">Niedrig</option><option value="2">Mittel</option><option value="3">Stark</option></select></label>
+        <small id="pod-quality-status"></small>
+        <label>Sonnenschatten <input type="checkbox" id="set-shadows"></label>
+        <label>Ghost der Bestrunde <input type="checkbox" id="set-ghost"></label>
+        <label>FPS anzeigen <input type="checkbox" id="set-fps"></label>
+      </section>
+      <div class="race-strip"><span id="hud-sector">Offener Canyon</span><span id="hud-split"></span><span id="hud-delta"></span><span id="hud-draft" hidden>Windschatten</span></div>
+      <div id="pod-lap-toast" role="status"></div>
+      <div id="pod-flash" aria-hidden="true"></div>
+      <div class="pod-touch-controls" aria-label="Touch-Boost">
+        <button type="button" id="touch-boost" class="touch-btn boost-btn" aria-label="Boost aktivieren">↟<span>Boost</span></button>
+      </div>
+
+      <div id="pod-overlay" class="pod-overlay">
+        <div class="pod-modal">
+          <div id="ov-icon" class="ov-course">3 Runden · 3,96 km pro Runde</div>
+          <h2 id="ov-title">Canyon Podracer 3D</h2>
+          <p id="ov-subtitle" class="pod-modal-sub">
+            Drei Rivalen stehen am Start. Zieh im Windschatten vorbei und nimm genug Tempo für den Sprung mit.
+          </p>
+
+          <div id="ov-stats" class="ov-stats hidden"></div>
+
+          <table id="ov-results" class="ov-results hidden" aria-label="Zieleinlauf"><tbody id="ov-result-body"></tbody></table>
+
+          <div id="ov-name-box" class="ov-name-box hidden">
+            <input id="ov-name-input" class="ov-name-input" type="text" maxlength="20" placeholder="Optional: Pilotenname für Bestenliste…" />
+            <button id="ov-name-save" type="button" class="secondary-btn" style="padding:8px 14px;font-size:13px;">💾 Eintragen</button>
+          </div>
+
+          <div class="pod-board-box">
+            <div class="pod-board-title">Lokale Bestenliste</div>
+            <table class="pod-board-table">
+              <tbody id="ov-board-body"></tbody>
+            </table>
+          </div>
+
+          <button id="ov-start-btn" type="button" class="primary-btn" style="width:100%;">Rennen starten</button>
+          <div class="pod-controls-hint">
+            <strong>Steuerung:</strong> Finger / Maus links &amp; rechts ziehen oder <code>A</code>/<code>D</code> · <code>←</code>/<code>→</code> · <code>W</code>/<code>Leertaste</code> (oder Boost-Button links)
+          </div>
+        </div>
+      </div>
+  </main>
+  <script src="../../shared/arcade.js?v=0.4.1"></script>
+  <script src="../../shared/releases.js?v=0.2.0"></script>
+  <script src="../../shared/update-banner.js?v=0.4.0"></script>
+  <script src="../../shared/burger-menu.js?v=0.4.0"></script>
+  <script type="module" src="./pod-game.js?v=0.2.0&r=6"></script>
+</body>
+</html>
